@@ -1,0 +1,180 @@
+{
+  "Locale": "nl",
+  "NativeName": "Nederlands",
+  "Actions": {
+    "more": [
+      "Meer"
+    ],
+    "mute": [
+      "Dempen"
+    ],
+    "deafen": [
+      "Onhoorbaar maken"
+    ],
+    "settings": [
+      "Gebruikersinstellingen"
+    ],
+    "joinVoice": [
+      "Spraakoproep starten"
+    ],
+    "startCall": [
+      "Spraakoproep starten"
+    ],
+    "startVideoCall": [
+      "Videogesprek starten"
+    ],
+    "pins": [
+      "Vastgepinde berichten",
+      "Bericht vastpinnen"
+    ],
+    "addReaction": [
+      "Voeg reactie toe"
+    ],
+    "edit": [
+      "Bewerken"
+    ],
+    "reply": [
+      "Antwoorden"
+    ],
+    "delete": [
+      "Verwijderen"
+    ],
+    "memberList": [
+      "Ledenlijst tonen",
+      "Ledenlijst verbergen"
+    ],
+    "createDm": [
+      "Nieuw groeps-pb"
+    ],
+    "camera": [
+      "Camera aanzetten"
+    ],
+    "shareScreen": [
+      "Deel je scherm"
+    ],
+    "disconnect": [
+      "Verbinding verbreken"
+    ]
+  },
+  "ChannelKinds": {
+    "text": [
+      "(tekstkanaal)"
+    ],
+    "forum": [
+      "(forumkanaal)"
+    ],
+    "announcement": [
+      "(aankondigingskanaal)"
+    ],
+    "voice": [
+      "(spraakkanaal)"
+    ]
+  },
+  "Statuses": {
+    "online": [
+      "Online",
+      "Online via mobiel"
+    ],
+    "dnd": [
+      "Niet storen"
+    ],
+    "idle": [
+      "Inactief"
+    ]
+  },
+  "Terms": {
+    "markAsRead": "Markeren als gelezen",
+    "friendsOnline": "Online",
+    "friendsAll": "Alles",
+    "addFriend": "Voeg vriend toe",
+    "friends": "Vrienden",
+    "directMessages": "Privéberichten",
+    "message": "Bericht",
+    "call": "Een oproep starten"
+  },
+  "SettingsFields": {
+    "voice_category": "Microfoon",
+    "voice_input_output_device_split": "Microfoon",
+    "voice_microphone_input_select": "Microfoon",
+    "voice_speakers_output_select": "Speaker",
+    "voice_input_output_volume_split": "Microfoonvolume",
+    "voice_input_volume_setting": "Microfoonvolume",
+    "voice_output_volume_setting": "Speakervolume",
+    "voice_microphone_test_setting": "MicrofoontestMicrofoontest",
+    "voice_input_profile_category": "Invoerprofiel",
+    "voice_input_profile_setting": "Invoerprofiel",
+    "voice_input_sensitivity_field_set": "Invoergevoeligheid",
+    "voice_noise_suppression_setting": "Ruisonderdrukking",
+    "voice_echo_cancellation_setting": "Echoreductie",
+    "voice_push_to_talk_setting": "Push to Talk (Beperkt)",
+    "input_profile_voice_advanced_accordion": "Automatic Gain Control",
+    "voice_automatic_gain_control_setting": "Automatic Gain Control",
+    "advanced_voice_activity_processing_setting": "Geavanceerde stemactiviteit",
+    "voice_switch_channel_alert_setting": "Waarschuwing: wisseling van spraakkanaal",
+    "camera_category": "Altijd voorbeeld van video laten zien",
+    "camera_video_preview": "Testvideo",
+    "camera_preview_preference": "Altijd voorbeeld van video laten zien",
+    "camera_selection_setting": "Camera",
+    "streaming_category": "Streamvoorbeelden tonen",
+    "streaming_show_stream_previews": "Streamvoorbeelden tonen",
+    "sounds_category": "Onhoorbaar maken",
+    "voice_and_video_sounds_list": "Onhoorbaar maken",
+    "sounds_list_item_deafen": "Onhoorbaar maken",
+    "sounds_list_item_undeafen": "Hoorbaar maken",
+    "sounds_list_item_mute": "Dempen",
+    "sounds_list_item_unmute": "Dempen opheffen",
+    "sounds_list_item_camera_on": "Camera aan",
+    "sounds_list_item_camera_off": "Camera uit",
+    "sounds_list_item_disconnect": "Spraak ontkoppeld",
+    "sounds_list_item_ptt_start": "PTT activeren",
+    "sounds_list_item_ptt_stop": "PTT deactiveren",
+    "sounds_list_item_user_join": "Gebruiker deelnemen",
+    "sounds_list_item_user_leave": "Gebruiker verlaten",
+    "sounds_list_item_user_moved": "Gebruiker verplaatst",
+    "sounds_list_item_call_calling": "Uitgaand belsignaal",
+    "sounds_list_item_stream_started": "Stream gestart",
+    "sounds_list_item_stream_ended": "Stream gestopt",
+    "sounds_list_item_stream_user_joined": "Kijker neemt deel",
+    "sounds_list_item_stream_user_left": "Kijker heeft verlaten",
+    "sounds_list_item_activity_launch": "Begin Activiteit",
+    "sounds_list_item_activity_end": "Einde Activiteit",
+    "sounds_list_item_activity_user_join": "Meedoen aan gebruikersactiviteit",
+    "sounds_list_item_activity_user_left": "Gebruikersactiviteit verlaten",
+    "sounds_list_item_reconnect": "Uitgenodigd om te praten",
+    "sounds_holiday_notice": "Meldingen",
+    "voice_and_video_sounds_related_settings": "Gerelateerde instellingen",
+    "voice_and_video_to_notification_sounds_navigator": "Meldingen",
+    "soundboard_category": "Soundboardvolume",
+    "soundboard_volume_setting": "Soundboardvolume",
+    "entrance_sounds_setting": "Entreegeluiden",
+    "voice_and_video_diagnostics_category": "Geavanceerd",
+    "voice_and_video_reset_all_settings": "Alle instellingen voor spraak en video resetten",
+    "language_and_time_category": "Selecteer een taal",
+    "language_select_setting": "Selecteer een taal",
+    "time_format_setting": "Tijdnotatie"
+  },
+  "SettingsRows": {
+    "account_panel": "Account",
+    "account_info_category": "Accountinfo",
+    "account_password_security_category": "Wachtwoord en beveiliging",
+    "account_standing_category": "Accountstatus",
+    "account_family_center_category": "Familiecentrum",
+    "data_and_privacy_panel": "Data en privacy",
+    "messaging_permissions_panel": "Berichtmachtigingen",
+    "notifications_panel": "Meldingen",
+    "nitro_panel": "Nitro2 weken gratis⏰ Nog maar 3 dagen om",
+    "premium_guild_subscriptions_panel": "Serverboost",
+    "subscriptions_panel": "Abonnementen",
+    "gift_panel": "Cadeau-inventaris",
+    "billing_panel": "Facturatie",
+    "voice_and_video_panel": "Spraak en video",
+    "appearance_panel": "Weergave",
+    "accessibility_panel": "Toegankelijkheid",
+    "system_panel": "Systeem",
+    "language_and_time_panel": "Taal en tijd",
+    "activity_privacy_panel": "Activiteitenprivacy",
+    "connected_apps_panel": "Gekoppelde apps",
+    "developer_panel": "Ontwikkelaar",
+    "logout_sidebar_item": "Afmelden"
+  }
+}

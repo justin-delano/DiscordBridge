@@ -1,0 +1,3 @@
+DiscordBridge regression seed
+line two: the text preview shows these lines
+line three

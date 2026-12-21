@@ -1,0 +1,1 @@
+[DiscordBridge](https://github.com/justin-delano/DiscordBridge) · [Releases](https://github.com/justin-delano/DiscordBridge/releases/latest) · [Issues](https://github.com/justin-delano/DiscordBridge/issues) · [Playnite Discord](https://discord.gg/hSFvmN6)

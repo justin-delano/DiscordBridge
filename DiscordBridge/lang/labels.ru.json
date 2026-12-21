@@ -1,0 +1,180 @@
+{
+  "Locale": "ru",
+  "NativeName": "Русский",
+  "Actions": {
+    "more": [
+      "Ещё"
+    ],
+    "mute": [
+      "Заглушить"
+    ],
+    "deafen": [
+      "Откл. звук"
+    ],
+    "settings": [
+      "Настройки пользователя"
+    ],
+    "joinVoice": [
+      "Начать голосовой звонок"
+    ],
+    "startCall": [
+      "Начать голосовой звонок"
+    ],
+    "startVideoCall": [
+      "Начать видеозвонок"
+    ],
+    "pins": [
+      "Закреплённые сообщения",
+      "Закрепить сообщение"
+    ],
+    "addReaction": [
+      "Добавить реакцию"
+    ],
+    "edit": [
+      "Изменить"
+    ],
+    "reply": [
+      "Ответить"
+    ],
+    "delete": [
+      "Удалить"
+    ],
+    "memberList": [
+      "Показать список участников",
+      "Скрыть список участников"
+    ],
+    "createDm": [
+      "Новый групповой чат"
+    ],
+    "camera": [
+      "Включить камеру"
+    ],
+    "shareScreen": [
+      "Продемонстрируйте свой экран"
+    ],
+    "disconnect": [
+      "Отключиться"
+    ]
+  },
+  "ChannelKinds": {
+    "text": [
+      "(текстовый канал)"
+    ],
+    "forum": [
+      "(канал форума)"
+    ],
+    "announcement": [
+      "(канал с объявлениями)"
+    ],
+    "voice": [
+      "(голосовой канал)"
+    ]
+  },
+  "Statuses": {
+    "online": [
+      "В сети",
+      "В сети (моб. устройство)"
+    ],
+    "dnd": [
+      "Не беспокоить"
+    ],
+    "idle": [
+      "Неактивен"
+    ]
+  },
+  "Terms": {
+    "markAsRead": "Пометить как прочитанное",
+    "friendsOnline": "В сети",
+    "friendsAll": "Все",
+    "addFriend": "Добавить в друзья",
+    "friends": "Друзья",
+    "directMessages": "Личные сообщения",
+    "message": "Сообщение пользователю",
+    "call": "Начать звонок"
+  },
+  "SettingsFields": {
+    "voice_category": "Микрофон",
+    "voice_input_output_device_split": "Микрофон",
+    "voice_microphone_input_select": "Микрофон",
+    "voice_speakers_output_select": "Динамик",
+    "voice_input_output_volume_split": "Громкость микрофона",
+    "voice_input_volume_setting": "Громкость микрофона",
+    "voice_output_volume_setting": "Громкость динамика",
+    "voice_microphone_test_setting": "Прекратить проверкуПроверка микрофона",
+    "voice_input_profile_category": "Профиль ввода",
+    "voice_input_profile_setting": "Профиль ввода",
+    "voice_input_sensitivity_field_set": "Чувствительность ввода",
+    "voice_noise_suppression_setting": "Шумоподавление",
+    "voice_echo_cancellation_setting": "Эхоподавление",
+    "voice_push_to_talk_setting": "Режим рации (ограниченный)",
+    "input_profile_voice_advanced_accordion": "Автоматическая регулировка усиления",
+    "voice_automatic_gain_control_setting": "Автоматическая регулировка усиления",
+    "advanced_voice_activity_processing_setting": "Расширенная активация по голосу",
+    "voice_switch_channel_alert_setting": "Предупреждение о переключении голосового канала",
+    "camera_category": "Предпросмотр видео (всегда)",
+    "camera_video_preview": "Проверить видео",
+    "camera_preview_preference": "Предпросмотр видео (всегда)",
+    "camera_selection_setting": "Камера",
+    "streaming_category": "Показывать предпросмотр стрима",
+    "streaming_show_stream_previews": "Показывать предпросмотр стрима",
+    "sounds_category": "Откл. звук",
+    "voice_and_video_sounds_list": "Откл. звук",
+    "sounds_list_item_deafen": "Откл. звук",
+    "sounds_list_item_undeafen": "Включить звук в динамиках",
+    "sounds_list_item_mute": "Заглушить",
+    "sounds_list_item_unmute": "Вкл. микрофон",
+    "sounds_list_item_camera_on": "Камера включена",
+    "sounds_list_item_camera_off": "Камера выключена",
+    "sounds_list_item_disconnect": "Голосовая связь отключена",
+    "sounds_list_item_ptt_start": "Активация режима рации",
+    "sounds_list_item_ptt_stop": "Деактивация режима рации",
+    "sounds_list_item_user_join": "Пользователь присоединился",
+    "sounds_list_item_user_leave": "Пользователь вышел",
+    "sounds_list_item_user_moved": "Пользователь перемещён",
+    "sounds_list_item_call_calling": "Исходящий звонок",
+    "sounds_list_item_stream_started": "Стрим начался",
+    "sounds_list_item_stream_ended": "Стрим остановлен",
+    "sounds_list_item_stream_user_joined": "Зритель присоединился",
+    "sounds_list_item_stream_user_left": "Зритель вышел",
+    "sounds_list_item_activity_launch": "Начало активности",
+    "sounds_list_item_activity_end": "Завершение активности",
+    "sounds_list_item_activity_user_join": "Присоединение пользователя к активности",
+    "sounds_list_item_activity_user_left": "Пользователь покинул активность",
+    "sounds_list_item_reconnect": "Приглашение выступить",
+    "sounds_holiday_notice": "Уведомления",
+    "voice_and_video_sounds_related_settings": "Связанные настройки",
+    "voice_and_video_to_notification_sounds_navigator": "Уведомления",
+    "soundboard_category": "Громкость звуковой панели",
+    "soundboard_volume_setting": "Громкость звуковой панели",
+    "entrance_sounds_setting": "Звуки присоединения",
+    "voice_and_video_diagnostics_category": "Расширенные",
+    "voice_and_video_reset_all_settings": "Сбросить все настройки голоса и видео",
+    "language_and_time_category": "Выберите язык",
+    "language_select_setting": "Выберите язык",
+    "time_format_setting": "Формат времени"
+  },
+  "SettingsRows": {
+    "account_panel": "Учётная запись",
+    "account_info_category": "Информация об учётной записи",
+    "account_password_security_category": "Пароль и безопасность",
+    "account_standing_category": "Статус учётной записи",
+    "account_family_center_category": "Семейный центр",
+    "data_and_privacy_panel": "Данные и конфиденциальность",
+    "messaging_permissions_panel": "Разрешения для сообщений",
+    "notifications_panel": "Уведомления",
+    "nitro_panel": "Nitro2 недели бесплатно⏰ У вас осталось",
+    "premium_guild_subscriptions_panel": "Буст сервера",
+    "subscriptions_panel": "Подписки",
+    "gift_panel": "Склад подарков",
+    "billing_panel": "Выставление счетов",
+    "voice_and_video_panel": "Голос и видео",
+    "appearance_panel": "Внешний вид",
+    "accessibility_panel": "Специальные возможности",
+    "system_panel": "Система",
+    "language_and_time_panel": "Язык и время",
+    "activity_privacy_panel": "Конфиденциальность активности",
+    "connected_apps_panel": "Подключённые приложения",
+    "developer_panel": "Разработчик",
+    "logout_sidebar_item": "Выйти"
+  }
+}

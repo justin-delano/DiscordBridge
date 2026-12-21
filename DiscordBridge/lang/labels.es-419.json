@@ -1,0 +1,179 @@
+{
+  "Locale": "es-419",
+  "NativeName": "Español, LATAM",
+  "Actions": {
+    "more": [
+      "Más"
+    ],
+    "mute": [
+      "Silenciar"
+    ],
+    "deafen": [
+      "Ensordecer"
+    ],
+    "settings": [
+      "Ajustes de usuario"
+    ],
+    "joinVoice": [
+      "Iniciar llamada de voz"
+    ],
+    "startCall": [
+      "Iniciar llamada de voz"
+    ],
+    "startVideoCall": [
+      "Iniciar videollamada"
+    ],
+    "pins": [
+      "Mensajes fijados",
+      "Fijar mensaje"
+    ],
+    "addReaction": [
+      "Agregar reacción"
+    ],
+    "edit": [
+      "Editar"
+    ],
+    "reply": [
+      "Responder"
+    ],
+    "delete": [
+      "Eliminar"
+    ],
+    "memberList": [
+      "Mostrar la lista de miembros",
+      "Ocultar la lista de miembros"
+    ],
+    "createDm": [
+      "Nuevo grupo de MD"
+    ],
+    "camera": [
+      "Encender la cámara"
+    ],
+    "shareScreen": [
+      "Compartir pantalla"
+    ],
+    "disconnect": [
+      "Desconectar"
+    ]
+  },
+  "ChannelKinds": {
+    "text": [
+      "(canal de texto)"
+    ],
+    "forum": [
+      "(canal de foro)"
+    ],
+    "announcement": [
+      "(canal de anuncios)"
+    ],
+    "voice": [
+      "(canal de voz)"
+    ]
+  },
+  "Statuses": {
+    "online": [
+      "En línea"
+    ],
+    "dnd": [
+      "No molestar"
+    ],
+    "idle": [
+      "Inactivo"
+    ]
+  },
+  "Terms": {
+    "markAsRead": "Marcar como leído",
+    "friendsOnline": "En línea",
+    "friendsAll": "Todos",
+    "addFriend": "Añadir amigos",
+    "friends": "Amigos",
+    "directMessages": "Mensajes directos",
+    "message": "Enviar mensaje",
+    "call": "Iniciar una llamada"
+  },
+  "SettingsFields": {
+    "voice_category": "Micrófono",
+    "voice_input_output_device_split": "Micrófono",
+    "voice_microphone_input_select": "Micrófono",
+    "voice_speakers_output_select": "Altavoz",
+    "voice_input_output_volume_split": "Volumen del micrófono",
+    "voice_input_volume_setting": "Volumen del micrófono",
+    "voice_output_volume_setting": "Volumen del altavoz",
+    "voice_microphone_test_setting": "Prueba de micrófonoPrueba de micrófono",
+    "voice_input_profile_category": "Perfil de entrada",
+    "voice_input_profile_setting": "Perfil de entrada",
+    "voice_input_sensitivity_field_set": "Sensibilidad de la entrada",
+    "voice_noise_suppression_setting": "Supresión de ruido",
+    "voice_echo_cancellation_setting": "Cancelación de eco",
+    "voice_push_to_talk_setting": "Pulsar para hablar (Limitada)",
+    "input_profile_voice_advanced_accordion": "Control automático de ganancia",
+    "voice_automatic_gain_control_setting": "Control automático de ganancia",
+    "advanced_voice_activity_processing_setting": "Actividad avanzada de voz",
+    "voice_switch_channel_alert_setting": "Cambiar la advertencia del canal de voz",
+    "camera_category": "Siempre mostrar vista previa del video",
+    "camera_video_preview": "Probar video",
+    "camera_preview_preference": "Siempre mostrar vista previa del video",
+    "camera_selection_setting": "Cámara",
+    "streaming_category": "Mostrar vistas previas de transmisiones",
+    "streaming_show_stream_previews": "Mostrar vistas previas de transmisiones",
+    "sounds_category": "Ensordecer",
+    "voice_and_video_sounds_list": "Ensordecer",
+    "sounds_list_item_deafen": "Ensordecer",
+    "sounds_list_item_undeafen": "Desactivar ensordecimiento",
+    "sounds_list_item_mute": "Silenciar",
+    "sounds_list_item_unmute": "Desactivar silencio",
+    "sounds_list_item_camera_on": "Cámara encendida",
+    "sounds_list_item_camera_off": "Cámara apagada",
+    "sounds_list_item_disconnect": "Voz desconectada",
+    "sounds_list_item_ptt_start": "Pulsar para hablar activado",
+    "sounds_list_item_ptt_stop": "Pulsar para hablar desactivado",
+    "sounds_list_item_user_join": "Al unirse un usuario",
+    "sounds_list_item_user_leave": "Al salir un usuario",
+    "sounds_list_item_user_moved": "Al mover a un usuario",
+    "sounds_list_item_call_calling": "Llamada saliente",
+    "sounds_list_item_stream_started": "Transmisión iniciada",
+    "sounds_list_item_stream_ended": "Transmisión interrumpida",
+    "sounds_list_item_stream_user_joined": "Al unirse un espectador",
+    "sounds_list_item_stream_user_left": "Al salir un espectador",
+    "sounds_list_item_activity_launch": "Comienzo de la actividad",
+    "sounds_list_item_activity_end": "Fin de la actividad",
+    "sounds_list_item_activity_user_join": "Al unirse un usuario a la actividad",
+    "sounds_list_item_activity_user_left": "Al salir un usuario de la actividad",
+    "sounds_list_item_reconnect": "Invitación para hablar",
+    "sounds_holiday_notice": "Notificaciones",
+    "voice_and_video_sounds_related_settings": "Ajustes relacionados",
+    "voice_and_video_to_notification_sounds_navigator": "Notificaciones",
+    "soundboard_category": "Volumen del panel de sonidos",
+    "soundboard_volume_setting": "Volumen del panel de sonidos",
+    "entrance_sounds_setting": "Sonidos de entrada",
+    "voice_and_video_diagnostics_category": "Avanzado",
+    "voice_and_video_reset_all_settings": "Restablecer todos los ajustes de voz y video",
+    "language_and_time_category": "Selecciona un idioma",
+    "language_select_setting": "Selecciona un idioma",
+    "time_format_setting": "Formato de tiempo"
+  },
+  "SettingsRows": {
+    "account_panel": "Cuenta",
+    "account_info_category": "Información de cuenta",
+    "account_password_security_category": "Contraseña y seguridad",
+    "account_standing_category": "Estado de la cuenta",
+    "account_family_center_category": "Centro familiar",
+    "data_and_privacy_panel": "Datos y privacidad",
+    "messaging_permissions_panel": "Permisos de mensajes",
+    "notifications_panel": "Notificaciones",
+    "nitro_panel": "Nitro2 semanas gratis⏰ ¡Solo dispones de",
+    "premium_guild_subscriptions_panel": "Mejora del servidor",
+    "subscriptions_panel": "Suscripciones",
+    "gift_panel": "Inventario de regalos",
+    "billing_panel": "Facturación",
+    "voice_and_video_panel": "Voz y video",
+    "appearance_panel": "Apariencia",
+    "accessibility_panel": "Accesibilidad",
+    "system_panel": "Sistema",
+    "language_and_time_panel": "Idioma y hora",
+    "activity_privacy_panel": "Privacidad de la actividad",
+    "connected_apps_panel": "Aplicaciones conectadas",
+    "developer_panel": "Desarrollador",
+    "logout_sidebar_item": "Cerrar sesión"
+  }
+}

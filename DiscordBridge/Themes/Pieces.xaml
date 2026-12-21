@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  DiscordBridge pieces: keyed styles a theme's own rows and views use by key ({DynamicResource DiscordBridge_…}). They hold what XAML cannot say
+  without the plugin's assembly (its attached properties and converters), so Rows.xaml, Messages.xaml and Sidebar.xaml need neither and every
+  block there can be pasted into a theme as it is. A theme's key of the same name wins, here and in the built-in view.
+-->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:db="clr-namespace:DiscordBridge;assembly=DiscordBridge">
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="DefaultTemplates.xaml"/>
+    </ResourceDictionary.MergedDictionaries>
+
+    <!-- ===== Images ===== -->
+    <!-- an avatar with Discord's fallback (any ContentControl): the placeholder and the first letter of Content until the image in Tag covers them;
+         animated ones move. FontSize sizes the letter: <ContentControl Style="…AvatarInitialStyle" Width="32" Height="32" Content="{Binding Name}" Tag="{Binding AvatarUrl}"/> -->
+    <Style x:Key="DiscordBridge_AvatarInitialStyle" TargetType="ContentControl">
+        <Setter Property="Focusable" Value="False"/>
+        <Setter Property="IsTabStop" Value="False"/>
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ContentControl">
+                    <Grid>
+                        <Ellipse Fill="{DynamicResource DiscordBridge_AvatarPlaceholderBrush}"/>
+                        <TextBlock db:BridgeElements.RichText="{Binding Content, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource DiscordBridge_InitialConverter}}"
+                                   Foreground="{DynamicResource DiscordBridge_OnColorBrush}" FontSize="{TemplateBinding FontSize}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        <Ellipse db:BridgeElements.AnimatedFill="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}"/>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <!-- a server's icon (ServerInfo): the image in Tag (animated ones move while hovered), else Discord's initials of Content; round, a rounded
+         square while hovered or open (IsOpen) -->
+    <Style x:Key="DiscordBridge_ServerIconStyle" TargetType="ContentControl">
+        <Setter Property="Focusable" Value="False"/>
+        <Setter Property="IsTabStop" Value="False"/>
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ContentControl">
+                    <Grid>
+                        <Border x:Name="bg" CornerRadius="24" Background="{DynamicResource DiscordBridge_AvatarPlaceholderBrush}"/>
+                        <TextBlock x:Name="initials" db:BridgeElements.RichText="{Binding Content, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource DiscordBridge_AcronymConverter}}"
+                                   Foreground="{DynamicResource DiscordBridge_OnColorBrush}" FontSize="{TemplateBinding FontSize}" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed"/>
+                        <Border CornerRadius="{Binding CornerRadius, ElementName=bg}" db:BridgeElements.AnimateOnHover="True"
+                                db:BridgeElements.AnimatedFill="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}"/>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="bg" Property="CornerRadius" Value="16"/></Trigger>
+                        <DataTrigger Binding="{Binding IsMouseOver, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" Value="True"><Setter TargetName="bg" Property="CornerRadius" Value="16"/></DataTrigger>
+                        <DataTrigger Binding="{Binding IsOpen}" Value="True"><Setter TargetName="bg" Property="CornerRadius" Value="16"/></DataTrigger>
+                        <Trigger Property="Tag" Value="{x:Null}"><Setter TargetName="initials" Property="Visibility" Value="Visible"/></Trigger>
+                        <Trigger Property="Tag" Value=""><Setter TargetName="initials" Property="Visibility" Value="Visible"/></Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <!-- a rounded picture (Border: a forum card's thumbnail): the URL in Tag, the Border's CornerRadius rounds it, animated ones move; collapsed without one -->
+    <Style x:Key="DiscordBridge_ImageBorderStyle" TargetType="Border">
+        <Setter Property="db:BridgeElements.AnimatedFill" Value="{Binding Tag, RelativeSource={RelativeSource Self}}"/>
+        <Style.Triggers>
+            <Trigger Property="Tag" Value="{x:Null}"><Setter Property="Visibility" Value="Collapsed"/></Trigger>
+            <Trigger Property="Tag" Value=""><Setter Property="Visibility" Value="Collapsed"/></Trigger>
+        </Style.Triggers>
+    </Style>
+    <!-- an emoji image that falls back to its characters (a reaction): the URL in Tag; when it fails it hides and the first TextBlock beside it shows -->
+    <Style x:Key="DiscordBridge_EmojiImageStyle" TargetType="Image">
+        <Setter Property="db:BridgeElements.FallBackToText" Value="True"/>
+        <Setter Property="db:BridgeElements.AnimatedSource" Value="{Binding Tag, RelativeSource={RelativeSource Self}}"/>
+    </Style>
+
+    <!-- ===== Presence and text ===== -->
+    <!-- a presence dot (Ellipse): the status code in Tag (online, idle, dnd, offline, streaming, invisible) picks DiscordBridge_StatusBrush_<code>;
+         collapsed for anything else (unknown, a group DM). Bottom right of its cell, 11 px -->
+    <Style x:Key="DiscordBridge_StatusDotStyle" TargetType="Ellipse">
+        <Setter Property="Width" Value="11"/>
+        <Setter Property="Height" Value="11"/>
+        <Setter Property="HorizontalAlignment" Value="Right"/>
+        <Setter Property="VerticalAlignment" Value="Bottom"/>
+        <Setter Property="Visibility" Value="Collapsed"/>
+        <Style.Triggers>
+            <Trigger Property="Tag" Value="online"><Setter Property="Fill" Value="{DynamicResource DiscordBridge_StatusBrush_online}"/><Setter Property="Visibility" Value="Visible"/></Trigger>
+            <Trigger Property="Tag" Value="idle"><Setter Property="Fill" Value="{DynamicResource DiscordBridge_StatusBrush_idle}"/><Setter Property="Visibility" Value="Visible"/></Trigger>
+            <Trigger Property="Tag" Value="dnd"><Setter Property="Fill" Value="{DynamicResource DiscordBridge_StatusBrush_dnd}"/><Setter Property="Visibility" Value="Visible"/></Trigger>
+            <Trigger Property="Tag" Value="offline"><Setter Property="Fill" Value="{DynamicResource DiscordBridge_StatusBrush_offline}"/><Setter Property="Visibility" Value="Visible"/></Trigger>
+            <Trigger Property="Tag" Value="streaming"><Setter Property="Fill" Value="{DynamicResource DiscordBridge_StatusBrush_streaming}"/><Setter Property="Visibility" Value="Visible"/></Trigger>
+            <Trigger Property="Tag" Value="invisible"><Setter Property="Fill" Value="{DynamicResource DiscordBridge_StatusBrush_invisible}"/><Setter Property="Visibility" Value="Visible"/></Trigger>
+        </Style.Triggers>
+    </Style>
+    <!-- Discord's upper-case group headers (a channel category, a member group, the emoji section): the text in Tag, emoji drawn -->
+    <Style x:Key="DiscordBridge_UpperTextStyle" TargetType="TextBlock">
+        <Setter Property="db:BridgeElements.RichText" Value="{Binding Tag, RelativeSource={RelativeSource Self}, Converter={StaticResource DiscordBridge_UpperConverter}}"/>
+    </Style>
+    <!-- a member's or voice user's name, the name in Tag (emoji drawn): the role color learned from their messages in that server (NameColor,
+         "#rrggbb"; WPF converts the string), else TextBrushDarker -->
+    <Style x:Key="DiscordBridge_NameColorStyle" TargetType="TextBlock" BasedOn="{StaticResource DiscordBridge_RichTextStyle}">
+        <Setter Property="Foreground" Value="{Binding NameColor}"/>
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding NameColor}" Value="{x:Null}"><Setter Property="Foreground" Value="{DynamicResource TextBrushDarker}"/></DataTrigger>
+            <DataTrigger Binding="{Binding NameColor}" Value=""><Setter Property="Foreground" Value="{DynamicResource TextBrushDarker}"/></DataTrigger>
+        </Style.Triggers>
+    </Style>
+    <!-- a channel's kind as Discord's icon (ChannelInfo): '#' for text in the theme's font, glyphs for voice, forum, announcement; a category's chevron -->
+    <Style x:Key="DiscordBridge_ChannelIconStyle" TargetType="TextBlock">
+        <Setter Property="Text" Value="{Binding Converter={StaticResource DiscordBridge_ChannelGlyphConverter}}"/>
+        <Setter Property="FontFamily" Value="{DynamicResource DiscordBridge_IconFont}"/>
+        <Setter Property="FontSize" Value="16"/>
+        <Setter Property="Foreground" Value="{DynamicResource TextBrushDarker}"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding Kind}" Value="text"><Setter Property="FontFamily" Value="{DynamicResource FontFamily}"/><Setter Property="FontSize" Value="20"/></DataTrigger>
+            <DataTrigger Binding="{Binding IsCategory}" Value="True"><Setter Property="FontSize" Value="9"/></DataTrigger>
+        </Style.Triggers>
+    </Style>
+    <!-- a small tag after a name (Discord's APP and OP): Content = its word, Background = its color (DiscordBridge_AppTagBrush by default) -->
+    <Style x:Key="DiscordBridge_ChipStyle" TargetType="ContentControl">
+        <Setter Property="Focusable" Value="False"/>
+        <Setter Property="IsTabStop" Value="False"/>
+        <Setter Property="Background" Value="{DynamicResource DiscordBridge_AppTagBrush}"/>
+        <Setter Property="Foreground" Value="{DynamicResource DiscordBridge_OnColorBrush}"/>
+        <Setter Property="FontSize" Value="10"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Margin" Value="6,1,0,0"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ContentControl">
+                    <Border Background="{TemplateBinding Background}" CornerRadius="3" Padding="4,0"><ContentPresenter/></Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- ===== Buttons ===== -->
+    <!-- every button here runs its CommandParameter through the view-model (Command="{DynamicResource DiscordBridge_RunCommand}" when you write your own) -->
+    <!-- hover bar buttons, a row's own icon buttons: the icon style, smaller -->
+    <Style x:Key="DiscordBridge_HoverBarButtonStyle" TargetType="Button" BasedOn="{StaticResource DiscordBridge_DefaultIconButtonStyle}">
+        <Setter Property="FontFamily" Value="{DynamicResource DiscordBridge_IconFont}"/>
+        <Setter Property="FontSize" Value="16"/>
+        <Setter Property="Padding" Value="4"/>
+        <Setter Property="MinWidth" Value="28"/>
+        <Setter Property="MinHeight" Value="28"/>
+        <Setter Property="Command" Value="{x:Static db:BridgeElements.RunCommand}"/>
+    </Style>
+    <!-- a clickable area drawn only by its content (a poll answer, a reply's quote, a person's name) -->
+    <Style x:Key="DiscordBridge_FlatButtonStyle" TargetType="Button">
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Focusable" Value="False"/>
+        <Setter Property="HorizontalAlignment" Value="Left"/>
+        <Setter Property="Command" Value="{x:Static db:BridgeElements.RunCommand}"/>
+        <Setter Property="Template">
+            <Setter.Value><ControlTemplate TargetType="Button"><ContentPresenter/></ControlTemplate></Setter.Value>
+        </Setter>
+    </Style>
+    <!-- one of an item's Actions (ItemAction) as an icon button: its glyph by Key, Label as the tooltip; Run asks before a delete -->
+    <Style x:Key="DiscordBridge_ActionButtonStyle" TargetType="Button" BasedOn="{StaticResource DiscordBridge_HoverBarButtonStyle}">
+        <Setter Property="Content" Value="{Binding Key, Converter={StaticResource DiscordBridge_ActionGlyphConverter}}"/>
+        <Setter Property="ToolTip" Value="{Binding Label}"/>
+        <Setter Property="CommandParameter" Value="{Binding}"/>
+    </Style>
+    <!-- an ItemAction's glyph alone (TextBlock), for a row of your own -->
+    <Style x:Key="DiscordBridge_ActionIconStyle" TargetType="TextBlock">
+        <Setter Property="Text" Value="{Binding Key, Converter={StaticResource DiscordBridge_ActionGlyphConverter}}"/>
+        <Setter Property="FontFamily" Value="{DynamicResource DiscordBridge_IconFont}"/>
+    </Style>
+    <!-- some of an item's Actions as icon buttons, by Key in the order of Tag ("react,reply,edit": Discord's hover bar; "remove": a file's) -->
+    <Style x:Key="DiscordBridge_QuickActionsStyle" TargetType="ItemsControl">
+        <Setter Property="Focusable" Value="False"/>
+        <Setter Property="ItemsSource">
+            <Setter.Value>
+                <MultiBinding Converter="{StaticResource DiscordBridge_QuickActionsConverter}">
+                    <Binding Path="Actions"/>
+                    <Binding Path="Tag" RelativeSource="{RelativeSource Self}"/>
+                </MultiBinding>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="ItemsPanel"><Setter.Value><ItemsPanelTemplate><StackPanel Orientation="Horizontal"/></ItemsPanelTemplate></Setter.Value></Setter>
+        <Setter Property="ItemTemplate"><Setter.Value><DataTemplate><Button Style="{DynamicResource DiscordBridge_ActionButtonStyle}"/></DataTemplate></Setter.Value></Setter>
+    </Style>
+
+    <!-- ===== Layout ===== -->
+    <!-- a popout's title bar (Content = the title or a panel; the separator under it) -->
+    <Style x:Key="DiscordBridge_PopoutHeaderStyle" TargetType="ContentControl">
+        <Setter Property="Focusable" Value="False"/>
+        <Setter Property="IsTabStop" Value="False"/>
+        <Setter Property="DockPanel.Dock" Value="Top"/>
+        <Setter Property="Padding" Value="16,12"/>
+        <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ContentControl">
+                    <Border Padding="{TemplateBinding Padding}" BorderThickness="0,0,0,1" BorderBrush="{DynamicResource PanelSeparatorBrush}">
+                        <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center"/>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <!-- a 1 px line between groups (Border) -->
+    <Style x:Key="DiscordBridge_SeparatorStyle" TargetType="Border">
+        <Setter Property="Height" Value="1"/>
+        <Setter Property="Margin" Value="8"/>
+        <Setter Property="Background" Value="{DynamicResource PanelSeparatorBrush}"/>
+    </Style>
+    <!-- one item drawn as a list's row (ContentControl, Tag = the list: "Posts"): your DiscordBridge_Template_<List>, else the built-in row -->
+    <Style x:Key="DiscordBridge_RowStyle" TargetType="ContentControl">
+        <Setter Property="Focusable" Value="False"/>
+        <Setter Property="db:BridgeElements.RowTemplate" Value="{Binding Tag, RelativeSource={RelativeSource Self}}"/>
+    </Style>
+    <!-- items drawn as a list's rows without the list (ItemsControl, Tag = the list: "VoiceUsers") -->
+    <Style x:Key="DiscordBridge_RowsStyle" TargetType="ItemsControl">
+        <Setter Property="Focusable" Value="False"/>
+        <Setter Property="db:BridgeElements.RowTemplate" Value="{Binding Tag, RelativeSource={RelativeSource Self}}"/>
+    </Style>
+</ResourceDictionary>

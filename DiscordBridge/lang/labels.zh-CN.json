@@ -1,0 +1,180 @@
+{
+  "Locale": "zh-CN",
+  "NativeName": "中文",
+  "Actions": {
+    "more": [
+      "更多"
+    ],
+    "mute": [
+      "静音"
+    ],
+    "deafen": [
+      "耳机静音"
+    ],
+    "settings": [
+      "用户设置"
+    ],
+    "joinVoice": [
+      "开始语音通话"
+    ],
+    "startCall": [
+      "开始语音通话"
+    ],
+    "startVideoCall": [
+      "开始视频通话"
+    ],
+    "pins": [
+      "已标注消息",
+      "标注信息"
+    ],
+    "addReaction": [
+      "添加反应"
+    ],
+    "edit": [
+      "编辑"
+    ],
+    "reply": [
+      "回复"
+    ],
+    "delete": [
+      "删除"
+    ],
+    "memberList": [
+      "显示成员名单",
+      "隐藏成员名单"
+    ],
+    "createDm": [
+      "创建群组私信"
+    ],
+    "camera": [
+      "打开相机"
+    ],
+    "shareScreen": [
+      "共享您的屏幕"
+    ],
+    "disconnect": [
+      "断开连接"
+    ]
+  },
+  "ChannelKinds": {
+    "text": [
+      "（文字频道）"
+    ],
+    "voice": [
+      "（语音频道）"
+    ],
+    "forum": [
+      "（论坛频道）"
+    ],
+    "announcement": [
+      "（公告频道）"
+    ]
+  },
+  "Statuses": {
+    "online": [
+      "在线",
+      "移动端在线"
+    ],
+    "dnd": [
+      "请勿打扰"
+    ],
+    "idle": [
+      "闲置"
+    ]
+  },
+  "Terms": {
+    "markAsRead": "标记为已读",
+    "friendsOnline": "在线",
+    "friendsAll": "全部",
+    "addFriend": "添加好友",
+    "friends": "好友",
+    "directMessages": "祭坛、骷髅等装饰品已经备好，让我们缅怀逝者，赞颂生命。现已上架商店。",
+    "message": "消息",
+    "call": "开始呼叫"
+  },
+  "SettingsFields": {
+    "voice_category": "麦克风",
+    "voice_input_output_device_split": "麦克风",
+    "voice_microphone_input_select": "麦克风",
+    "voice_speakers_output_select": "扬声器",
+    "voice_input_output_volume_split": "麦克风音量",
+    "voice_input_volume_setting": "麦克风音量",
+    "voice_output_volume_setting": "扬声器音量",
+    "voice_microphone_test_setting": "麦克风调试麦克风调试需要帮助吗？请查看故障排除指南。",
+    "voice_input_profile_category": "输入配置文件",
+    "voice_input_profile_setting": "输入配置文件",
+    "voice_input_sensitivity_field_set": "输入灵敏度",
+    "voice_noise_suppression_setting": "噪音抑制",
+    "voice_echo_cancellation_setting": "回音抵消",
+    "voice_push_to_talk_setting": "按键说话（有限制）",
+    "input_profile_voice_advanced_accordion": "自动增益控制",
+    "voice_automatic_gain_control_setting": "自动增益控制",
+    "advanced_voice_activity_processing_setting": "高级语音活动",
+    "voice_switch_channel_alert_setting": "切换语音频道警告",
+    "camera_category": "总是预览视频",
+    "camera_video_preview": "测试视频",
+    "camera_preview_preference": "总是预览视频",
+    "camera_selection_setting": "相机",
+    "streaming_category": "显示直播预览",
+    "streaming_show_stream_previews": "显示直播预览",
+    "sounds_category": "耳机静音",
+    "voice_and_video_sounds_list": "耳机静音",
+    "sounds_list_item_deafen": "耳机静音",
+    "sounds_list_item_undeafen": "取消耳机静音",
+    "sounds_list_item_mute": "静音",
+    "sounds_list_item_unmute": "取消静音",
+    "sounds_list_item_camera_on": "摄像头开启",
+    "sounds_list_item_camera_off": "摄像头关闭",
+    "sounds_list_item_disconnect": "语音连接已断开",
+    "sounds_list_item_ptt_start": "’按键说话‘开启",
+    "sounds_list_item_ptt_stop": "‘按键说话’关闭",
+    "sounds_list_item_user_join": "用户连接",
+    "sounds_list_item_user_leave": "用户离开",
+    "sounds_list_item_user_moved": "用户被挪动",
+    "sounds_list_item_call_calling": "拨号铃声",
+    "sounds_list_item_stream_started": "直播已开始",
+    "sounds_list_item_stream_ended": "直播已停止",
+    "sounds_list_item_stream_user_joined": "观众加入",
+    "sounds_list_item_stream_user_left": "观众离开",
+    "sounds_list_item_activity_launch": "小活动开始",
+    "sounds_list_item_activity_end": "小活动结束",
+    "sounds_list_item_activity_user_join": "小活动用户加入提示音",
+    "sounds_list_item_activity_user_left": "小活动用户离开",
+    "sounds_list_item_reconnect": "已受邀请发言",
+    "sounds_holiday_notice": "正在寻找活动音效包设置？您可以在通知中找到它。",
+    "voice_and_video_sounds_related_settings": "相关设置通知启用/禁用新消息和来电音效。",
+    "voice_and_video_to_notification_sounds_navigator": "通知启用/禁用新消息和来电音效。",
+    "soundboard_category": "声音板音量",
+    "soundboard_volume_setting": "声音板音量",
+    "entrance_sounds_setting": "入场音效",
+    "voice_and_video_diagnostics_category": "高级设置",
+    "voice_and_video_reset_all_settings": "重置所有语音和视频设置重置为默认的语音和视频设置。重置",
+    "language_and_time_category": "选择一种语言",
+    "language_select_setting": "选择一种语言",
+    "time_format_setting": "时间格式"
+  },
+  "SettingsRows": {
+    "account_panel": "帐户",
+    "account_info_category": "账号信息",
+    "account_password_security_category": "密码和安全中心",
+    "account_standing_category": "账号状态",
+    "account_family_center_category": "家庭中心",
+    "data_and_privacy_panel": "数据与隐私",
+    "messaging_permissions_panel": "消息权限",
+    "notifications_panel": "通知",
+    "nitro_panel": "Nitro2 周免费⏰ 仅需 $0 即可领取 2 周 Nitro 试用，还有 3",
+    "premium_guild_subscriptions_panel": "服务器助力",
+    "subscriptions_panel": "订阅",
+    "gift_panel": "礼物库",
+    "billing_panel": "账单",
+    "voice_and_video_panel": "语音和视频",
+    "appearance_panel": "外观",
+    "accessibility_panel": "可访问性",
+    "system_panel": "系统",
+    "language_and_time_panel": "语言和时间",
+    "activity_privacy_panel": "当前状态隐私",
+    "connected_apps_panel": "已关联 APP",
+    "developer_panel": "开发者",
+    "logout_sidebar_item": "登出"
+  }
+}

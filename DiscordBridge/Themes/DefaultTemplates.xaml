@@ -1,0 +1,447 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  DiscordBridge default look: loaded by the plugin into the lowest-priority dictionary, so any key defined by a theme wins.
+  Copy what you like into your theme; the pieces a theme's rows use by key are in Pieces.xaml. Colors come from the theme's own brushes (TextBrush, TextBrushDarker, PopupBackgroundBrush…)
+  plus the translucent tints below. Item properties: ELEMENTS.md. A theme uses these by key ({DynamicResource DiscordBridge_…});
+  the attached properties stay inside the plugin's own XAML, behind the keyed styles.
+-->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:db="clr-namespace:DiscordBridge;assembly=DiscordBridge"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <!-- ===== Look: the icon font and tints laid over the theme's background (Discord's darker rail and sidebars, row hover / selection) ===== -->
+    <FontFamily x:Key="DiscordBridge_IconFont">Segoe MDL2 Assets</FontFamily>
+    <SolidColorBrush x:Key="DiscordBridge_RailBrush" Color="#33000000"/>
+    <SolidColorBrush x:Key="DiscordBridge_ColumnBrush" Color="#1A000000"/>
+    <SolidColorBrush x:Key="DiscordBridge_RowHoverBrush" Color="#14FFFFFF"/>
+    <SolidColorBrush x:Key="DiscordBridge_RowSelectedBrush" Color="#26FFFFFF"/>
+    <SolidColorBrush x:Key="DiscordBridge_BrandBrush" Color="#5865F2"/>      <!-- Discord's blurple: ticked boxes, primary buttons -->
+    <SolidColorBrush x:Key="DiscordBridge_MentionBrush" Color="#F23F43"/>
+    <SolidColorBrush x:Key="DiscordBridge_LinkBrush" Color="#00A8FC"/>      <!-- links in message text (Discord's link blue) -->
+    <SolidColorBrush x:Key="DiscordBridge_AvatarPlaceholderBrush" Color="#5C5F66"/>
+    <SolidColorBrush x:Key="DiscordBridge_OnColorBrush" Color="White"/>          <!-- text on a colored fill: badges, tags, initials -->
+    <FontFamily x:Key="DiscordBridge_CodeFont">Consolas</FontFamily>             <!-- a text file's preview -->
+    <SolidColorBrush x:Key="DiscordBridge_MentionRowBrush" Color="#1AF0B232"/>   <!-- a message row that pings you (MentionsMe), and its left bar -->
+    <SolidColorBrush x:Key="DiscordBridge_MentionBarBrush" Color="#F0B232"/>
+    <SolidColorBrush x:Key="DiscordBridge_NewDividerBrush" Color="#F23F43"/>     <!-- Discord's "new" divider (IsFirstUnread) -->
+    <SolidColorBrush x:Key="DiscordBridge_SendFailedBrush" Color="#F23F43"/>     <!-- a message Discord refused (SendFailed); a pending one is drawn at half opacity -->
+    <SolidColorBrush x:Key="DiscordBridge_AppTagBrush" Color="#5865F2"/>         <!-- Discord's APP tag (IsBot) -->
+    <SolidColorBrush x:Key="DiscordBridge_MentionChipBrush" Color="#C9CDFB"/>    <!-- mention chips: users, channels, roles without a role color (@everyone too) -->
+    <SolidColorBrush x:Key="DiscordBridge_MentionChipBackBrush" Color="#3D5865F2"/>
+    <!-- every mention chip in Discord text (RichText, MessageBody, reply previews…): a Run or a channel chip's Hyperlink; a colored role keeps its color -->
+    <Style x:Key="DiscordBridge_MentionStyle" TargetType="Inline">
+        <Setter Property="Foreground" Value="{DynamicResource DiscordBridge_MentionChipBrush}"/>
+        <Setter Property="Background" Value="{DynamicResource DiscordBridge_MentionChipBackBrush}"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="TextDecorations" Value="{x:Null}"/>
+    </Style>
+    <!-- Discord's formatting in every Discord text (TextPart.Style): bold, italic, underline, strike and headings are drawn as such; these keys style the rest -->
+    <SolidColorBrush x:Key="DiscordBridge_CodeBackBrush" Color="#33000000"/>        <!-- `code` and ``` blocks -->
+    <SolidColorBrush x:Key="DiscordBridge_QuoteBarBrush" Color="#4E5058"/>          <!-- the bar left of a > quote -->
+    <SolidColorBrush x:Key="DiscordBridge_SpoilerBrush" Color="#1E1F22"/>           <!-- a ||spoiler|| until clicked -->
+    <SolidColorBrush x:Key="DiscordBridge_SpoilerRevealedBrush" Color="#1AFFFFFF"/>  <!-- behind a revealed spoiler (and every spoiler in ComposeBox) -->
+    <SolidColorBrush x:Key="DiscordBridge_TimestampBackBrush" Color="#1AFFFFFF"/>   <!-- <t:…> timestamps -->
+    <!-- `inline code` (and a code block's text in ComposeBox) -->
+    <Style x:Key="DiscordBridge_CodeStyle" TargetType="Inline">
+        <Setter Property="FontFamily" Value="{DynamicResource DiscordBridge_CodeFont}"/>
+        <Setter Property="Background" Value="{DynamicResource DiscordBridge_CodeBackBrush}"/>
+    </Style>
+    <!-- -# subtext (drawn at 0.8125 of the text's size) -->
+    <Style x:Key="DiscordBridge_SubtextStyle" TargetType="Inline">
+        <Setter Property="Foreground" Value="{DynamicResource TextBrushDarker}"/>
+    </Style>
+    <!-- a spoiler until clicked (then _SpoilerRevealedBrush behind it; the reveal is the plugin's, Discord is not told) -->
+    <Style x:Key="DiscordBridge_SpoilerStyle" TargetType="Inline">
+        <Setter Property="Foreground" Value="{DynamicResource DiscordBridge_SpoilerBrush}"/>
+        <Setter Property="Background" Value="{DynamicResource DiscordBridge_SpoilerBrush}"/>
+    </Style>
+    <!-- a <t:…> timestamp, in local time when its epoch is known (the full date as tooltip) -->
+    <Style x:Key="DiscordBridge_TimestampStyle" TargetType="Inline">
+        <Setter Property="Background" Value="{DynamicResource DiscordBridge_TimestampBackBrush}"/>
+    </Style>
+    <!-- ComposeBox: the Markdown markers you type (**, >, - …) stay in the text, dimmed -->
+    <Style x:Key="DiscordBridge_MarkdownMarkerStyle" TargetType="Inline">
+        <Setter Property="Foreground" Value="{DynamicResource TextBrushDarker}"/>
+    </Style>
+    <!-- a quote and a code block: a box on its own line around the text (drawn by the same renderer inside) -->
+    <!-- a > quote: Discord's bar on the left -->
+    <Style x:Key="DiscordBridge_QuoteStyle" TargetType="Border">
+        <Setter Property="BorderBrush" Value="{DynamicResource DiscordBridge_QuoteBarBrush}"/>
+        <Setter Property="BorderThickness" Value="4,0,0,0"/>
+        <Setter Property="CornerRadius" Value="4,0,0,4"/>
+        <Setter Property="Padding" Value="12,0,8,0"/>
+        <Setter Property="Margin" Value="0,2"/>
+    </Style>
+    <!-- a ``` code block's box; its text: _CodeBlockTextStyle -->
+    <Style x:Key="DiscordBridge_CodeBlockStyle" TargetType="Border">
+        <Setter Property="Background" Value="{DynamicResource DiscordBridge_CodeBackBrush}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource DiscordBridge_ColumnBrush}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="CornerRadius" Value="4"/>
+        <Setter Property="Padding" Value="8,6"/>
+        <Setter Property="Margin" Value="0,4"/>
+    </Style>
+    <!-- a code block's text: the code font, wrapped -->
+    <Style x:Key="DiscordBridge_CodeBlockTextStyle" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{DynamicResource DiscordBridge_CodeFont}"/>
+        <Setter Property="TextWrapping" Value="Wrap"/>
+    </Style>
+    <!-- Discord's presence palette -->
+    <SolidColorBrush x:Key="DiscordBridge_StatusBrush_online" Color="#23A55A"/>
+    <SolidColorBrush x:Key="DiscordBridge_StatusBrush_idle" Color="#F0B232"/>
+    <SolidColorBrush x:Key="DiscordBridge_StatusBrush_dnd" Color="#F23F43"/>
+    <SolidColorBrush x:Key="DiscordBridge_StatusBrush_offline" Color="#80848E"/>
+    <SolidColorBrush x:Key="DiscordBridge_StatusBrush_invisible" Color="#80848E"/>   <!-- your own status (MyStatus) only -->
+    <SolidColorBrush x:Key="DiscordBridge_StatusBrush_streaming" Color="#593695"/>
+
+    <!-- the view-model's Run as a command: CommandParameter="{Binding Do[call]}" Command="{DynamicResource DiscordBridge_RunCommand}" on a button
+         of a row (or a theme's own ItemsControl) runs that item's command -->
+    <x:Static x:Key="DiscordBridge_RunCommand" Member="db:BridgeElements.RunCommand"/>
+
+    <!-- ===== Converters ===== -->
+    <db:ImageConverter x:Key="DiscordBridge_ImageConverter"/>            <!-- URL → cached image; ConverterParameter = decode width (default 64, 0 = full) -->
+    <db:UrlToBrushConverter x:Key="DiscordBridge_UrlToBrushConverter"/>  <!-- URL → ImageBrush (rounded Borders); none = the placeholder brush -->
+    <db:BoolToVisibility x:Key="DiscordBridge_VisibleWhenTrue"/>
+    <db:BoolToVisibility x:Key="DiscordBridge_HiddenWhenTrue" VisibleWhen="False"/>
+    <db:EmptyToCollapsed x:Key="DiscordBridge_HiddenWhenEmpty"/>
+    <db:EmptyToCollapsed x:Key="DiscordBridge_VisibleWhenEmpty" Invert="True"/>
+    <db:PositiveToVisible x:Key="DiscordBridge_VisibleWhenPositive"/>
+    <db:InitialConverter x:Key="DiscordBridge_InitialConverter"/>
+    <db:AcronymConverter x:Key="DiscordBridge_AcronymConverter"/>
+    <db:UpperConverter x:Key="DiscordBridge_UpperConverter"/>
+    <db:StatusBrushConverter x:Key="DiscordBridge_StatusBrushConverter"/>
+    <db:KnownStatusConverter x:Key="DiscordBridge_KnownStatusConverter"/>
+    <db:ChannelGlyphConverter x:Key="DiscordBridge_ChannelGlyphConverter"/>
+    <db:ActionGlyphConverter x:Key="DiscordBridge_ActionGlyphConverter"/>
+    <db:QuickActionsConverter x:Key="DiscordBridge_QuickActionsConverter"/>
+    <db:FileGlyphConverter x:Key="DiscordBridge_FileGlyphConverter"/>    <!-- a file extension → its card's glyph (archive, code/text, audio, video, image, document) -->
+    <db:ExeIconConverter x:Key="DiscordBridge_ExeIconConverter"/>        <!-- a program's path (ShareSource.ExePath) → its icon -->
+    <db:FileTextConverter x:Key="DiscordBridge_FileTextConverter"/>      <!-- an AttachmentInfo → its text: Discord's cached preview bytes, else the rendered preview -->
+
+    <!-- ===== Icon buttons (the <Name>Icon elements): flat, dimmed, a tint on hover. A theme replaces all three with DiscordBridge_IconButtonStyle ===== -->
+    <Style x:Key="DiscordBridge_DefaultIconButtonStyle" TargetType="ButtonBase">
+        <Setter Property="Foreground" Value="{DynamicResource TextBrushDarker}"/>
+        <Setter Property="FontSize" Value="18"/>
+        <Setter Property="Padding" Value="6"/>
+        <Setter Property="MinWidth" Value="32"/>
+        <Setter Property="MinHeight" Value="32"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ButtonBase">
+                    <Border x:Name="bd" Background="Transparent" CornerRadius="4" Padding="{TemplateBinding Padding}">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="bd" Property="Background" Value="{DynamicResource DiscordBridge_RowHoverBrush}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True"><Setter Property="Foreground" Value="{DynamicResource TextBrush}"/></Trigger>
+            <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.4"/></Trigger>
+        </Style.Triggers>
+    </Style>
+    <Style x:Key="DiscordBridge_DefaultIconToggleStyle" TargetType="ToggleButton" BasedOn="{StaticResource DiscordBridge_DefaultIconButtonStyle}">
+        <Style.Triggers>
+            <Trigger Property="IsChecked" Value="True"><Setter Property="Foreground" Value="{DynamicResource TextBrush}"/></Trigger>
+        </Style.Triggers>
+    </Style>
+    <!-- mute / deafen: red while on, as Discord's crossed-out mic -->
+    <Style x:Key="DiscordBridge_DefaultIconAlertStyle" TargetType="ToggleButton" BasedOn="{StaticResource DiscordBridge_DefaultIconButtonStyle}">
+        <Style.Triggers>
+            <Trigger Property="IsChecked" Value="True"><Setter Property="Foreground" Value="{DynamicResource DiscordBridge_MentionBrush}"/></Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <!-- text switches (ReplyPing: Discord's "@ ON" / "@ OFF" in the reply bar): flat, bold, the accent while on. A theme replaces it with DiscordBridge_SwitchStyle -->
+    <!-- a place as a tab (the Friends page's Online / All / Pending / Blocked / Add Friend): a pill, the one shown filled -->
+    <Style x:Key="DiscordBridge_DefaultTabStyle" TargetType="ToggleButton">
+        <Setter Property="Foreground" Value="{DynamicResource TextBrushDarker}"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ToggleButton">
+                    <Border x:Name="pill" Background="Transparent" CornerRadius="4" Padding="8,2">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="pill" Property="Background" Value="{DynamicResource DiscordBridge_RowHoverBrush}"/><Setter Property="Foreground" Value="{DynamicResource TextBrush}"/></Trigger>
+                        <Trigger Property="IsChecked" Value="True"><Setter TargetName="pill" Property="Background" Value="{DynamicResource DiscordBridge_RowSelectedBrush}"/><Setter Property="Foreground" Value="{DynamicResource TextBrush}"/></Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <!-- Add Friend among the Friends tabs: green, white text; while shown, the green text on no fill (Discord's) -->
+    <Style x:Key="DiscordBridge_DefaultAddFriendTabStyle" TargetType="ToggleButton" BasedOn="{StaticResource DiscordBridge_DefaultTabStyle}">
+        <Setter Property="Foreground" Value="White"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ToggleButton">
+                    <Border x:Name="pill" Background="#248046" CornerRadius="4" Padding="8,2">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsChecked" Value="True"><Setter TargetName="pill" Property="Background" Value="Transparent"/><Setter Property="Foreground" Value="#2DC770"/></Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="DiscordBridge_DefaultSwitchStyle" TargetType="ToggleButton" BasedOn="{StaticResource DiscordBridge_DefaultIconButtonStyle}">
+        <Setter Property="FontSize" Value="{DynamicResource FontSizeSmall}"/>
+        <Setter Property="FontWeight" Value="Bold"/>
+        <Setter Property="Padding" Value="6,2"/>
+        <Setter Property="MinWidth" Value="0"/>
+        <Setter Property="MinHeight" Value="0"/>
+        <Style.Triggers>
+            <Trigger Property="IsChecked" Value="True"><Setter Property="Foreground" Value="{DynamicResource GlyphBrush}"/></Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <!-- Menu rows (the <Name>Row elements): glyph + text, full width, flat, a tint on hover, selected while a panel row is checked. A theme replaces it with DiscordBridge_RowButtonStyle -->
+    <Style x:Key="DiscordBridge_DefaultRowButtonStyle" TargetType="ButtonBase">
+        <Setter Property="Foreground" Value="{DynamicResource TextBrushDarker}"/>
+        <Setter Property="FontFamily" Value="{DynamicResource FontFamily}"/>
+        <Setter Property="FontSize" Value="{DynamicResource FontSize}"/>
+        <Setter Property="Padding" Value="8,7"/>
+        <Setter Property="HorizontalAlignment" Value="Stretch"/>
+        <Setter Property="HorizontalContentAlignment" Value="Left"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ButtonBase">
+                    <Border x:Name="bd" Background="Transparent" CornerRadius="4" Padding="{TemplateBinding Padding}">
+                        <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="bd" Property="Background" Value="{DynamicResource DiscordBridge_RowHoverBrush}"/>
+                        </Trigger>
+                        <Trigger Property="ToggleButton.IsChecked" Value="True">
+                            <Setter TargetName="bd" Property="Background" Value="{DynamicResource DiscordBridge_RowSelectedBrush}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True"><Setter Property="Foreground" Value="{DynamicResource TextBrush}"/></Trigger>
+            <Trigger Property="ToggleButton.IsChecked" Value="True"><Setter Property="Foreground" Value="{DynamicResource TextBrush}"/></Trigger>
+            <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.4"/></Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <!-- Discord's red count pill: <ContentControl Content="{Binding Mentions}" Style="{DynamicResource DiscordBridge_BadgeStyle}"/>; collapsed at 0 or null -->
+    <Style x:Key="DiscordBridge_BadgeStyle" TargetType="ContentControl">
+        <Setter Property="VerticalAlignment" Value="Center"/>
+        <Setter Property="Focusable" Value="False"/>
+        <Setter Property="IsTabStop" Value="False"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ContentControl">
+                    <Border Background="{DynamicResource DiscordBridge_MentionBrush}" CornerRadius="8" MinWidth="16" Height="16" Padding="4,0">
+                        <!-- a ContentPresenter: TemplateBinding does not convert the count to Text's string -->
+                        <ContentPresenter TextElement.Foreground="{DynamicResource DiscordBridge_OnColorBrush}" TextElement.FontSize="11" TextElement.FontWeight="Bold"
+                                          HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+            <Trigger Property="Content" Value="{x:Null}"><Setter Property="Visibility" Value="Collapsed"/></Trigger>
+            <Trigger Property="Content"><Trigger.Value><sys:Int32>0</sys:Int32></Trigger.Value><Setter Property="Visibility" Value="Collapsed"/></Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <!-- ===== Images (a theme's own rows use these instead of the plugin's attached properties) ===== -->
+    <!-- an image that may move (animated emoji, a_ avatar, GIF/WebP attachment, Discord's "GIF"): the URL in Tag, instead of Source. Decoded at
+         twice Width up to 64 px, else at Width/MaxWidth; nothing moves while hidden or in a game -->
+    <Style x:Key="DiscordBridge_AnimatedImageStyle" TargetType="Image">
+        <Setter Property="db:BridgeElements.AnimatedSource" Value="{Binding Tag, RelativeSource={RelativeSource Self}}"/>
+    </Style>
+    <!-- a round avatar, the URL in Tag (animated ones move); the placeholder brush until there is an image -->
+    <Style x:Key="DiscordBridge_AvatarStyle" TargetType="Ellipse">
+        <Setter Property="Fill" Value="{DynamicResource DiscordBridge_AvatarPlaceholderBrush}"/>
+        <Setter Property="db:BridgeElements.AnimatedFill" Value="{Binding Tag, RelativeSource={RelativeSource Self}}"/>
+    </Style>
+    <!-- the same, moving only while its row is hovered (Discord's emoji picker: one cell moves); decoded on the first hover -->
+    <Style x:Key="DiscordBridge_HoverAnimatedImageStyle" TargetType="Image">
+        <Setter Property="db:BridgeElements.AnimateOnHover" Value="True"/>
+        <Setter Property="db:BridgeElements.AnimatedSource" Value="{Binding Tag, RelativeSource={RelativeSource Self}}"/>
+    </Style>
+    <!-- live pixels, the item in Tag (a ShareSource: its window or screen; a video feed): captured at the Image's own size while it is shown,
+         never in a game; the last frame stays when it stops -->
+    <Style x:Key="DiscordBridge_LiveImageStyle" TargetType="Image">
+        <Setter Property="Stretch" Value="Uniform"/>
+        <Setter Property="db:BridgeElements.LiveSource" Value="{Binding Tag, RelativeSource={RelativeSource Self}}"/>
+    </Style>
+    <!-- a program's icon, its path in Tag (ShareSource.ExePath) -->
+    <Style x:Key="DiscordBridge_ExeIconStyle" TargetType="Image">
+        <Setter Property="Source" Value="{Binding Tag, RelativeSource={RelativeSource Self}, Converter={StaticResource DiscordBridge_ExeIconConverter}}"/>
+    </Style>
+    <!-- any Discord text, the text in Tag: emoji as images sized to the font (a name, a title, a poll answer…; Text would draw them white) -->
+    <Style x:Key="DiscordBridge_RichTextStyle" TargetType="TextBlock">
+        <Setter Property="db:BridgeElements.RichText" Value="{Binding Tag, RelativeSource={RelativeSource Self}}"/>
+    </Style>
+
+    <!-- ===== Row containers (DiscordBridge_DefaultItemStyle_<List>; a theme's DiscordBridge_ItemStyle_<List> or DiscordBridge_ListStyle wins) ===== -->
+    <Style x:Key="DiscordBridge_RowItemStyle" TargetType="ListBoxItem">
+        <Setter Property="Margin" Value="8,1"/>
+        <Setter Property="Padding" Value="8,4"/>
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ListBoxItem">
+                    <Border Background="{TemplateBinding Background}" CornerRadius="4" Padding="{TemplateBinding Padding}">
+                        <ContentPresenter/>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True"><Setter Property="Background" Value="{DynamicResource DiscordBridge_RowHoverBrush}"/></Trigger>
+            <Trigger Property="IsSelected" Value="True"><Setter Property="Background" Value="{DynamicResource DiscordBridge_RowSelectedBrush}"/></Trigger>
+        </Style.Triggers>
+    </Style>
+    <Style x:Key="DiscordBridge_DefaultItemStyle_Servers" TargetType="ListBoxItem" BasedOn="{StaticResource DiscordBridge_RowItemStyle}"/>
+    <Style x:Key="DiscordBridge_DefaultItemStyle_Channels" TargetType="ListBoxItem" BasedOn="{StaticResource DiscordBridge_RowItemStyle}"/>
+    <Style x:Key="DiscordBridge_DefaultItemStyle_Dms" TargetType="ListBoxItem" BasedOn="{StaticResource DiscordBridge_RowItemStyle}"/>
+    <Style x:Key="DiscordBridge_DefaultItemStyle_Friends" TargetType="ListBoxItem" BasedOn="{StaticResource DiscordBridge_RowItemStyle}">
+        <Setter Property="Padding" Value="8,8"/>
+    </Style>
+    <Style x:Key="DiscordBridge_DefaultItemStyle_Members" TargetType="ListBoxItem" BasedOn="{StaticResource DiscordBridge_RowItemStyle}"/>
+    <Style x:Key="DiscordBridge_DefaultItemStyle_VoiceUsers" TargetType="ListBoxItem" BasedOn="{StaticResource DiscordBridge_RowItemStyle}"/>
+    <Style x:Key="DiscordBridge_DefaultItemStyle_Reactors" TargetType="ListBoxItem" BasedOn="{StaticResource DiscordBridge_RowItemStyle}"/>
+    <Style x:Key="DiscordBridge_DefaultItemStyle_NewDmFriends" TargetType="ListBoxItem" BasedOn="{StaticResource DiscordBridge_RowItemStyle}">
+        <Setter Property="Padding" Value="8,6"/>
+    </Style>
+    <Style x:Key="DiscordBridge_DefaultItemStyle_ForwardDestinations" TargetType="ListBoxItem" BasedOn="{StaticResource DiscordBridge_RowItemStyle}">
+        <Setter Property="Padding" Value="8,6"/>
+    </Style>
+    <!-- the popout's tabs: Discord's modal tabs as pills, the open one filled -->
+    <Style x:Key="DiscordBridge_DefaultItemStyle_ReactorsTabs" TargetType="ListBoxItem" BasedOn="{StaticResource DiscordBridge_RowItemStyle}">
+        <Setter Property="Margin" Value="0,0,4,4"/>
+        <Setter Property="Padding" Value="6,2"/>
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding IsOpen}" Value="True"><Setter Property="Background" Value="{DynamicResource DiscordBridge_RowSelectedBrush}"/></DataTrigger>
+        </Style.Triggers>
+    </Style>
+    <!-- forum cards: Discord's rounded tiles, a gap between them, the hover tint as the card's own background -->
+    <Style x:Key="DiscordBridge_DefaultItemStyle_Posts" TargetType="ListBoxItem" BasedOn="{StaticResource DiscordBridge_RowItemStyle}">
+        <Setter Property="Margin" Value="0,0,0,8"/>
+        <Setter Property="Padding" Value="16,12"/>
+        <Setter Property="Background" Value="{DynamicResource DiscordBridge_RowHoverBrush}"/>
+    </Style>
+    <Style x:Key="DiscordBridge_DefaultItemStyle_SearchResults" TargetType="ListBoxItem" BasedOn="{StaticResource DiscordBridge_RowItemStyle}"/>
+    <Style x:Key="DiscordBridge_DefaultItemStyle_HistoryConversations" TargetType="ListBoxItem" BasedOn="{StaticResource DiscordBridge_RowItemStyle}"/>
+    <!-- the call's videos side by side: Discord's tiles, a ring on hover (a click focuses), no selection tint -->
+    <Style x:Key="DiscordBridge_DefaultItemStyle_VideoFeeds" TargetType="ListBoxItem" BasedOn="{StaticResource DiscordBridge_RowItemStyle}">
+        <Setter Property="Margin" Value="4"/>
+        <Setter Property="Padding" Value="0"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ListBoxItem">
+                    <Grid>
+                        <ContentPresenter/>
+                        <Border x:Name="ring" CornerRadius="8" BorderThickness="2" BorderBrush="Transparent" IsHitTestVisible="False"/>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="ring" Property="BorderBrush" Value="{DynamicResource GlyphBrush}"/></Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <!-- the people in a call without video: avatars side by side, nothing to select -->
+    <Style x:Key="DiscordBridge_DefaultItemStyle_CallUsers" TargetType="ListBoxItem" BasedOn="{StaticResource DiscordBridge_RowItemStyle}">
+        <Setter Property="Padding" Value="0"/>
+        <Setter Property="Focusable" Value="False"/>
+        <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ListBoxItem"><ContentPresenter/></ControlTemplate></Setter.Value></Setter>
+    </Style>
+    <Style x:Key="DiscordBridge_DefaultItemStyle_CallAvatars" TargetType="ListBoxItem" BasedOn="{StaticResource DiscordBridge_DefaultItemStyle_CallUsers}"/>
+    <Style x:Key="DiscordBridge_DefaultItemStyle_VideoStrip" TargetType="ListBoxItem" BasedOn="{StaticResource DiscordBridge_DefaultItemStyle_VideoFeeds}">
+        <Setter Property="Margin" Value="0,0,6,0"/>
+    </Style>
+    <!-- the share picker's tiles: Discord's dialog grid, a ring on hover -->
+    <Style x:Key="DiscordBridge_DefaultItemStyle_ShareSources" TargetType="ListBoxItem" BasedOn="{StaticResource DiscordBridge_RowItemStyle}">
+        <Setter Property="Margin" Value="0,0,8,8"/>
+        <Setter Property="Padding" Value="6"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ListBoxItem">
+                    <Border x:Name="ring" Background="{TemplateBinding Background}" BorderBrush="Transparent" BorderThickness="2" CornerRadius="8" Padding="{TemplateBinding Padding}">
+                        <ContentPresenter/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="ring" Property="BorderBrush" Value="{DynamicResource GlyphBrush}"/></Trigger>
+                        <Trigger Property="IsSelected" Value="True"><Setter TargetName="ring" Property="BorderBrush" Value="{DynamicResource GlyphBrush}"/></Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="DiscordBridge_DefaultItemStyle_Notifications" TargetType="ListBoxItem" BasedOn="{StaticResource DiscordBridge_RowItemStyle}">
+        <Setter Property="Padding" Value="8,6"/>
+    </Style>
+    <!-- the upload tray: Discord's tiles side by side, no selection tint -->
+    <Style x:Key="DiscordBridge_DefaultItemStyle_ComposeAttachments" TargetType="ListBoxItem" BasedOn="{StaticResource DiscordBridge_RowItemStyle}">
+        <Setter Property="Margin" Value="0,0,8,0"/>
+        <Setter Property="Padding" Value="8"/>
+        <Setter Property="Background" Value="{DynamicResource DiscordBridge_ColumnBrush}"/>
+        <Setter Property="HorizontalContentAlignment" Value="Left"/>
+        <Style.Triggers>
+            <Trigger Property="IsSelected" Value="True"><Setter Property="Background" Value="{DynamicResource DiscordBridge_ColumnBrush}"/></Trigger>
+        </Style.Triggers>
+    </Style>
+    <!-- the controller strip: compact tiles that wrap -->
+    <Style x:Key="DiscordBridge_DefaultItemStyle_SelectedActions" TargetType="ListBoxItem" BasedOn="{StaticResource DiscordBridge_RowItemStyle}">
+        <Setter Property="Margin" Value="0,0,4,4"/>
+        <Setter Property="Padding" Value="8,4"/>
+        <Setter Property="HorizontalContentAlignment" Value="Left"/>
+    </Style>
+    <Style x:Key="DiscordBridge_DefaultItemStyle_EmojiCategories" TargetType="ListBoxItem" BasedOn="{StaticResource DiscordBridge_RowItemStyle}">
+        <Setter Property="Margin" Value="4,2"/>
+        <Setter Property="Padding" Value="4"/>
+        <Setter Property="HorizontalContentAlignment" Value="Center"/>
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding IsOpen}" Value="True"><Setter Property="Background" Value="{DynamicResource DiscordBridge_RowSelectedBrush}"/></DataTrigger>
+        </Style.Triggers>
+    </Style>
+    <Style x:Key="DiscordBridge_DefaultItemStyle_EmojiBrowser" TargetType="ListBoxItem" BasedOn="{StaticResource DiscordBridge_RowItemStyle}">
+        <Setter Property="Margin" Value="0"/>
+        <Setter Property="Padding" Value="4"/>
+    </Style>
+    <Style x:Key="DiscordBridge_DefaultItemStyle_Stickers" TargetType="ListBoxItem" BasedOn="{StaticResource DiscordBridge_RowItemStyle}">
+        <Setter Property="Margin" Value="2"/>
+        <Setter Property="Padding" Value="4"/>
+    </Style>
+    <Style x:Key="DiscordBridge_DefaultItemStyle_Gifs" TargetType="ListBoxItem" BasedOn="{StaticResource DiscordBridge_RowItemStyle}">
+        <Setter Property="Margin" Value="2"/>
+        <Setter Property="Padding" Value="2"/>
+    </Style>
+    <Style x:Key="DiscordBridge_DefaultItemStyle_Messages" TargetType="ListBoxItem" BasedOn="{StaticResource DiscordBridge_RowItemStyle}">
+        <Setter Property="Margin" Value="0"/>
+        <Setter Property="Padding" Value="16,2,48,2"/>
+    </Style>
+    <Style x:Key="DiscordBridge_DefaultItemStyle_Pinned" TargetType="ListBoxItem" BasedOn="{StaticResource DiscordBridge_DefaultItemStyle_Messages}"/>
+    <Style x:Key="DiscordBridge_DefaultItemStyle_HistoryMessages" TargetType="ListBoxItem" BasedOn="{StaticResource DiscordBridge_DefaultItemStyle_Messages}"/>
+    <!-- the rail draws its own hover / open state -->
+    <Style x:Key="DiscordBridge_DefaultItemStyle_ServerRail" TargetType="ListBoxItem">
+        <Setter Property="Margin" Value="0,0,0,8"/>
+        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+        <Setter Property="Template">
+            <Setter.Value><ControlTemplate TargetType="ListBoxItem"><ContentPresenter/></ControlTemplate></Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

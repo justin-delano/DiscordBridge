@@ -1,0 +1,180 @@
+{
+  "Locale": "lt",
+  "NativeName": "Lietuviškai",
+  "Actions": {
+    "more": [
+      "Daugiau"
+    ],
+    "mute": [
+      "Nutildyti"
+    ],
+    "deafen": [
+      "Išjungti garsą"
+    ],
+    "settings": [
+      "Naudotojo Nustatymai"
+    ],
+    "joinVoice": [
+      "Pradėti skambutį"
+    ],
+    "startCall": [
+      "Pradėti skambutį"
+    ],
+    "startVideoCall": [
+      "Pradėti vaizdo skambutį"
+    ],
+    "pins": [
+      "Prisegtos Žinutės",
+      "Prisegti Pranešimą"
+    ],
+    "addReaction": [
+      "Pridėti reakciją"
+    ],
+    "edit": [
+      "Redaguoti"
+    ],
+    "reply": [
+      "Atsakyti"
+    ],
+    "delete": [
+      "Ištrinti"
+    ],
+    "memberList": [
+      "Rodyti narių sąrašą",
+      "Nerodyti narių sąrašo"
+    ],
+    "createDm": [
+      "Nauja grupinė AŽ"
+    ],
+    "camera": [
+      "Įjungti kamerą"
+    ],
+    "shareScreen": [
+      "Bendrinti savo ekraną"
+    ],
+    "disconnect": [
+      "Atsijungti"
+    ]
+  },
+  "ChannelKinds": {
+    "text": [
+      "(teksto kanalas)"
+    ],
+    "forum": [
+      "(forumo kanalas)"
+    ],
+    "announcement": [
+      "(pranešimų kanalas)"
+    ],
+    "voice": [
+      "(balso kanalas)"
+    ]
+  },
+  "Statuses": {
+    "online": [
+      "Prisijungęs",
+      "Prisijungęs per mobilųjį įrenginį"
+    ],
+    "dnd": [
+      "Netrukdyti"
+    ],
+    "idle": [
+      "Pasitraukęs"
+    ]
+  },
+  "Terms": {
+    "markAsRead": "Žymėti Kaip Skaitytą",
+    "friendsOnline": "Prisijungęs",
+    "friendsAll": "Visi",
+    "addFriend": "Pridėti draugą",
+    "friends": "Draugai",
+    "directMessages": "Asmeninės žinutės",
+    "message": "Pranešimas",
+    "call": "Pradėti pokalbį"
+  },
+  "SettingsFields": {
+    "voice_category": "Mikrofonas",
+    "voice_input_output_device_split": "Mikrofonas",
+    "voice_microphone_input_select": "Mikrofonas",
+    "voice_speakers_output_select": "Garsiakalbis",
+    "voice_input_output_volume_split": "Mikrofono garsumas",
+    "voice_input_volume_setting": "Mikrofono garsumas",
+    "voice_output_volume_setting": "Garsiakalbio garsumas",
+    "voice_microphone_test_setting": "Sustabdyti patikrinimąMikrofono patikrinimas",
+    "voice_input_profile_category": "Įvesties profilis",
+    "voice_input_profile_setting": "Įvesties profilis",
+    "voice_input_sensitivity_field_set": "Įvesties Jautrumas",
+    "voice_noise_suppression_setting": "Triukšmo slopinimas",
+    "voice_echo_cancellation_setting": "Aido Slopinimas",
+    "voice_push_to_talk_setting": "Funkcija Push to talk (ribota)",
+    "input_profile_voice_advanced_accordion": "Automatinis Balso Reguliavimas",
+    "voice_automatic_gain_control_setting": "Automatinis Balso Reguliavimas",
+    "advanced_voice_activity_processing_setting": "Išplėstinė Balso Veikla",
+    "voice_switch_channel_alert_setting": "Balso kanalo keitimo įspėjimas",
+    "camera_category": "Visada iš pradžių peržiūrėti vaizdą",
+    "camera_video_preview": "Tikrinti Vaizdą",
+    "camera_preview_preference": "Visada iš pradžių peržiūrėti vaizdą",
+    "camera_selection_setting": "Vaizdo kamera",
+    "streaming_category": "Rodyti transliacijų peržiūras",
+    "streaming_show_stream_previews": "Rodyti transliacijų peržiūras",
+    "sounds_category": "Išjungti Garsą",
+    "voice_and_video_sounds_list": "Išjungti Garsą",
+    "sounds_list_item_deafen": "Išjungti Garsą",
+    "sounds_list_item_undeafen": "Įjungti Garsą",
+    "sounds_list_item_mute": "Nutildyti",
+    "sounds_list_item_unmute": "Atšaukti nutildymą",
+    "sounds_list_item_camera_on": "Kamera įjungta",
+    "sounds_list_item_camera_off": "Kamera išjungta",
+    "sounds_list_item_disconnect": "Balso Ryšys Atjungtas",
+    "sounds_list_item_ptt_start": "Įjungti PTT",
+    "sounds_list_item_ptt_stop": "Išjungti PTT",
+    "sounds_list_item_user_join": "Nario Prisijungimas",
+    "sounds_list_item_user_leave": "Nario Atsijungimas",
+    "sounds_list_item_user_moved": "Vartotojas Perkeltas",
+    "sounds_list_item_call_calling": "Einamasis Skambutis",
+    "sounds_list_item_stream_started": "Transliacija prasidėjo",
+    "sounds_list_item_stream_ended": "Transliacija sustabdyta",
+    "sounds_list_item_stream_user_joined": "Stebėtojo prisijungimas",
+    "sounds_list_item_stream_user_left": "Stebėtojo išėjimas",
+    "sounds_list_item_activity_launch": "Veiklos pradžia",
+    "sounds_list_item_activity_end": "Veiklos pabaiga",
+    "sounds_list_item_activity_user_join": "Naudotojo prisijungimas prie veiklos",
+    "sounds_list_item_activity_user_left": "Naudotojo atsijungimas nuo veiklos",
+    "sounds_list_item_reconnect": "Pakviesta kalbėti",
+    "sounds_holiday_notice": "pranešimuose",
+    "voice_and_video_sounds_related_settings": "Susiję nustatymai",
+    "voice_and_video_to_notification_sounds_navigator": "Pranešimai",
+    "soundboard_category": "Garsų grotuvo garsas",
+    "soundboard_volume_setting": "Garsų grotuvo garsas",
+    "entrance_sounds_setting": "Įėjimo garsas",
+    "voice_and_video_diagnostics_category": "Išplėstiniai",
+    "voice_and_video_reset_all_settings": "Atstatyti visus garso ir vaizdo nustatymus",
+    "language_and_time_category": "Pasirink kalbą",
+    "language_select_setting": "Pasirink kalbą",
+    "time_format_setting": "Laiko formatas"
+  },
+  "SettingsRows": {
+    "account_panel": "Paskyra",
+    "account_info_category": "Paskyros informacija",
+    "account_password_security_category": "Slaptažodis ir saugumas",
+    "account_standing_category": "Paskyros būsena",
+    "account_family_center_category": "Šeimos skyrius",
+    "data_and_privacy_panel": "Duomenys ir privatumas",
+    "messaging_permissions_panel": "Žinučių leidimai",
+    "notifications_panel": "Pranešimai",
+    "nitro_panel": "Nitro2 sav. nemokamai⏰ Liko tik 3 dienos",
+    "premium_guild_subscriptions_panel": "Serverio stiprinimas",
+    "subscriptions_panel": "Prenumeratos",
+    "gift_panel": "Dovanų atsargos",
+    "billing_panel": "Atsiskaitymas",
+    "voice_and_video_panel": "Garsas ir Vaizdas",
+    "appearance_panel": "Išvaizda",
+    "accessibility_panel": "Pritaikymas neįgaliesiems",
+    "system_panel": "Sistema",
+    "language_and_time_panel": "Kalba ir laikas",
+    "activity_privacy_panel": "Veiklos privatumas",
+    "connected_apps_panel": "Susietos programėlės",
+    "developer_panel": "Programuotojui",
+    "logout_sidebar_item": "Atsijungti"
+  }
+}

@@ -1,0 +1,212 @@
+﻿<!--
+  Theme sample: Discord's pieces in a layout of your own. A theme needs three kinds of markup only (THEME-GUIDE.md, every name in ELEMENTS.md):
+  ContentControl x:Name="DiscordBridge_<Element>" slots, {PluginSettings Plugin=DiscordBridge, Path=…} bindings and {DynamicResource DiscordBridge_…} keys.
+  Every slot is optional. All of Discord in one slot: <ContentControl x:Name="DiscordBridge_Sidebar"/>.
+  Row selection binds to IsOpen, which notifies in place so an open-state trigger keeps the row's content and menu settings.
+  Bind the list collections directly: saved rows paint first, live reads change them in place, scrolling to the end loads more pages.
+  Discord text (MessageBodyStyle, RichTextStyle) draws @user / @role / #channel chips with DiscordBridge_MentionStyle (an Inline style: define your own to restyle),
+  and Discord's formatting: DiscordBridge_CodeStyle, _SubtextStyle, _SpoilerStyle, _TimestampStyle (Inline styles), _QuoteStyle / _CodeBlockStyle (Border styles).
+-->
+<Grid xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Visibility="{PluginStatus Plugin=DiscordBridge, Status=Installed}">
+    <!-- Your own rows. Put them in your theme's resources (the lists look them up there); without them the built-in rows show.
+         Only keyed pieces (DiscordBridge_…Style) and theme brushes: nothing here needs the plugin's assembly. The message row: day and "new"
+         dividers, the quoted message (a click jumps to it), avatar, author in the role color, role icon, APP / OP tags, text (Discord's inline
+         editor in its place while the row is edited: BeingEdited + DiscordBridge_EditBoxStyle), "(edited)",
+         attachments, embeds, stickers, poll, a system row's facts, reactions, a quick react (Do[verb] = this row's command for the verb), the
+         tint of a row that pings you, and Discord's hover "more" (the row's whole menu).
+    <DataTemplate x:Key="DiscordBridge_Template_Dms">
+        <DockPanel>
+            <Grid DockPanel.Dock="Left" Width="24" Height="24">
+                <ContentControl Style="{DynamicResource DiscordBridge_AvatarInitialStyle}" FontSize="11" Content="{Binding Name}" Tag="{Binding AvatarUrl}"/>
+                <Ellipse Style="{DynamicResource DiscordBridge_StatusDotStyle}" Tag="{Binding Status}" Width="8" Height="8"/>
+            </Grid>
+            <ContentControl DockPanel.Dock="Right" Style="{DynamicResource DiscordBridge_BadgeStyle}" Content="{Binding Mentions}"/>
+            <Button DockPanel.Dock="Right" Style="{DynamicResource DiscordBridge_FlatButtonStyle}" Content="×" CommandParameter="{Binding Do[close]}" Command="{DynamicResource DiscordBridge_RunCommand}"/>
+            <TextBlock Style="{DynamicResource DiscordBridge_RichTextStyle}" Tag="{Binding Name}" Margin="8,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+        </DockPanel>
+    </DataTemplate>
+    <DataTemplate x:Key="DiscordBridge_Template_Messages">
+        <Border x:Name="row" Padding="4,6" BorderThickness="0" Background="Transparent">
+            <DockPanel>
+                <TextBlock x:Name="day" DockPanel.Dock="Top" Text="{Binding DayText}" HorizontalAlignment="Center" Visibility="Collapsed"/>
+                <Border x:Name="unread" DockPanel.Dock="Top" Height="1" Background="{DynamicResource DiscordBridge_NewDividerBrush}" Visibility="Collapsed"/>
+                <Button x:Name="reply" DockPanel.Dock="Top" Style="{DynamicResource DiscordBridge_FlatButtonStyle}" Margin="42,0,0,2"
+                        CommandParameter="{Binding JumpCommand}" Command="{DynamicResource DiscordBridge_RunCommand}">
+                    <TextBlock Style="{DynamicResource DiscordBridge_RichTextStyle}" Tag="{Binding ReplyParts}" Opacity="0.7" TextTrimming="CharacterEllipsis"/>
+                </Button>
+                <ContentControl DockPanel.Dock="Left" Style="{DynamicResource DiscordBridge_AvatarInitialStyle}" Width="32" Height="32" VerticalAlignment="Top"
+                                Content="{Binding Author}" Tag="{Binding AvatarUrl}"/>
+                <Button x:Name="more" DockPanel.Dock="Right" Style="{DynamicResource DiscordBridge_MenuButtonStyle}" VerticalAlignment="Top" Visibility="Hidden"/>
+                <StackPanel Margin="10,0,0,0">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Style="{DynamicResource DiscordBridge_AuthorNameStyle}" Tag="{Binding Author}" FontWeight="SemiBold"/>
+                        <Image x:Name="role" Style="{DynamicResource DiscordBridge_AnimatedImageStyle}" Tag="{Binding RoleIconUrl}" Width="16" Height="16" Margin="4,0"/>
+                        <ContentControl x:Name="app" Style="{DynamicResource DiscordBridge_ChipStyle}" Content="{DynamicResource LOCDiscordBridge_AppTag}" Visibility="Collapsed"/>
+                        <ContentControl x:Name="op" Style="{DynamicResource DiscordBridge_ChipStyle}" Content="{DynamicResource LOCDiscordBridge_OriginalPoster}" Visibility="Collapsed"/>
+                    </StackPanel>
+                    <TextBlock x:Name="forwarded" Text="{DynamicResource LOCDiscordBridge_Forwarded}" Opacity="0.6" FontSize="10" Visibility="Collapsed"/>
+                    <TextBlock x:Name="body" Style="{DynamicResource DiscordBridge_MessageBodyStyle}"/>
+                    <ContentControl x:Name="editor" Style="{DynamicResource DiscordBridge_EditBoxStyle}" Visibility="Collapsed"/>
+                    <TextBlock x:Name="edited" Text="{DynamicResource LOCDiscordBridge_Edited}" Opacity="0.6" FontSize="10" Visibility="Collapsed"/>
+                    <ItemsControl Style="{DynamicResource DiscordBridge_AttachmentsStyle}"/>
+                    <ItemsControl Style="{DynamicResource DiscordBridge_EmbedsStyle}"/>
+                    <ItemsControl Style="{DynamicResource DiscordBridge_LinkButtonsStyle}"/>
+                    <ItemsControl Style="{DynamicResource DiscordBridge_StickersStyle}"/>
+                    <ContentControl Style="{DynamicResource DiscordBridge_PollStyle}"/>
+                    <ContentControl Style="{DynamicResource DiscordBridge_ThreadBoxStyle}"/>
+                    <ContentControl Style="{DynamicResource DiscordBridge_SystemStyle}"/>
+                    <ItemsControl Style="{DynamicResource DiscordBridge_ReactionsStyle}"/>
+                    <Button HorizontalAlignment="Left" CommandParameter="{Binding Do[react:👍]}" Command="{DynamicResource DiscordBridge_RunCommand}">
+                        <TextBlock Style="{DynamicResource DiscordBridge_RichTextStyle}" Tag="👍"/>
+                    </Button>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+        <DataTemplate.Triggers>
+            <DataTrigger Binding="{Binding IsFirstOfDay}" Value="True"><Setter TargetName="day" Property="Visibility" Value="Visible"/></DataTrigger>
+            <DataTrigger Binding="{Binding IsFirstUnread}" Value="True"><Setter TargetName="unread" Property="Visibility" Value="Visible"/></DataTrigger>
+            <DataTrigger Binding="{Binding MentionsMe}" Value="True">
+                <Setter TargetName="row" Property="Background" Value="{DynamicResource DiscordBridge_MentionRowBrush}"/>
+                <Setter TargetName="row" Property="BorderBrush" Value="{DynamicResource DiscordBridge_MentionBarBrush}"/>
+                <Setter TargetName="row" Property="BorderThickness" Value="2,0,0,0"/>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding ReplyTo}" Value="{x:Null}"><Setter TargetName="reply" Property="Visibility" Value="Collapsed"/></DataTrigger>
+            <DataTrigger Binding="{Binding ReplyTo}" Value=""><Setter TargetName="reply" Property="Visibility" Value="Collapsed"/></DataTrigger>
+            <DataTrigger Binding="{Binding RoleIconUrl}" Value="{x:Null}"><Setter TargetName="role" Property="Visibility" Value="Collapsed"/></DataTrigger>
+            <DataTrigger Binding="{Binding RoleIconUrl}" Value=""><Setter TargetName="role" Property="Visibility" Value="Collapsed"/></DataTrigger>
+            <DataTrigger Binding="{Binding IsBot}" Value="True"><Setter TargetName="app" Property="Visibility" Value="Visible"/></DataTrigger>
+            <DataTrigger Binding="{Binding IsOp}" Value="True"><Setter TargetName="op" Property="Visibility" Value="Visible"/></DataTrigger>
+            <DataTrigger Binding="{Binding Edited}" Value="True"><Setter TargetName="edited" Property="Visibility" Value="Visible"/></DataTrigger>
+            <DataTrigger Binding="{Binding IsForwarded}" Value="True"><Setter TargetName="forwarded" Property="Visibility" Value="Visible"/></DataTrigger>
+            <DataTrigger Binding="{Binding BeingEdited}" Value="True"><Setter TargetName="body" Property="Visibility" Value="Collapsed"/><Setter TargetName="editor" Property="Visibility" Value="Visible"/></DataTrigger>
+            <DataTrigger Binding="{Binding Pending}" Value="True"><Setter TargetName="row" Property="Opacity" Value="0.5"/></DataTrigger>
+            <DataTrigger Binding="{Binding SendFailed}" Value="True"><Setter TargetName="row" Property="Opacity" Value="1"/><Setter TargetName="row" Property="TextElement.Foreground" Value="{DynamicResource DiscordBridge_SendFailedBrush}"/></DataTrigger>
+            <Trigger SourceName="row" Property="IsMouseOver" Value="True"><Setter TargetName="more" Property="Visibility" Value="Visible"/></Trigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+    -->
+    <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="72"/><ColumnDefinition Width="240"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/>
+    </Grid.ColumnDefinitions>
+
+    <ContentControl Grid.Column="0" x:Name="DiscordBridge_ServerColumn"/>    <!-- Home + server icons and folders (a click opens / closes a folder in Discord too) -->
+
+    <DockPanel Grid.Column="1">
+        <StackPanel DockPanel.Dock="Bottom">
+            <ContentControl x:Name="DiscordBridge_WebBlockedBanner"/>       <!-- shows itself only while a Discord popup blocks the web session -->
+            <ContentControl x:Name="DiscordBridge_CallBanner"/>             <!-- shows itself only while ringing -->
+            <ContentControl x:Name="DiscordBridge_ElsewhereBanner"/>        <!-- shows itself only while you are in voice on another device -->
+            <ContentControl x:Name="DiscordBridge_VoicePanel"/>             <!-- shows itself only in a call -->
+            <!-- a user panel of your own: single elements and your own controls on the same data -->
+            <DockPanel Margin="8">
+                <Grid DockPanel.Dock="Left">
+                    <ContentControl x:Name="DiscordBridge_MyAvatar"/>
+                    <Ellipse Style="{DynamicResource DiscordBridge_StatusDotStyle}" Tag="{PluginSettings Plugin=DiscordBridge, Path=MyStatus}"/>
+                </Grid>
+                <ContentControl DockPanel.Dock="Right" x:Name="DiscordBridge_DeafenIcon"/>
+                <ContentControl DockPanel.Dock="Right" x:Name="DiscordBridge_MuteIcon"/>
+                <StackPanel VerticalAlignment="Center" Margin="8,0">
+                    <ContentControl x:Name="DiscordBridge_MyName"/>
+                    <!-- your status as words + the custom status line; the MyStatus element is the dropdown that sets it -->
+                    <TextBlock Text="{PluginSettings Plugin=DiscordBridge, Path=MyStatusLabel}" Opacity="0.7"/>
+                    <ContentControl x:Name="DiscordBridge_CustomStatus"/>
+                </StackPanel>
+            </DockPanel>
+            <!-- a status button of your own: Command + CommandParameter "status.set:dnd", "status.custom:brb" ("status.custom" clears it).
+                 A toggle of your own binds IsChecked OneWay (Path=Deafened, Mode=OneWay), or a click flips it locally and drops the binding -->
+            <Button Content="{DynamicResource LOCDiscordBridge_Status_dnd}" Margin="8,0,8,8"
+                    Command="{PluginSettings Plugin=DiscordBridge, Path=Run}" CommandParameter="status.set:dnd"/>
+            <!-- the people in your call, with your own Mute / User Volume of each on right-click (LocalMuted, Volume 0–100 on every row;
+                 a button of your own in a row: CommandParameter="{Binding Do[mute]}"); a LIVE person (Streaming) watched by Do[watch] -->
+            <ContentControl x:Name="DiscordBridge_VoiceUsers" Margin="8,0"/>
+        </StackPanel>
+        <ContentControl x:Name="DiscordBridge_ChannelColumn"/>              <!-- Home: DMs; a server: its channels -->
+    </DockPanel>
+
+    <Grid Grid.Column="2">
+        <ContentControl x:Name="DiscordBridge_Chat"/>                       <!-- header, messages, composer, popouts -->
+        <!-- or a chat of your own: the title (Discord's icon or avatar and a thread's parent; the name alone: OpenTitle), the messages, the composer (the typing line and Discord's character counter included; alone: DiscordBridge_Typing / DiscordBridge_ComposeCount, or TypingText /
+             SomeoneTyping / TypingUsers; files: DiscordBridge_AttachIcon + DiscordBridge_ComposeAttachments, shown while HasComposeAttachments; the formatting toolbar: DiscordBridge_FormatBar, shown while HasComposeSelection); a popout of your own (Tag = the panel: an outside click or Esc closes it); any conversation as stored,
+             read-only, beside the live one (the history list's selection shows it, scrolling up pages older); notifications (badges that rose,
+             Discord web's own notifications, calls; NotificationSeq changes once per event: THEME-GUIDE "Notifications"); stickers (the
+             Stickers element loads the list itself, a list of your own runs "stickers.list" once; a press sends one alone into the open
+             conversation; a sticker whose image is missing: MediaMissing, show its Name); GIFs (DiscordBridge_GifPopout: GifSearchTab / GifFavoritesTab, GifSearchBox over Gifs,
+             Klipy's search (Tenor's as the fallback) read by the plugin, no Discord; a list of your own binds Gifs and runs "gifs.list" once; a press sends the GIF's link,
+             which Discord shows as the GIF; GifsNote over an empty list, GifsLoading while a search reads); Select Friends for a new DM or group DM
+             (DiscordBridge_NewDmPopout, opened by DiscordBridge_NewDmIcon, visible while NewdmShown); a forum post beside its cards (while
+             PostBeside: DiscordBridge_Posts next to the post's Messages, DiscordBridge_PostFullIcon / DiscordBridge_PostCloseIcon over the post:
+             THEME-GUIDE "Forums"); Share's picker as Discord's dialog
+             (DiscordBridge_SharePopout, visible while ShareShown) and the call's videos live (DiscordBridge_CallView: grid, focus, call bar; or your own tiles with
+             DiscordBridge_LiveImageStyle, Tag = a VideoFeed's Live: THEME-GUIDE "Voice and calls"; another conversation open = PipVideo while HasPip,
+             Discord's picture-in-picture, its FocusCommand opens the call view); inline videos (the built-in attachment and embed cards play
+             video files and YouTube; a card of your own: DiscordBridge_MediaPlayerStyle in the poster's cell, DataContext = the item: THEME-GUIDE "Messages")
+        <DockPanel>
+            <ContentControl DockPanel.Dock="Top" x:Name="DiscordBridge_ChatTitle"/>
+            <ContentControl DockPanel.Dock="Bottom" x:Name="DiscordBridge_Composer"/>
+            <ContentControl x:Name="DiscordBridge_Messages"/>
+        </DockPanel>
+        <ContentControl Style="{DynamicResource DiscordBridge_PopoutStyle}" Tag="pins" Width="420" MaxHeight="560" HorizontalAlignment="Right" VerticalAlignment="Top"
+                        Visibility="{PluginSettings Plugin=DiscordBridge, Path=PinsShown, Converter={StaticResource BooleanToVisibilityConverter}}">
+            <DockPanel>
+                <ContentControl Style="{DynamicResource DiscordBridge_PopoutHeaderStyle}" Content="{DynamicResource LOCDiscordBridge_PinsPanel}"/>
+                <ContentControl x:Name="DiscordBridge_Pinned"/>
+            </DockPanel>
+        </ContentControl>
+        <DockPanel>
+            <ContentControl DockPanel.Dock="Top" x:Name="DiscordBridge_HistoryConversations" MaxHeight="160"/>
+            <ContentControl x:Name="DiscordBridge_HistoryMessages"/>
+        </DockPanel>
+        <ContentControl x:Name="DiscordBridge_ThreadsPopout" Width="420" HorizontalAlignment="Right" VerticalAlignment="Top"/>
+        <ContentControl x:Name="DiscordBridge_NotificationsPopout" Width="380" HorizontalAlignment="Right" VerticalAlignment="Top"/>
+        <ContentControl x:Name="DiscordBridge_NewDmPopout" Width="440" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+        <ContentControl x:Name="DiscordBridge_SharePopout" Width="644" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+        <ContentControl x:Name="DiscordBridge_CallView" Height="400"/>
+        <ItemsControl ItemsSource="{PluginSettings Plugin=DiscordBridge, Path=VideoFeeds}">
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <Grid Width="320" Height="180">
+                        <Image Style="{DynamicResource DiscordBridge_LiveImageStyle}" Tag="{Binding Live}"/>
+                        <TextBlock Text="{Binding Name}" Foreground="White" Margin="8" VerticalAlignment="Bottom"/>
+                    </Grid>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+        <Button Width="320" Height="180" HorizontalAlignment="Right" VerticalAlignment="Bottom"
+                CommandParameter="{PluginSettings Plugin=DiscordBridge, Path=PipVideo.FocusCommand}" Command="{DynamicResource DiscordBridge_RunCommand}"
+                Visibility="{PluginSettings Plugin=DiscordBridge, Path=HasPip, Converter={StaticResource BooleanToVisibilityConverter}}">
+            <Image Style="{DynamicResource DiscordBridge_LiveImageStyle}" Tag="{PluginSettings Plugin=DiscordBridge, Path=PipVideo.Live}"/>
+        </Button>
+        <ContentControl x:Name="DiscordBridge_NotificationsPanelIcon"/>
+        <ContentControl x:Name="DiscordBridge_GifPanelIcon"/>
+        <ContentControl x:Name="DiscordBridge_GifPopout" Width="440" Height="420" HorizontalAlignment="Right" VerticalAlignment="Bottom"/>
+        <ContentControl x:Name="DiscordBridge_StickerPanelIcon"/>
+        <ContentControl x:Name="DiscordBridge_StickerPopout" Width="440" Height="420" HorizontalAlignment="Right" VerticalAlignment="Bottom"/>
+        <ItemsControl ItemsSource="{PluginSettings Plugin=DiscordBridge, Path=Stickers}">
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <Button Style="{DynamicResource DiscordBridge_FlatButtonStyle}" ToolTip="{Binding Name}" CommandParameter="{Binding Do[pick]}" Command="{DynamicResource DiscordBridge_RunCommand}">
+                        <Image Style="{DynamicResource DiscordBridge_AnimatedImageStyle}" Tag="{Binding Url}" Width="64" Height="64"/>
+                    </Button>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+        <ContentControl x:Name="DiscordBridge_SoundboardPanelIcon"/>
+        <ContentControl x:Name="DiscordBridge_SoundboardPopout" Width="440" Height="420" HorizontalAlignment="Left" VerticalAlignment="Bottom"/>
+        <ItemsControl ItemsSource="{PluginSettings Plugin=DiscordBridge, Path=Sounds}">
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <Button Style="{DynamicResource DiscordBridge_FlatButtonStyle}" ToolTip="{Binding Section}" CommandParameter="{Binding Do[play]}" Command="{DynamicResource DiscordBridge_RunCommand}">
+                        <TextBlock Text="{Binding Text}"/>
+                    </Button>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl> -->
+    </Grid>
+
+    <ContentControl Grid.Column="3" x:Name="DiscordBridge_MembersColumn" Width="240"/>   <!-- collapsed unless the member list is shown -->
+
+    <!-- the live Discord web view (login, screen share): keep it collapsed, show it from a toggle -->
+    <ContentControl x:Name="DiscordBridge_Panel" Visibility="Collapsed"/>
+</Grid>

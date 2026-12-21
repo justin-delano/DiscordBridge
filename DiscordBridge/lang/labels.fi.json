@@ -1,0 +1,180 @@
+{
+  "Locale": "fi",
+  "NativeName": "Suomi",
+  "Actions": {
+    "more": [
+      "Lisää"
+    ],
+    "mute": [
+      "Mykistä"
+    ],
+    "deafen": [
+      "Hiljennä"
+    ],
+    "settings": [
+      "Käyttäjäasetukset"
+    ],
+    "joinVoice": [
+      "Aloita äänipuhelu"
+    ],
+    "startCall": [
+      "Aloita äänipuhelu"
+    ],
+    "startVideoCall": [
+      "Aloita videopuhelu"
+    ],
+    "pins": [
+      "Kiinnitetyt viestit",
+      "Kiinnitä viesti"
+    ],
+    "addReaction": [
+      "Lisää reaktio"
+    ],
+    "edit": [
+      "Muokkaa"
+    ],
+    "reply": [
+      "Vastaa"
+    ],
+    "delete": [
+      "Poista"
+    ],
+    "memberList": [
+      "Näytä jäsenluettelo",
+      "Piilota jäsenluettelo"
+    ],
+    "createDm": [
+      "Uusi ryhmäkeskustelu"
+    ],
+    "camera": [
+      "Kytke kamera päälle"
+    ],
+    "shareScreen": [
+      "Jaa näyttösi"
+    ],
+    "disconnect": [
+      "Katkaise yhteys"
+    ]
+  },
+  "ChannelKinds": {
+    "text": [
+      "(tekstikanava)"
+    ],
+    "forum": [
+      "(foorumikanava)"
+    ],
+    "announcement": [
+      "(tiedotekanava)"
+    ],
+    "voice": [
+      "(puhekanava)"
+    ]
+  },
+  "Statuses": {
+    "online": [
+      "Paikalla",
+      "Paikalla mobiilissa"
+    ],
+    "dnd": [
+      "Älä häiritse"
+    ],
+    "idle": [
+      "Toimeton"
+    ]
+  },
+  "Terms": {
+    "markAsRead": "Merkitse luetuksi",
+    "friendsOnline": "Paikalla",
+    "friendsAll": "Kaikki",
+    "addFriend": "Lisää kaveri",
+    "friends": "Kaverit",
+    "directMessages": "Yksityisviestit",
+    "message": "Viesti",
+    "call": "Aloita puhelu"
+  },
+  "SettingsFields": {
+    "voice_category": "Mikrofoni",
+    "voice_input_output_device_split": "Mikrofoni",
+    "voice_microphone_input_select": "Mikrofoni",
+    "voice_speakers_output_select": "Kaiutin",
+    "voice_input_output_volume_split": "Mikrofonin äänenvoimakkuus",
+    "voice_input_volume_setting": "Mikrofonin äänenvoimakkuus",
+    "voice_output_volume_setting": "Kaiuttimen äänenvoimakkuus",
+    "voice_microphone_test_setting": "MikrofonitestiMikrofonitesti",
+    "voice_input_profile_category": "Syöttöprofiili",
+    "voice_input_profile_setting": "Syöttöprofiili",
+    "voice_input_sensitivity_field_set": "Syötön herkkyys",
+    "voice_noise_suppression_setting": "Kohinanvaimennus",
+    "voice_echo_cancellation_setting": "Kaiunpoisto",
+    "voice_push_to_talk_setting": "Radiopuhelintila (rajoitettu)",
+    "input_profile_voice_advanced_accordion": "Automaattinen herkkyyden säätö",
+    "voice_automatic_gain_control_setting": "Automaattinen herkkyyden säätö",
+    "advanced_voice_activity_processing_setting": "Kehittynyt puheentunnistus",
+    "voice_switch_channel_alert_setting": "Puhekanavan vaihtovaroitus",
+    "camera_category": "Esikatsele videokuva aina",
+    "camera_video_preview": "Kokeile videota",
+    "camera_preview_preference": "Esikatsele videokuva aina",
+    "camera_selection_setting": "Kamera",
+    "streaming_category": "Näytä striimien esikatselut",
+    "streaming_show_stream_previews": "Näytä striimien esikatselut",
+    "sounds_category": "Hiljennä",
+    "voice_and_video_sounds_list": "Hiljennä",
+    "sounds_list_item_deafen": "Hiljennä",
+    "sounds_list_item_undeafen": "Poista hiljennys",
+    "sounds_list_item_mute": "Mykistä",
+    "sounds_list_item_unmute": "Poista mykistys",
+    "sounds_list_item_camera_on": "Kamera päällä",
+    "sounds_list_item_camera_off": "Kamera pois päältä",
+    "sounds_list_item_disconnect": "Puheyhteys katkaistu",
+    "sounds_list_item_ptt_start": "Radiopuhelintilan aktivointi",
+    "sounds_list_item_ptt_stop": "Radiopuhelintilan peruutus",
+    "sounds_list_item_user_join": "Käyttäjän liittyminen",
+    "sounds_list_item_user_leave": "Käyttäjän poistuminen",
+    "sounds_list_item_user_moved": "Käyttäjää siirtäminen",
+    "sounds_list_item_call_calling": "Lähtevä puhelu",
+    "sounds_list_item_stream_started": "Striimin aloitus",
+    "sounds_list_item_stream_ended": "Striimin pysäytys",
+    "sounds_list_item_stream_user_joined": "Katselijan liittyminen",
+    "sounds_list_item_stream_user_left": "Katselijan poistuminen",
+    "sounds_list_item_activity_launch": "Toiminnon alku",
+    "sounds_list_item_activity_end": "Toiminnon loppu",
+    "sounds_list_item_activity_user_join": "Toiminnon käyttäjän liittyminen",
+    "sounds_list_item_activity_user_left": "Toiminnon käyttäjän poistuminen",
+    "sounds_list_item_reconnect": "Kutsuttu puhumaan",
+    "sounds_holiday_notice": "ilmoituksista",
+    "voice_and_video_sounds_related_settings": "Liittyvät asetukset",
+    "voice_and_video_to_notification_sounds_navigator": "Ilmoitukset",
+    "soundboard_category": "Äänipankin äänenvoimakkuus",
+    "soundboard_volume_setting": "Äänipankin äänenvoimakkuus",
+    "entrance_sounds_setting": "Sisääntuloäänet",
+    "voice_and_video_diagnostics_category": "Lisäasetukset",
+    "voice_and_video_reset_all_settings": "Palauta kaikki ääni- ja videoasetukset",
+    "language_and_time_category": "Valitse kieli",
+    "language_select_setting": "Valitse kieli",
+    "time_format_setting": "Aikamuoto"
+  },
+  "SettingsRows": {
+    "account_panel": "Tili",
+    "account_info_category": "Tilitiedot",
+    "account_password_security_category": "Salasana ja turvallisuus",
+    "account_standing_category": "Tilin tila",
+    "account_family_center_category": "Perhekeskus",
+    "data_and_privacy_panel": "Data ja tietosuoja",
+    "messaging_permissions_panel": "Viestintäluvat",
+    "notifications_panel": "Ilmoitukset",
+    "nitro_panel": "Nitro2 viikkoa ilmaiseksi⏰ Enää 3 päivää",
+    "premium_guild_subscriptions_panel": "Palvelimen nostatus",
+    "subscriptions_panel": "Tilaukset",
+    "gift_panel": "Lahjaluettelo",
+    "billing_panel": "Laskutus",
+    "voice_and_video_panel": "Ääni ja video",
+    "appearance_panel": "Ulkoasu",
+    "accessibility_panel": "Helppokäyttöisyys",
+    "system_panel": "Järjestelmä",
+    "language_and_time_panel": "Kieli ja aika",
+    "activity_privacy_panel": "Toiminnan yksityisyys",
+    "connected_apps_panel": "Yhdistetyt sovellukset",
+    "developer_panel": "Kehittäjä",
+    "logout_sidebar_item": "Kirjaudu ulos"
+  }
+}

@@ -1,0 +1,255 @@
+{
+  "servers": [
+    {
+      "id": "1567243728408678662",
+      "name": "xxxxxxxxxxxxx xxxxxxx",
+      "label": "",
+      "icon": "",
+      "selected": true,
+      "guilds": [],
+      "OpenCommand": "guild.open:1567243728408678662",
+      "SelectCommand": "select.server:1567243728408678662",
+      "MarkReadCommand": "guild.read:1567243728408678662",
+      "NotifyTarget": "1567243728408678662"
+    },
+    {
+      "id": "1512077170195828858",
+      "name": "xx5 xxxxxxxxxx - xxxxxxxx xxxxx",
+      "label": "",
+      "icon": "https://cdn.discordapp.com/icons/0/anon.png?size=256&quality=lossless",
+      "guilds": [],
+      "OpenCommand": "guild.open:1512077170195828858",
+      "SelectCommand": "select.server:1512077170195828858",
+      "MarkReadCommand": "guild.read:1512077170195828858",
+      "NotifyTarget": "1512077170195828858"
+    },
+    {
+      "id": "283467363729408000",
+      "name": "xxxxxx xxxxxx",
+      "label": "",
+      "icon": "https://cdn.discordapp.com/icons/0/anon.png?size=256&quality=lossless",
+      "guilds": [],
+      "OpenCommand": "guild.open:283467363729408000",
+      "SelectCommand": "select.server:283467363729408000",
+      "MarkReadCommand": "guild.read:283467363729408000",
+      "NotifyTarget": "283467363729408000"
+    },
+    {
+      "id": "178184607169118208",
+      "name": "xxxxxx",
+      "label": "",
+      "icon": "https://cdn.discordapp.com/icons/0/anon.png?size=256&quality=lossless",
+      "guilds": [],
+      "OpenCommand": "guild.open:178184607169118208",
+      "SelectCommand": "select.server:178184607169118208",
+      "MarkReadCommand": "guild.read:178184607169118208",
+      "NotifyTarget": "178184607169118208"
+    }
+  ],
+  "dms": [],
+  "channels": [
+    {
+      "id": "1567243729037693018",
+      "guild": "1567243728408678662",
+      "name": "xxxx xxxxxxxx",
+      "label": "xxxx xxxxxxxx (xxxxxxxx)",
+      "kind": "category",
+      "users": [],
+      "IsCategory": true,
+      "OpenCommand": "category.toggle:1567243728408678662/1567243729037693018",
+      "SelectCommand": "select.channel:1567243729037693018",
+      "MarkReadCommand": "ch.read:1567243728408678662/1567243729037693018",
+      "NotifyTarget": "1567243728408678662/1567243729037693018"
+    },
+    {
+      "id": "1567243729037693020",
+      "guild": "1567243728408678662",
+      "name": "xxxxxxx",
+      "label": "xxxxxxx (xxxx xxxxxxx)",
+      "kind": "text",
+      "category": "1567243729037693018",
+      "categoryName": "xxxx xxxxxxxx",
+      "users": [],
+      "OpenCommand": "ch.open:1567243728408678662/1567243729037693020",
+      "SelectCommand": "select.channel:1567243729037693020",
+      "MarkReadCommand": "ch.read:1567243728408678662/1567243729037693020",
+      "NotifyTarget": "1567243728408678662/1567243729037693020"
+    },
+    {
+      "id": "1567243799158194417",
+      "guild": "1567243728408678662",
+      "name": "xxxxxxx2",
+      "label": "xxxxxxx2 (xxxx xxxxxxx)",
+      "kind": "text",
+      "category": "1567243729037693018",
+      "categoryName": "xxxx xxxxxxxx",
+      "users": [],
+      "OpenCommand": "ch.open:1567243728408678662/1567243799158194417",
+      "SelectCommand": "select.channel:1567243799158194417",
+      "MarkReadCommand": "ch.read:1567243728408678662/1567243799158194417",
+      "NotifyTarget": "1567243728408678662/1567243799158194417"
+    },
+    {
+      "id": "1567243904959520779",
+      "guild": "1567243728408678662",
+      "name": "xxxxx1",
+      "label": "xxxxx1 (xxxxx xxxxxxx)",
+      "kind": "forum",
+      "category": "1567243729037693018",
+      "categoryName": "xxxx xxxxxxxx",
+      "users": [],
+      "IsForum": true,
+      "OpenCommand": "ch.open:1567243728408678662/1567243904959520779",
+      "SelectCommand": "select.channel:1567243904959520779",
+      "MarkReadCommand": "ch.read:1567243728408678662/1567243904959520779",
+      "NotifyTarget": "1567243728408678662/1567243904959520779"
+    },
+    {
+      "id": "1567243936936886302",
+      "guild": "1567243728408678662",
+      "name": "xxxxx2",
+      "label": "xxxxx2 (xxxxx xxxxxxx)",
+      "kind": "forum",
+      "category": "1567243729037693018",
+      "categoryName": "xxxx xxxxxxxx",
+      "users": [],
+      "IsForum": true,
+      "OpenCommand": "ch.open:1567243728408678662/1567243936936886302",
+      "SelectCommand": "select.channel:1567243936936886302",
+      "MarkReadCommand": "ch.read:1567243728408678662/1567243936936886302",
+      "NotifyTarget": "1567243728408678662/1567243936936886302"
+    },
+    {
+      "id": "1567243729037693019",
+      "guild": "1567243728408678662",
+      "name": "xxxxx xxxxxxxx",
+      "label": "xxxxx xxxxxxxx (xxxxxxxx)",
+      "kind": "category",
+      "users": [],
+      "IsCategory": true,
+      "OpenCommand": "category.toggle:1567243728408678662/1567243729037693019",
+      "SelectCommand": "select.channel:1567243729037693019",
+      "MarkReadCommand": "ch.read:1567243728408678662/1567243729037693019",
+      "NotifyTarget": "1567243728408678662/1567243729037693019"
+    },
+    {
+      "id": "1567243729037693021",
+      "guild": "1567243728408678662",
+      "name": "xxxxxxx",
+      "label": "xxxxxxx (xxxxx xxxxxxx), xxx2, xxxx xxxxxxxx 0 xxxxxxx, 0 xxxxxxx",
+      "voice": true,
+      "kind": "voice",
+      "category": "1567243729037693019",
+      "categoryName": "xxxxx xxxxxxxx",
+      "users": [
+        {
+          "name": "xxx2",
+          "muted": true,
+          "avatar": "",
+          "label": "xxx2, xxxxx",
+          "MuteCommand": "voice.usermute:xxx2",
+          "VolumeCommand": "voice.uservolume:xxx2",
+          "WatchCommand": "voice.watch:xxx2"
+        }
+      ],
+      "OpenCommand": "voice.join:1567243728408678662/1567243729037693021",
+      "SelectCommand": "select.voice:1567243729037693021",
+      "MarkReadCommand": "ch.read:1567243728408678662/1567243729037693021",
+      "NotifyTarget": "1567243728408678662/1567243729037693021"
+    },
+    {
+      "id": "1567243835984314502",
+      "guild": "1567243728408678662",
+      "name": "xxxxx2",
+      "label": "xxxxx2 (xxxxx xxxxxxx)",
+      "voice": true,
+      "kind": "voice",
+      "category": "1567243729037693019",
+      "categoryName": "xxxxx xxxxxxxx",
+      "users": [],
+      "OpenCommand": "voice.join:1567243728408678662/1567243835984314502",
+      "SelectCommand": "select.voice:1567243835984314502",
+      "MarkReadCommand": "ch.read:1567243728408678662/1567243835984314502",
+      "NotifyTarget": "1567243728408678662/1567243835984314502"
+    }
+  ],
+  "members": [
+    {
+      "id": "category:xxxxxx",
+      "name": "xxxxxx",
+      "label": "xxxxxx",
+      "avatar": "",
+      "status": "unknown",
+      "kind": "category",
+      "count": 2,
+      "IsCategory": true,
+      "Username": "xxxxxx"
+    },
+    {
+      "id": "0",
+      "name": "xxx2",
+      "label": "xxx2xx xxxxxxxxxxxx",
+      "avatar": "https://fixtures.discordbridge.local/assets/18e336a74a159cfd.png",
+      "status": "online",
+      "activity": "xx xxxxx",
+      "activityLabel": "xx xxxxx (xxxxxxx)",
+      "HasActivity": true,
+      "Subtext": "xx xxxxx",
+      "categoryName": "xxxxxx",
+      "Username": "xxx2x42011",
+      "username": "xxx2x42011",
+      "OpenCommand": "dm.start:xxx2x42011",
+      "SelectCommand": "select.member:0",
+      "CallCommand": "user.call:xxx2x42011"
+    },
+    {
+      "id": "1",
+      "name": "xxxxxxxx xxxx xxx",
+      "label": "xxxxxxxx xxxx xxxxxxxxx xxxxx",
+      "avatar": "https://cdn.discordapp.com/avatars/0/anon.png?size=256",
+      "status": "online",
+      "categoryName": "xxxxxx",
+      "Username": "xxx056",
+      "username": "xxx056",
+      "OpenCommand": "dm.start:xxx056",
+      "SelectCommand": "select.member:1",
+      "CallCommand": "user.call:xxx056"
+    }
+  ],
+  "friends": [],
+  "messages": [],
+  "composer": {
+    "reason": "no-composer",
+    "lang": "en-US",
+    "typing": []
+  },
+  "voice": {
+    "connected": true,
+    "muted": true,
+    "channel": "xxxxx xxxxxxxxxxxxxxxxxxxxxxxx / xxxxxxxxxxxxx xxxxxxx",
+    "path": "/channels/1567243728408678662/1567243729037693021",
+    "speaking": [],
+    "participants": [],
+    "effects": {},
+    "muteAttr": "true,-,-,-,-",
+    "deafenAttr": "false,-,-,-,-",
+    "videos": []
+  },
+  "pins": null,
+  "threads": [],
+  "reactors": null,
+  "voters": null,
+  "forward": null,
+  "switcher": [],
+  "videos": [],
+  "status": "",
+  "upload": {
+    "dialogs": 0,
+    "items": 0
+  },
+  "quickreact": {
+    "recent": [],
+    "slots": []
+  },
+  "soundgrid": null
+}

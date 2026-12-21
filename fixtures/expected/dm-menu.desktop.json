@@ -1,0 +1,69 @@
+{
+  "dms": [],
+  "channels": [],
+  "messages": [],
+  "servers": [],
+  "serverbadges": [],
+  "dmpills": [],
+  "friends": [],
+  "members": [],
+  "composer": {
+    "reason": "no-composer",
+    "typing": []
+  },
+  "path": "/channels/@me/1564407124858114148",
+  "posts": [],
+  "threads": [],
+  "reactors": null,
+  "voters": null,
+  "pins": [],
+  "menu": [
+    "message-quickreact-0",
+    "message-quickreact-1",
+    "message-quickreact-2",
+    "message-quickreact-3",
+    "message-add-reaction",
+    "message-reply",
+    "message-forward",
+    "message-pin",
+    "message-bookmark",
+    "message-reminder",
+    "message-apps",
+    "message-mark-unread",
+    "message-copy-link",
+    "message-report"
+  ],
+  "quickreact": {
+    "Slots": [
+      {
+        "Key": "0"
+      },
+      {
+        "Key": "1"
+      },
+      {
+        "Key": "2"
+      },
+      {
+        "Key": "3"
+      }
+    ],
+    "Recent": []
+  },
+  "voice": {
+    "speaking": [],
+    "participants": [],
+    "effects": {},
+    "videos": []
+  },
+  "videos": [],
+  "audiomenu": null,
+  "sharesources": null,
+  "uservoice": null,
+  "emojigrid": null,
+  "stickergrid": null,
+  "switcher": null,
+  "newdm": null,
+  "forward": null,
+  "soundgrid": null
+}

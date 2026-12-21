@@ -1,0 +1,180 @@
+{
+  "Locale": "zh-TW",
+  "NativeName": "繁體中文",
+  "Actions": {
+    "more": [
+      "更多"
+    ],
+    "mute": [
+      "靜音"
+    ],
+    "deafen": [
+      "拒聽"
+    ],
+    "settings": [
+      "使用者設定"
+    ],
+    "joinVoice": [
+      "開始語音通話"
+    ],
+    "startCall": [
+      "開始語音通話"
+    ],
+    "startVideoCall": [
+      "開始視訊通話"
+    ],
+    "pins": [
+      "已釘選的訊息",
+      "釘選訊息"
+    ],
+    "addReaction": [
+      "加入反應"
+    ],
+    "edit": [
+      "編輯"
+    ],
+    "reply": [
+      "回覆"
+    ],
+    "delete": [
+      "刪除"
+    ],
+    "memberList": [
+      "顯示成員名單",
+      "隱藏成員名單"
+    ],
+    "createDm": [
+      "新群體訊息"
+    ],
+    "camera": [
+      "開啟相機"
+    ],
+    "shareScreen": [
+      "分享您的螢幕"
+    ],
+    "disconnect": [
+      "中斷連接"
+    ]
+  },
+  "ChannelKinds": {
+    "text": [
+      "(文字頻道)"
+    ],
+    "forum": [
+      "(論壇頻道)"
+    ],
+    "announcement": [
+      "(公告頻道)"
+    ],
+    "voice": [
+      "(語音頻道)"
+    ]
+  },
+  "Statuses": {
+    "online": [
+      "線上",
+      "透過行動裝置上線"
+    ],
+    "dnd": [
+      "請勿打擾"
+    ],
+    "idle": [
+      "閒置"
+    ]
+  },
+  "Terms": {
+    "markAsRead": "標示為已讀",
+    "friendsOnline": "線上",
+    "friendsAll": "所有",
+    "addFriend": "新增好友",
+    "friends": "好友",
+    "directMessages": "祭壇、骷髏頭等亡靈節主題裝飾，陪你緬懷逝去的親友。現已於商店上架。",
+    "message": "傳送訊息",
+    "call": "開始通話"
+  },
+  "SettingsFields": {
+    "voice_category": "麥克風",
+    "voice_input_output_device_split": "麥克風",
+    "voice_microphone_input_select": "麥克風",
+    "voice_speakers_output_select": "喇叭",
+    "voice_input_output_volume_split": "麥克風音量",
+    "voice_input_volume_setting": "麥克風音量",
+    "voice_output_volume_setting": "喇叭音量",
+    "voice_microphone_test_setting": "麥克風測試麥克風測試需要幫忙嗎？快來看看故障分析指南。",
+    "voice_input_profile_category": "輸入設定檔",
+    "voice_input_profile_setting": "輸入設定檔",
+    "voice_input_sensitivity_field_set": "輸入靈敏度",
+    "voice_noise_suppression_setting": "雜訊抑制",
+    "voice_echo_cancellation_setting": "回音消除",
+    "voice_push_to_talk_setting": "按鍵發話（有限制的）",
+    "input_profile_voice_advanced_accordion": "自動增益控制",
+    "voice_automatic_gain_control_setting": "自動增益控制",
+    "advanced_voice_activity_processing_setting": "進階語音感應",
+    "voice_switch_channel_alert_setting": "切換語音頻道警告",
+    "camera_category": "總是預覽視訊通話",
+    "camera_video_preview": "測試視訊",
+    "camera_preview_preference": "總是預覽視訊通話",
+    "camera_selection_setting": "視訊攝影機",
+    "streaming_category": "顯示直播預覽",
+    "streaming_show_stream_previews": "顯示直播預覽",
+    "sounds_category": "拒聽",
+    "voice_and_video_sounds_list": "拒聽",
+    "sounds_list_item_deafen": "拒聽",
+    "sounds_list_item_undeafen": "解除拒聽",
+    "sounds_list_item_mute": "靜音",
+    "sounds_list_item_unmute": "解除靜音",
+    "sounds_list_item_camera_on": "開啟相機",
+    "sounds_list_item_camera_off": "關閉相機",
+    "sounds_list_item_disconnect": "語音已斷線",
+    "sounds_list_item_ptt_start": "PTT 啟用",
+    "sounds_list_item_ptt_stop": "PTT 停用",
+    "sounds_list_item_user_join": "使用者加入",
+    "sounds_list_item_user_leave": "使用者離開",
+    "sounds_list_item_user_moved": "使用者移動",
+    "sounds_list_item_call_calling": "去電鈴聲",
+    "sounds_list_item_stream_started": "直播已開始",
+    "sounds_list_item_stream_ended": "直播已停止",
+    "sounds_list_item_stream_user_joined": "觀眾加入",
+    "sounds_list_item_stream_user_left": "觀眾離開",
+    "sounds_list_item_activity_launch": "活動開始",
+    "sounds_list_item_activity_end": "活動結束",
+    "sounds_list_item_activity_user_join": "活動使用者加入",
+    "sounds_list_item_activity_user_left": "活動使用者離開",
+    "sounds_list_item_reconnect": "受邀發言",
+    "sounds_holiday_notice": "想找活動音效包的設定嗎？在通知中就能找到。",
+    "voice_and_video_sounds_related_settings": "相關設定通知啟用/停用新訊息和來電的音效。",
+    "voice_and_video_to_notification_sounds_navigator": "通知啟用/停用新訊息和來電的音效。",
+    "soundboard_category": "音效板音量",
+    "soundboard_volume_setting": "音效板音量",
+    "entrance_sounds_setting": "進場音效",
+    "voice_and_video_diagnostics_category": "進階",
+    "voice_and_video_reset_all_settings": "重設所有的「語音和視訊設定」返回「語音及視訊設定」的預設設定。重置",
+    "language_and_time_category": "選擇語言",
+    "language_select_setting": "選擇語言",
+    "time_format_setting": "時間格式"
+  },
+  "SettingsRows": {
+    "account_panel": "帳號",
+    "account_info_category": "帳號資訊",
+    "account_password_security_category": "密碼和安全性",
+    "account_standing_category": "帳號狀態",
+    "account_family_center_category": "家庭中心",
+    "data_and_privacy_panel": "資料和隱私",
+    "messaging_permissions_panel": "傳送訊息權限",
+    "notifications_panel": "通知",
+    "nitro_panel": "Nitro2 星期免費⏰ 只剩 3 天，快來領取 2 週 Nitro 免費試用！",
+    "premium_guild_subscriptions_panel": "伺服器加成",
+    "subscriptions_panel": "訂閱",
+    "gift_panel": "禮物庫存",
+    "billing_panel": "帳單",
+    "voice_and_video_panel": "語音 & 視訊",
+    "appearance_panel": "外觀",
+    "accessibility_panel": "輔助功能",
+    "system_panel": "系統",
+    "language_and_time_panel": "語言和時間",
+    "activity_privacy_panel": "活動隱私",
+    "connected_apps_panel": "已連接的應用程式",
+    "developer_panel": "開發人員",
+    "logout_sidebar_item": "登出"
+  }
+}

@@ -1,0 +1,713 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  DiscordBridge list rows: DiscordBridge_DefaultTemplate_<List> for the servers, channels, DMs, friends, members, reactors, forum cards, emoji,
+  notifications, search and history lists. Loaded by the plugin into the lowest-priority dictionary, so any key a theme defines wins.
+  Every row uses only keyed pieces (Pieces.xaml) and theme brushes: paste one into a theme as DiscordBridge_Template_<List>. Item properties: ELEMENTS.md.
+-->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- the brushes and styles used here (a loose file sees only what it merges) -->
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="Pieces.xaml"/>
+    </ResourceDictionary.MergedDictionaries>
+
+    <!-- Server rail: 48 px icon (its initials without one), round, a rounded square while hovered or open; left pill = unread dot, taller on hover, full while open.
+         A folder: closed = a rounded square in its color holding its first four servers (Preview), open = a folder glyph in its color over a backdrop that
+         runs down through its servers (InFolder; LastInFolder rounds the end) -->
+    <DataTemplate x:Key="DiscordBridge_DefaultTemplate_ServerRail">
+        <Grid Width="72" Height="48" ToolTipService.Placement="Right">
+            <Grid.ToolTip><TextBlock Style="{DynamicResource DiscordBridge_RichTextStyle}" Tag="{Binding Name}"/></Grid.ToolTip>
+            <!-- -8 = the item's bottom margin: the backdrop runs over the gap to the next server -->
+            <Border x:Name="backdrop" Width="48" HorizontalAlignment="Center" Margin="0,0,0,-8" Background="{DynamicResource DiscordBridge_AvatarPlaceholderBrush}" Opacity="0.45" Visibility="Collapsed"/>
+            <Border x:Name="pill" Width="4" Height="0" CornerRadius="0,4,4,0" HorizontalAlignment="Left" VerticalAlignment="Center" Background="{DynamicResource TextBrush}"/>
+            <ContentControl x:Name="icon" Style="{DynamicResource DiscordBridge_ServerIconStyle}" Width="48" Height="48" HorizontalAlignment="Center" Content="{Binding Name}" Tag="{Binding IconUrl}"/>
+            <Grid x:Name="closedFolder" Width="48" Height="48" HorizontalAlignment="Center" Visibility="Collapsed">
+                <Border CornerRadius="16" Background="{DynamicResource DiscordBridge_AvatarPlaceholderBrush}"/>
+                <Border CornerRadius="16" Background="{Binding Color, TargetNullValue='#5865F2'}" Opacity="0.4"/>
+                <ItemsControl ItemsSource="{Binding Preview}" Width="36" Height="36" HorizontalAlignment="Center" VerticalAlignment="Center" Focusable="False">
+                    <ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Columns="2" Rows="2"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate><ContentControl Style="{DynamicResource DiscordBridge_ServerIconStyle}" Width="16" Height="16" Margin="1" FontSize="6" Content="{Binding Name}" Tag="{Binding IconUrl}"/></DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </Grid>
+            <TextBlock x:Name="openFolder" Text="&#xE8D5;" FontFamily="{DynamicResource DiscordBridge_IconFont}" FontSize="22" HorizontalAlignment="Center" VerticalAlignment="Center"
+                       Foreground="{Binding Color, TargetNullValue='#5865F2'}" Visibility="Collapsed"/>
+            <ContentControl Content="{Binding Mentions}" Style="{DynamicResource DiscordBridge_BadgeStyle}" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,8,-2"/>
+        </Grid>
+        <DataTemplate.Triggers>
+            <DataTrigger Binding="{Binding Unread}" Value="True"><Setter TargetName="pill" Property="Height" Value="8"/></DataTrigger>
+            <DataTrigger Binding="{Binding IsMouseOver, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" Value="True"><Setter TargetName="pill" Property="Height" Value="20"/></DataTrigger>
+            <DataTrigger Binding="{Binding IsOpen}" Value="True"><Setter TargetName="pill" Property="Height" Value="40"/></DataTrigger>
+            <DataTrigger Binding="{Binding InFolder}" Value="True"><Setter TargetName="backdrop" Property="Visibility" Value="Visible"/></DataTrigger>
+            <DataTrigger Binding="{Binding LastInFolder}" Value="True">
+                <Setter TargetName="backdrop" Property="Margin" Value="0,0,0,-4"/>
+                <Setter TargetName="backdrop" Property="CornerRadius" Value="0,0,16,16"/>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding IsFolder}" Value="True">
+                <Setter TargetName="icon" Property="Visibility" Value="Collapsed"/>
+                <Setter TargetName="closedFolder" Property="Visibility" Value="Visible"/>
+            </DataTrigger>
+            <MultiDataTrigger>
+                <MultiDataTrigger.Conditions><Condition Binding="{Binding IsFolder}" Value="True"/><Condition Binding="{Binding Expanded}" Value="True"/></MultiDataTrigger.Conditions>
+                <Setter TargetName="closedFolder" Property="Visibility" Value="Collapsed"/>
+                <Setter TargetName="openFolder" Property="Visibility" Value="Visible"/>
+                <Setter TargetName="backdrop" Property="Visibility" Value="Visible"/>
+                <Setter TargetName="backdrop" Property="CornerRadius" Value="16,16,0,0"/>
+                <Setter TargetName="pill" Property="Height" Value="0"/>
+            </MultiDataTrigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+
+    <!-- Servers as a list: icon, name, mention count; a folder = chevron + folder glyph in its color + name, its servers indented while open -->
+    <DataTemplate x:Key="DiscordBridge_DefaultTemplate_Servers">
+        <DockPanel x:Name="row">
+            <TextBlock x:Name="chevron" DockPanel.Dock="Left" Text="&#xE76C;" FontFamily="{DynamicResource DiscordBridge_IconFont}" FontSize="10" Width="16" VerticalAlignment="Center"
+                       Foreground="{DynamicResource TextBrushDarker}" Visibility="Collapsed"/>
+            <ContentControl x:Name="icon" DockPanel.Dock="Left" Style="{DynamicResource DiscordBridge_ServerIconStyle}" Width="32" Height="32" FontSize="11" Margin="0,0,12,0" Content="{Binding Name}" Tag="{Binding IconUrl}"/>
+            <TextBlock x:Name="folder" DockPanel.Dock="Left" Text="&#xE8D5;" FontFamily="{DynamicResource DiscordBridge_IconFont}" FontSize="18" Width="32" Margin="0,0,12,0" TextAlignment="Center" VerticalAlignment="Center"
+                       Foreground="{Binding Color, TargetNullValue='#5865F2'}" Visibility="Collapsed"/>
+            <ContentControl DockPanel.Dock="Right" Content="{Binding Mentions}" Style="{DynamicResource DiscordBridge_BadgeStyle}"/>
+            <TextBlock x:Name="name" Style="{DynamicResource DiscordBridge_RichTextStyle}" Tag="{Binding Name}" Foreground="{DynamicResource TextBrushDarker}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+        </DockPanel>
+        <DataTemplate.Triggers>
+            <DataTrigger Binding="{Binding Unread}" Value="True"><Setter TargetName="name" Property="Foreground" Value="{DynamicResource TextBrush}"/><Setter TargetName="name" Property="FontWeight" Value="SemiBold"/></DataTrigger>
+            <DataTrigger Binding="{Binding IsOpen}" Value="True"><Setter TargetName="name" Property="Foreground" Value="{DynamicResource TextBrush}"/></DataTrigger>
+            <DataTrigger Binding="{Binding IsMouseOver, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" Value="True"><Setter TargetName="name" Property="Foreground" Value="{DynamicResource TextBrush}"/></DataTrigger>
+            <DataTrigger Binding="{Binding InFolder}" Value="True"><Setter TargetName="row" Property="Margin" Value="16,0,0,0"/></DataTrigger>
+            <DataTrigger Binding="{Binding IsFolder}" Value="True">
+                <Setter TargetName="icon" Property="Visibility" Value="Collapsed"/>
+                <Setter TargetName="folder" Property="Visibility" Value="Visible"/>
+                <Setter TargetName="chevron" Property="Visibility" Value="Visible"/>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Expanded}" Value="True"><Setter TargetName="chevron" Property="Text" Value="&#xE70D;"/></DataTrigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+
+    <!-- Someone in a voice channel / call: avatar (green ring while speaking), name (role color when learned: NameColor), crossed-out mic / headphones,
+         a red crossed-out mic when you muted them for yourself (LocalMuted; right-click: Mute, User Volume), Discord's red LIVE while they stream
+         (Streaming; a click watches it: Do[watch], joining the room as Discord does) -->
+    <DataTemplate x:Key="DiscordBridge_DefaultTemplate_VoiceUsers">
+        <DockPanel Margin="0,2">
+            <Grid DockPanel.Dock="Left" Width="20" Height="20" Margin="0,0,8,0">
+                <ContentControl Style="{DynamicResource DiscordBridge_AvatarInitialStyle}" FontSize="9" Content="{Binding Name}" Tag="{Binding AvatarUrl}"/>
+                <Ellipse x:Name="speaking" Stroke="{DynamicResource DiscordBridge_StatusBrush_online}" StrokeThickness="2" Visibility="Collapsed"/>
+            </Grid>
+            <Button x:Name="live" DockPanel.Dock="Right" Margin="4,0,0,0" VerticalAlignment="Center" Cursor="Hand" Visibility="Collapsed" Focusable="False"
+                    ToolTip="{DynamicResource LOCDiscordBridge_WatchStream}" CommandParameter="{Binding Do[watch]}" Command="{DynamicResource DiscordBridge_RunCommand}">
+                <Button.Template>
+                    <ControlTemplate TargetType="Button">
+                        <Border Padding="4,0" CornerRadius="3" Background="{DynamicResource DiscordBridge_StatusBrush_dnd}">
+                            <TextBlock Text="{DynamicResource LOCDiscordBridge_Live}" FontSize="9" FontWeight="Bold" Foreground="White"/>
+                        </Border>
+                    </ControlTemplate>
+                </Button.Template>
+            </Button>
+            <Grid x:Name="effect" DockPanel.Dock="Right" Margin="4,0,0,0" VerticalAlignment="Center" Visibility="Collapsed">
+                <TextBlock x:Name="effectIcon" Text="&#xE8D6;" FontFamily="{DynamicResource DiscordBridge_IconFont}" FontSize="12" Foreground="{DynamicResource DiscordBridge_StatusBrush_online}"/>
+                <TextBlock x:Name="effectEmoji" Style="{DynamicResource DiscordBridge_RichTextStyle}" Tag="{Binding EffectEmoji}" Visibility="Collapsed"/>
+            </Grid>
+            <TextBlock x:Name="mutedByYou" DockPanel.Dock="Right" Text="&#xEC54;" FontFamily="{DynamicResource DiscordBridge_IconFont}" FontSize="12" Margin="4,0,0,0" VerticalAlignment="Center"
+                       Foreground="{DynamicResource DiscordBridge_StatusBrush_dnd}" ToolTip="{DynamicResource LOCDiscordBridge_UserMuted}" Visibility="Collapsed"/>
+            <TextBlock x:Name="deafened" DockPanel.Dock="Right" Text="&#xE74F;" FontFamily="{DynamicResource DiscordBridge_IconFont}" FontSize="12" Margin="4,0,0,0" VerticalAlignment="Center"
+                       Foreground="{DynamicResource TextBrushDarker}" Visibility="Collapsed"/>
+            <TextBlock x:Name="muted" DockPanel.Dock="Right" Text="&#xEC54;" FontFamily="{DynamicResource DiscordBridge_IconFont}" FontSize="12" Margin="4,0,0,0" VerticalAlignment="Center"
+                       Foreground="{DynamicResource TextBrushDarker}" Visibility="Collapsed"/>
+            <TextBlock x:Name="name" Style="{DynamicResource DiscordBridge_NameColorStyle}" Tag="{Binding Name}" FontSize="{DynamicResource FontSizeSmall}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+        </DockPanel>
+        <DataTemplate.Triggers>
+            <DataTrigger Binding="{Binding Speaking}" Value="True"><Setter TargetName="speaking" Property="Visibility" Value="Visible"/></DataTrigger>
+            <MultiDataTrigger><MultiDataTrigger.Conditions><Condition Binding="{Binding Speaking}" Value="True"/><Condition Binding="{Binding NameColor}" Value="{x:Null}"/></MultiDataTrigger.Conditions>
+                <Setter TargetName="name" Property="Foreground" Value="{DynamicResource TextBrush}"/></MultiDataTrigger>
+            <DataTrigger Binding="{Binding Deafened}" Value="True"><Setter TargetName="deafened" Property="Visibility" Value="Visible"/></DataTrigger>
+            <DataTrigger Binding="{Binding Muted}" Value="True"><Setter TargetName="muted" Property="Visibility" Value="Visible"/></DataTrigger>
+            <DataTrigger Binding="{Binding LocalMuted}" Value="True"><Setter TargetName="mutedByYou" Property="Visibility" Value="Visible"/><Setter TargetName="muted" Property="Visibility" Value="Collapsed"/></DataTrigger>
+            <DataTrigger Binding="{Binding Streaming}" Value="True"><Setter TargetName="live" Property="Visibility" Value="Visible"/></DataTrigger>
+            <!-- a soundboard sound or voice reaction on their call view tile: its emoji when the tier shows it, else a sound mark -->
+            <DataTrigger Binding="{Binding Effect}" Value="True"><Setter TargetName="effect" Property="Visibility" Value="Visible"/></DataTrigger>
+            <MultiDataTrigger><MultiDataTrigger.Conditions><Condition Binding="{Binding Effect}" Value="True"/><Condition Binding="{Binding HasEffectEmoji}" Value="True"/></MultiDataTrigger.Conditions>
+                <Setter TargetName="effectEmoji" Property="Visibility" Value="Visible"/><Setter TargetName="effectIcon" Property="Visibility" Value="Collapsed"/></MultiDataTrigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+
+    <!-- Channel: kind icon ('#' in the theme's font, the rest as glyphs; threads indented), name dimmed until unread / open / hovered,
+         unread pill at the left edge, mention count; a category = small upper-case header with its chevron; a voice channel lists who is in it
+         (your DiscordBridge_Template_VoiceUsers, else the row above) -->
+    <DataTemplate x:Key="DiscordBridge_DefaultTemplate_Channels">
+        <StackPanel>
+            <Grid x:Name="row">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="24"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                <Border x:Name="pill" Width="4" Height="8" CornerRadius="0,4,4,0" HorizontalAlignment="Left" Margin="-16,0,0,0" Background="{DynamicResource TextBrush}" Visibility="Collapsed"/>
+                <TextBlock x:Name="icon" Style="{DynamicResource DiscordBridge_ChannelIconStyle}"/>
+                <!-- a thread hangs off its parent's spine like Discord's rail: straight down with a straight branch into each thread, the last one's
+                     branch a rounded elbow where the spine ends. -5 = the row container's margin + padding: each row's piece ends exactly where the
+                     next one's starts (an overlap of two translucent strokes draws a dot); the opacity is the group's, so the joins inside a row stay even -->
+                <Grid x:Name="spine" Grid.ColumnSpan="2" Width="26" HorizontalAlignment="Left" Margin="-9,-5,0,-5" Opacity="0.5" Visibility="Collapsed">
+                    <Grid.RowDefinitions><RowDefinition/><RowDefinition/></Grid.RowDefinitions>
+                    <Rectangle x:Name="spineDown" Grid.RowSpan="2" Width="2" HorizontalAlignment="Left" Fill="{DynamicResource TextBrushDarker}" SnapsToDevicePixels="True"/>
+                    <Rectangle x:Name="branch" Height="2" Margin="2,0,0,0" VerticalAlignment="Bottom" Fill="{DynamicResource TextBrushDarker}" SnapsToDevicePixels="True"/>
+                    <Border x:Name="elbow" BorderBrush="{DynamicResource TextBrushDarker}" BorderThickness="2,0,0,2" CornerRadius="0,0,0,8" SnapsToDevicePixels="True" Visibility="Collapsed"/>
+                </Grid>
+                <TextBlock x:Name="name" Grid.Column="1" Style="{DynamicResource DiscordBridge_RichTextStyle}" Tag="{Binding Name}" Foreground="{DynamicResource TextBrushDarker}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+                <TextBlock x:Name="head" Grid.Column="1" Style="{DynamicResource DiscordBridge_UpperTextStyle}" Tag="{Binding Name}" Foreground="{DynamicResource TextBrushDarker}" FontSize="11" FontWeight="SemiBold"
+                           TextTrimming="CharacterEllipsis" VerticalAlignment="Center" Visibility="Collapsed"/>
+                <ContentControl Grid.Column="2" Content="{Binding Mentions}" Style="{DynamicResource DiscordBridge_BadgeStyle}"/>
+            </Grid>
+            <ItemsControl x:Name="users" Style="{DynamicResource DiscordBridge_RowsStyle}" Tag="VoiceUsers" ItemsSource="{Binding Users}" Margin="24,2,0,2"/>
+        </StackPanel>
+        <DataTemplate.Triggers>
+            <DataTrigger Binding="{Binding IsThread}" Value="True">
+                <Setter TargetName="row" Property="Margin" Value="16,0,0,0"/>
+                <Setter TargetName="icon" Property="Visibility" Value="Hidden"/>
+                <Setter TargetName="spine" Property="Visibility" Value="Visible"/>
+                <Setter TargetName="users" Property="Visibility" Value="Collapsed"/>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding LastThread}" Value="True">
+                <Setter TargetName="spineDown" Property="Visibility" Value="Collapsed"/>
+                <Setter TargetName="branch" Property="Visibility" Value="Collapsed"/>
+                <Setter TargetName="elbow" Property="Visibility" Value="Visible"/>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding IsMouseOver, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" Value="True"><Setter TargetName="name" Property="Foreground" Value="{DynamicResource TextBrush}"/></DataTrigger>
+            <DataTrigger Binding="{Binding Unread}" Value="True">
+                <Setter TargetName="name" Property="Foreground" Value="{DynamicResource TextBrush}"/>
+                <Setter TargetName="name" Property="FontWeight" Value="SemiBold"/>
+                <Setter TargetName="pill" Property="Visibility" Value="Visible"/>
+            </DataTrigger>
+            <!-- muted (Discord's look): faint, no unread pill, until opened -->
+            <DataTrigger Binding="{Binding Muted}" Value="True">
+                <Setter TargetName="row" Property="Opacity" Value="0.4"/>
+                <Setter TargetName="pill" Property="Visibility" Value="Collapsed"/>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding IsOpen}" Value="True">
+                <Setter TargetName="name" Property="Foreground" Value="{DynamicResource TextBrush}"/>
+                <Setter TargetName="pill" Property="Visibility" Value="Collapsed"/>
+                <Setter TargetName="row" Property="Opacity" Value="1"/>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding IsCategory}" Value="True">
+                <Setter TargetName="name" Property="Visibility" Value="Collapsed"/>
+                <Setter TargetName="head" Property="Visibility" Value="Visible"/>
+                <Setter TargetName="row" Property="Margin" Value="0,12,0,0"/>
+                <Setter TargetName="pill" Property="Visibility" Value="Collapsed"/>
+            </DataTrigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+
+    <!-- DM: avatar (two overlapped for a group without its own icon) + presence, name (bold while unread), subtext, unread count -->
+    <DataTemplate x:Key="DiscordBridge_DefaultTemplate_Dms">
+        <DockPanel>
+            <Grid DockPanel.Dock="Left" Width="32" Height="32" Margin="0,0,12,0" VerticalAlignment="Center">
+                <ContentControl x:Name="avatar" Style="{DynamicResource DiscordBridge_AvatarInitialStyle}" Content="{Binding Name}" Tag="{Binding AvatarUrl}"/>
+                <Ellipse x:Name="first" Width="21" Height="21" HorizontalAlignment="Left" VerticalAlignment="Top" Style="{DynamicResource DiscordBridge_AvatarStyle}" Tag="{Binding AvatarUrls[0], FallbackValue={x:Null}}" Visibility="Collapsed"/>
+                <Ellipse x:Name="second" Width="21" Height="21" HorizontalAlignment="Right" VerticalAlignment="Bottom" Style="{DynamicResource DiscordBridge_AvatarStyle}" Tag="{Binding AvatarUrls[1], FallbackValue={x:Null}}" Visibility="Collapsed"/>
+                <Ellipse Style="{DynamicResource DiscordBridge_StatusDotStyle}" Tag="{Binding Status}"/>
+            </Grid>
+            <ContentControl DockPanel.Dock="Right" Content="{Binding Mentions}" Style="{DynamicResource DiscordBridge_BadgeStyle}"/>
+            <StackPanel VerticalAlignment="Center">
+                <TextBlock x:Name="name" Style="{DynamicResource DiscordBridge_RichTextStyle}" Tag="{Binding Name}" Foreground="{DynamicResource TextBrushDarker}" TextTrimming="CharacterEllipsis"/>
+                <TextBlock x:Name="subtext" Style="{DynamicResource DiscordBridge_RichTextStyle}" Tag="{Binding Subtext}" Foreground="{DynamicResource TextBrushDarker}" FontSize="{DynamicResource FontSizeSmall}" TextTrimming="CharacterEllipsis"/>
+            </StackPanel>
+        </DockPanel>
+        <DataTemplate.Triggers>
+            <DataTrigger Binding="{Binding HasStackedAvatars}" Value="True">
+                <Setter TargetName="avatar" Property="Tag" Value="{x:Null}"/><Setter TargetName="first" Property="Visibility" Value="Visible"/><Setter TargetName="second" Property="Visibility" Value="Visible"/>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Subtext}" Value="{x:Null}"><Setter TargetName="subtext" Property="Visibility" Value="Collapsed"/></DataTrigger>
+            <DataTrigger Binding="{Binding Subtext}" Value=""><Setter TargetName="subtext" Property="Visibility" Value="Collapsed"/></DataTrigger>
+            <DataTrigger Binding="{Binding Muted}" Value="True"><Setter TargetName="name" Property="Opacity" Value="0.5"/><Setter TargetName="subtext" Property="Opacity" Value="0.5"/></DataTrigger>
+            <DataTrigger Binding="{Binding Unread}" Value="True"><Setter TargetName="name" Property="Foreground" Value="{DynamicResource TextBrush}"/><Setter TargetName="name" Property="FontWeight" Value="SemiBold"/></DataTrigger>
+            <DataTrigger Binding="{Binding IsOpen}" Value="True"><Setter TargetName="name" Property="Foreground" Value="{DynamicResource TextBrush}"/></DataTrigger>
+            <DataTrigger Binding="{Binding IsMouseOver, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" Value="True"><Setter TargetName="name" Property="Foreground" Value="{DynamicResource TextBrush}"/></DataTrigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+
+    <!-- Notification: who (avatar or initial; a call's phone on it) + where and when, then the text (its emoji drawn) or what happened -->
+    <DataTemplate x:Key="DiscordBridge_DefaultTemplate_Notifications">
+        <DockPanel Margin="0,2">
+            <Grid DockPanel.Dock="Left" Width="32" Height="32" Margin="0,0,12,0" VerticalAlignment="Top">
+                <ContentControl Style="{DynamicResource DiscordBridge_AvatarInitialStyle}" Content="{Binding Who}" Tag="{Binding ImageUrl}"/>
+                <Border x:Name="call" Width="16" Height="16" CornerRadius="8" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,-4,-4"
+                        Background="{DynamicResource DiscordBridge_StatusBrush_online}" Visibility="Collapsed">
+                    <TextBlock Text="&#xE717;" FontFamily="{DynamicResource DiscordBridge_IconFont}" FontSize="9" Foreground="{DynamicResource DiscordBridge_OnColorBrush}"
+                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Border>
+            </Grid>
+            <ContentControl DockPanel.Dock="Right" Content="{Binding Count}" Style="{DynamicResource DiscordBridge_BadgeStyle}" VerticalAlignment="Top"/>
+            <StackPanel VerticalAlignment="Center">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Right" Text="{Binding At, StringFormat=t}" Foreground="{DynamicResource TextBrushDarker}" FontSize="{DynamicResource FontSizeSmall}" Margin="6,0,0,0" VerticalAlignment="Center"/>
+                    <TextBlock Style="{DynamicResource DiscordBridge_RichTextStyle}" Tag="{Binding Who}" Foreground="{DynamicResource TextBrush}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" DockPanel.Dock="Left"/>
+                    <TextBlock x:Name="where" Style="{DynamicResource DiscordBridge_RichTextStyle}" Tag="{Binding Where}" Foreground="{DynamicResource TextBrushDarker}" Margin="6,0,0,0" TextTrimming="CharacterEllipsis"/>
+                </DockPanel>
+                <TextBlock x:Name="text" Style="{DynamicResource DiscordBridge_RichTextStyle}" Tag="{Binding Parts}" Foreground="{DynamicResource TextBrushDarker}" TextWrapping="Wrap" MaxHeight="60" TextTrimming="CharacterEllipsis"/>
+            </StackPanel>
+        </DockPanel>
+        <DataTemplate.Triggers>
+            <DataTrigger Binding="{Binding Parts}" Value="{x:Null}"><Setter TargetName="text" Property="Tag" Value="{Binding Summary}"/></DataTrigger>
+            <DataTrigger Binding="{Binding Where}" Value=""><Setter TargetName="where" Property="Visibility" Value="Collapsed"/></DataTrigger>
+            <DataTrigger Binding="{Binding IsCall}" Value="True"><Setter TargetName="call" Property="Visibility" Value="Visible"/></DataTrigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+
+    <!-- Friend (the Friends page): avatar + presence, name, activity / status line; Message and Call on the right, as Discord's row -->
+    <DataTemplate x:Key="DiscordBridge_DefaultTemplate_Friends">
+        <DockPanel>
+            <Grid DockPanel.Dock="Left" Width="32" Height="32" Margin="0,0,12,0" VerticalAlignment="Center">
+                <ContentControl Style="{DynamicResource DiscordBridge_AvatarInitialStyle}" Content="{Binding Name}" Tag="{Binding AvatarUrl}"/>
+                <Ellipse Style="{DynamicResource DiscordBridge_StatusDotStyle}" Tag="{Binding Status}"/>
+            </Grid>
+            <StackPanel x:Name="buttons" DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                <Button Style="{DynamicResource DiscordBridge_HoverBarButtonStyle}" Content="&#xE8BD;" ToolTip="{DynamicResource LOCDiscordBridge_Action_Message}" Margin="4,0,0,0"
+                        CommandParameter="{Binding Do[open]}" Command="{DynamicResource DiscordBridge_RunCommand}"/>
+                <Button Style="{DynamicResource DiscordBridge_HoverBarButtonStyle}" Content="&#xE717;" ToolTip="{DynamicResource LOCDiscordBridge_Call}" Margin="4,0,0,0"
+                        CommandParameter="{Binding Do[call]}" Command="{DynamicResource DiscordBridge_RunCommand}"/>
+            </StackPanel>
+            <StackPanel VerticalAlignment="Center">
+                <TextBlock Style="{DynamicResource DiscordBridge_RichTextStyle}" Tag="{Binding Name}" Foreground="{DynamicResource TextBrush}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                <TextBlock x:Name="subtext" Style="{DynamicResource DiscordBridge_RichTextStyle}" Tag="{Binding Subtext}" Foreground="{DynamicResource TextBrushDarker}" FontSize="{DynamicResource FontSizeSmall}" TextTrimming="CharacterEllipsis"/>
+                <TextBlock x:Name="relation" Foreground="{DynamicResource TextBrushDarker}" FontSize="{DynamicResource FontSizeSmall}" Visibility="Collapsed"/>
+            </StackPanel>
+        </DockPanel>
+        <DataTemplate.Triggers>
+            <DataTrigger Binding="{Binding Subtext}" Value="{x:Null}"><Setter TargetName="subtext" Property="Visibility" Value="Collapsed"/></DataTrigger>
+            <DataTrigger Binding="{Binding Subtext}" Value=""><Setter TargetName="subtext" Property="Visibility" Value="Collapsed"/></DataTrigger>
+            <!-- Pending / Blocked rows: Discord's line under the name; nothing to press (view-only) -->
+            <DataTrigger Binding="{Binding IsPending}" Value="True">
+                <Setter TargetName="relation" Property="Text" Value="{DynamicResource LOCDiscordBridge_FriendPending}"/><Setter TargetName="relation" Property="Visibility" Value="Visible"/>
+                <Setter TargetName="subtext" Property="Visibility" Value="Collapsed"/><Setter TargetName="buttons" Property="Visibility" Value="Collapsed"/>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding IsBlocked}" Value="True">
+                <Setter TargetName="relation" Property="Text" Value="{DynamicResource LOCDiscordBridge_FriendBlocked}"/><Setter TargetName="relation" Property="Visibility" Value="Visible"/>
+                <Setter TargetName="subtext" Property="Visibility" Value="Collapsed"/><Setter TargetName="buttons" Property="Visibility" Value="Collapsed"/>
+            </DataTrigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+
+    <!-- New DM popout (Select Friends): avatar, display name + username, Discord's tick box on the right; a click ticks (the list's own pick) -->
+    <DataTemplate x:Key="DiscordBridge_DefaultTemplate_NewDmFriends">
+        <DockPanel>
+            <Grid DockPanel.Dock="Left" Width="32" Height="32" Margin="0,0,12,0" VerticalAlignment="Center">
+                <ContentControl Style="{DynamicResource DiscordBridge_AvatarInitialStyle}" Content="{Binding Name}" Tag="{Binding AvatarUrl}"/>
+                <Ellipse Style="{DynamicResource DiscordBridge_StatusDotStyle}" Tag="{Binding Status}"/>
+            </Grid>
+            <Border x:Name="tick" DockPanel.Dock="Right" Width="20" Height="20" CornerRadius="4" BorderThickness="1" VerticalAlignment="Center"
+                    BorderBrush="{DynamicResource TextBrushDarker}">
+                <TextBlock x:Name="mark" Text="&#xE73E;" FontFamily="Segoe MDL2 Assets" FontSize="12" HorizontalAlignment="Center" VerticalAlignment="Center"
+                           Foreground="White" Visibility="Collapsed"/>
+            </Border>
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <TextBlock Style="{DynamicResource DiscordBridge_RichTextStyle}" Tag="{Binding Name}" Foreground="{DynamicResource TextBrush}" TextTrimming="CharacterEllipsis"/>
+                <TextBlock Text="{Binding Username}" Foreground="{DynamicResource TextBrushDarker}" Margin="6,0,0,0" TextTrimming="CharacterEllipsis"/>
+            </StackPanel>
+        </DockPanel>
+        <DataTemplate.Triggers>
+            <DataTrigger Binding="{Binding Picked}" Value="True">
+                <Setter TargetName="mark" Property="Visibility" Value="Visible"/>
+                <Setter TargetName="tick" Property="Background" Value="{DynamicResource DiscordBridge_BrandBrush}"/><Setter TargetName="tick" Property="BorderBrush" Value="{DynamicResource DiscordBridge_BrandBrush}"/>
+            </DataTrigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+
+    <!-- Forward To (ForwardDestinations): the DM's avatar or the channel's server icon, the name (a channel's kind icon before it) over its username /
+         server / parent channel, Discord's tick box on the right; a click chooses it (the list's own pick) -->
+    <DataTemplate x:Key="DiscordBridge_DefaultTemplate_ForwardDestinations">
+        <DockPanel>
+            <ContentControl DockPanel.Dock="Left" Width="32" Height="32" Margin="0,0,12,0" VerticalAlignment="Center"
+                            Style="{DynamicResource DiscordBridge_AvatarInitialStyle}" Content="{Binding Name}" Tag="{Binding AvatarUrl}"/>
+            <Border x:Name="tick" DockPanel.Dock="Right" Width="20" Height="20" CornerRadius="4" BorderThickness="1" VerticalAlignment="Center"
+                    BorderBrush="{DynamicResource TextBrushDarker}">
+                <TextBlock x:Name="mark" Text="&#xE73E;" FontFamily="Segoe MDL2 Assets" FontSize="12" HorizontalAlignment="Center" VerticalAlignment="Center"
+                           Foreground="White" Visibility="Collapsed"/>
+            </Border>
+            <StackPanel VerticalAlignment="Center">
+                <DockPanel>
+                    <TextBlock x:Name="icon" DockPanel.Dock="Left" Style="{DynamicResource DiscordBridge_ChannelIconStyle}" FontSize="14" Margin="0,0,4,0"/>
+                    <TextBlock Style="{DynamicResource DiscordBridge_RichTextStyle}" Tag="{Binding Name}" Foreground="{DynamicResource TextBrush}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+                </DockPanel>
+                <TextBlock x:Name="where" Style="{DynamicResource DiscordBridge_RichTextStyle}" Tag="{Binding Where}" Foreground="{DynamicResource TextBrushDarker}"
+                           FontSize="{DynamicResource FontSizeSmall}" TextTrimming="CharacterEllipsis"/>
+            </StackPanel>
+        </DockPanel>
+        <DataTemplate.Triggers>
+            <DataTrigger Binding="{Binding IsDm}" Value="True"><Setter TargetName="icon" Property="Visibility" Value="Collapsed"/></DataTrigger>
+            <DataTrigger Binding="{Binding Kind}" Value="text"><Setter TargetName="icon" Property="FontSize" Value="16"/></DataTrigger>
+            <DataTrigger Binding="{Binding Where}" Value="{x:Null}"><Setter TargetName="where" Property="Visibility" Value="Collapsed"/></DataTrigger>
+            <DataTrigger Binding="{Binding Where}" Value=""><Setter TargetName="where" Property="Visibility" Value="Collapsed"/></DataTrigger>
+            <DataTrigger Binding="{Binding Picked}" Value="True">
+                <Setter TargetName="mark" Property="Visibility" Value="Visible"/>
+                <Setter TargetName="tick" Property="Background" Value="{DynamicResource DiscordBridge_BrandBrush}"/><Setter TargetName="tick" Property="BorderBrush" Value="{DynamicResource DiscordBridge_BrandBrush}"/>
+            </DataTrigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+
+    <!-- Member: avatar + presence, name in its role color when learned (NameColor; offline dimmed, as Discord does), the line under it (custom
+         status or activity; Discord's phrase on hover); a group header = "NAME — N", small, upper-case -->
+    <DataTemplate x:Key="DiscordBridge_DefaultTemplate_Members">
+        <Grid>
+            <TextBlock x:Name="head" Style="{DynamicResource DiscordBridge_UpperTextStyle}" Tag="{Binding}" Foreground="{DynamicResource TextBrushDarker}"
+                       FontSize="11" FontWeight="SemiBold" Margin="0,12,0,0" Visibility="Collapsed"/>
+            <DockPanel x:Name="row">
+                <Grid DockPanel.Dock="Left" Width="32" Height="32" Margin="0,0,12,0" VerticalAlignment="Center">
+                    <ContentControl Style="{DynamicResource DiscordBridge_AvatarInitialStyle}" Content="{Binding Name}" Tag="{Binding AvatarUrl}"/>
+                    <Ellipse Style="{DynamicResource DiscordBridge_StatusDotStyle}" Tag="{Binding Status}"/>
+                </Grid>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock x:Name="name" Style="{DynamicResource DiscordBridge_NameColorStyle}" Tag="{Binding Name}" TextTrimming="CharacterEllipsis"/>
+                    <TextBlock x:Name="subtext" Style="{DynamicResource DiscordBridge_RichTextStyle}" Tag="{Binding Subtext}" ToolTip="{Binding ActivityLabel}"
+                               Foreground="{DynamicResource TextBrushDarker}" FontSize="{DynamicResource FontSizeSmall}" TextTrimming="CharacterEllipsis"/>
+                </StackPanel>
+            </DockPanel>
+        </Grid>
+        <DataTemplate.Triggers>
+            <DataTrigger Binding="{Binding Subtext}" Value="{x:Null}"><Setter TargetName="subtext" Property="Visibility" Value="Collapsed"/></DataTrigger>
+            <MultiDataTrigger><MultiDataTrigger.Conditions><Condition Binding="{Binding IsMouseOver, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" Value="True"/><Condition Binding="{Binding NameColor}" Value="{x:Null}"/></MultiDataTrigger.Conditions>
+                <Setter TargetName="name" Property="Foreground" Value="{DynamicResource TextBrush}"/></MultiDataTrigger>
+            <DataTrigger Binding="{Binding Status}" Value="offline"><Setter TargetName="row" Property="Opacity" Value="0.4"/></DataTrigger>
+            <DataTrigger Binding="{Binding IsCategory}" Value="True">
+                <Setter TargetName="head" Property="Visibility" Value="Visible"/>
+                <Setter TargetName="row" Property="Visibility" Value="Collapsed"/>
+            </DataTrigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+
+    <!-- Discord's Threads popout: its section caption above a section's first row, then the thread's name -->
+    <DataTemplate x:Key="DiscordBridge_DefaultTemplate_Threads">
+        <StackPanel>
+            <TextBlock x:Name="head" Style="{DynamicResource DiscordBridge_UpperTextStyle}" Tag="{Binding CategoryName}" Foreground="{DynamicResource TextBrushDarker}"
+                       FontSize="11" FontWeight="SemiBold" Margin="0,8,0,4" Visibility="Collapsed"/>
+            <TextBlock Style="{DynamicResource DiscordBridge_RichTextStyle}" Tag="{Binding Name}" Foreground="{DynamicResource TextBrush}" FontWeight="SemiBold"
+                       TextTrimming="CharacterEllipsis" Margin="0,4"/>
+        </StackPanel>
+        <DataTemplate.Triggers>
+            <DataTrigger Binding="{Binding SectionStart}" Value="True"><Setter TargetName="head" Property="Visibility" Value="Visible"/></DataTrigger>
+            <DataTrigger Binding="{Binding CategoryName}" Value=""><Setter TargetName="head" Property="Visibility" Value="Collapsed"/></DataTrigger>
+            <DataTrigger Binding="{Binding CategoryName}" Value="{x:Null}"><Setter TargetName="head" Property="Visibility" Value="Collapsed"/></DataTrigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+
+    <!-- Who reacted: avatar, name -->
+    <DataTemplate x:Key="DiscordBridge_DefaultTemplate_Reactors">
+        <DockPanel>
+            <ContentControl DockPanel.Dock="Left" Style="{DynamicResource DiscordBridge_AvatarInitialStyle}" Width="24" Height="24" FontSize="11" Margin="0,0,8,0" Content="{Binding Name}" Tag="{Binding AvatarUrl}"/>
+            <TextBlock Style="{DynamicResource DiscordBridge_RichTextStyle}" Tag="{Binding Name}" Foreground="{DynamicResource TextBrush}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+        </DockPanel>
+    </DataTemplate>
+
+    <!-- Who-reacted tab: the reaction's emoji (its text when there is no image) or the answer's emoji and text, then the count. Also the popout's
+         header (ReactorsOpenTab) -->
+    <DataTemplate x:Key="DiscordBridge_DefaultTemplate_ReactorsTabs">
+        <StackPanel Orientation="Horizontal">
+            <StackPanel.ToolTip><TextBlock Style="{DynamicResource DiscordBridge_RichTextStyle}" Tag="{Binding Emoji}"/></StackPanel.ToolTip>
+            <Image x:Name="image" Style="{DynamicResource DiscordBridge_AnimatedImageStyle}" Tag="{Binding ImageUrl}" Width="16" Height="16" Margin="0,0,4,0" VerticalAlignment="Center"/>
+            <TextBlock x:Name="label" Style="{DynamicResource DiscordBridge_RichTextStyle}" Tag="{Binding Label}" MaxWidth="140" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextBrush}" VerticalAlignment="Center" Margin="0,0,4,0"/>
+            <TextBlock Text="{Binding Count}" FontWeight="SemiBold" Foreground="{DynamicResource TextBrush}" VerticalAlignment="Center"/>
+        </StackPanel>
+        <DataTemplate.Triggers>
+            <DataTrigger Binding="{Binding ImageUrl}" Value="{x:Null}"><Setter TargetName="image" Property="Visibility" Value="Collapsed"/></DataTrigger>
+            <DataTrigger Binding="{Binding ImageUrl}" Value=""><Setter TargetName="image" Property="Visibility" Value="Collapsed"/></DataTrigger>
+            <DataTrigger Binding="{Binding Label}" Value="{x:Null}"><Setter TargetName="label" Property="Visibility" Value="Collapsed"/></DataTrigger>
+            <DataTrigger Binding="{Binding Label}" Value=""><Setter TargetName="label" Property="Visibility" Value="Collapsed"/></DataTrigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+
+    <!-- Forum post card (Discord's): tags, title (bold while unread), author: first message, then the reaction, the message count and the
+         last activity; the thumbnail on the right. Every part collapses when the card lacks it. Also the open thread's header (OpenPostCard) -->
+    <DataTemplate x:Key="DiscordBridge_DefaultTemplate_Posts">
+        <DockPanel>
+            <Border DockPanel.Dock="Right" Width="72" Height="72" CornerRadius="8" Margin="12,0,0,0" VerticalAlignment="Center"
+                    Style="{DynamicResource DiscordBridge_ImageBorderStyle}" Tag="{Binding ThumbnailUrl}"/>
+            <StackPanel>
+                <ItemsControl x:Name="tags" ItemsSource="{Binding Tags}" Margin="0,0,0,4" Focusable="False">
+                    <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Background="{DynamicResource DiscordBridge_RowSelectedBrush}" CornerRadius="8" Padding="6,1" Margin="0,0,4,2">
+                                <TextBlock Style="{DynamicResource DiscordBridge_RichTextStyle}" Tag="{Binding}" Foreground="{DynamicResource TextBrush}" FontSize="11"/>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <TextBlock x:Name="title" Style="{DynamicResource DiscordBridge_RichTextStyle}" Tag="{Binding Title}" Foreground="{DynamicResource TextBrush}" FontSize="15" FontWeight="SemiBold" TextWrapping="Wrap" MaxHeight="44" TextTrimming="CharacterEllipsis"/>
+                <DockPanel Margin="0,2,0,0">
+                    <TextBlock DockPanel.Dock="Left" Style="{DynamicResource DiscordBridge_RichTextStyle}" Tag="{Binding Author}" FontWeight="SemiBold" Foreground="{DynamicResource TextBrush}"/>
+                    <TextBlock DockPanel.Dock="Left" Text=": " Foreground="{DynamicResource TextBrushDarker}"/>
+                    <TextBlock Style="{DynamicResource DiscordBridge_RichTextStyle}" Tag="{Binding Preview}" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextBrushDarker}"/>
+                </DockPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+                    <!-- the forum's reaction as Discord's pill (its characters when the image fails); the card's own pill does nothing on a press -->
+                    <ContentControl x:Name="reaction" Content="{Binding Reaction}" ContentTemplate="{DynamicResource DiscordBridge_ReactionPill}" Focusable="False" Margin="0,-4,4,0" VerticalAlignment="Center"/>
+                    <TextBlock Text="&#xE8BD;" FontFamily="{DynamicResource DiscordBridge_IconFont}" Foreground="{DynamicResource TextBrushDarker}" VerticalAlignment="Center" Margin="0,1,4,0"/>
+                    <TextBlock Text="{Binding MessageCount}" Foreground="{DynamicResource TextBrushDarker}" VerticalAlignment="Center"/>
+                    <TextBlock x:Name="dot" Text=" &#x2022; " Foreground="{DynamicResource TextBrushDarker}" VerticalAlignment="Center"/>
+                    <TextBlock Text="{Binding Age}" Foreground="{DynamicResource TextBrushDarker}" VerticalAlignment="Center"/>
+                </StackPanel>
+            </StackPanel>
+        </DockPanel>
+        <DataTemplate.Triggers>
+            <DataTrigger Binding="{Binding Unread}" Value="False"><Setter TargetName="title" Property="Foreground" Value="{DynamicResource TextBrushDarker}"/></DataTrigger>
+            <DataTrigger Binding="{Binding Tags.Count}" Value="0"><Setter TargetName="tags" Property="Visibility" Value="Collapsed"/></DataTrigger>
+            <DataTrigger Binding="{Binding Reaction}" Value="{x:Null}"><Setter TargetName="reaction" Property="Visibility" Value="Collapsed"/></DataTrigger>
+            <DataTrigger Binding="{Binding Age}" Value="{x:Null}"><Setter TargetName="dot" Property="Visibility" Value="Collapsed"/></DataTrigger>
+            <DataTrigger Binding="{Binding Age}" Value=""><Setter TargetName="dot" Property="Visibility" Value="Collapsed"/></DataTrigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+
+    <!-- Emoji section rail (Discord's picker): the section's icon (a standard section's first emoji, a server's icon or initial), dimmed until
+         hovered or open; its name as the tooltip -->
+    <DataTemplate x:Key="DiscordBridge_DefaultTemplate_EmojiCategories">
+        <Grid x:Name="icon" Width="24" Height="24" Opacity="0.6">
+            <Grid.ToolTip><TextBlock Style="{DynamicResource DiscordBridge_RichTextStyle}" Tag="{Binding Name}"/></Grid.ToolTip>
+            <!-- a server: its icon over its initials, round; a standard section: its first emoji. One URL each (a hidden one would download too) -->
+            <ContentControl x:Name="server" Style="{DynamicResource DiscordBridge_ServerIconStyle}" FontSize="11" Content="{Binding Name}" Visibility="Collapsed"/>
+            <Image x:Name="img" Style="{DynamicResource DiscordBridge_AnimatedImageStyle}" Tag="{Binding IconUrl}" Width="24" Height="24" Stretch="UniformToFill"/>
+        </Grid>
+        <DataTemplate.Triggers>
+            <DataTrigger Binding="{Binding IsServer}" Value="True">
+                <Setter TargetName="server" Property="Visibility" Value="Visible"/><Setter TargetName="server" Property="Tag" Value="{Binding IconUrl}"/><Setter TargetName="img" Property="Visibility" Value="Collapsed"/><Setter TargetName="img" Property="Tag" Value="{x:Null}"/>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding IsOpen}" Value="True"><Setter TargetName="icon" Property="Opacity" Value="1"/></DataTrigger>
+            <DataTrigger Binding="{Binding IsMouseOver, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" Value="True"><Setter TargetName="icon" Property="Opacity" Value="1"/></DataTrigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+
+    <!-- Emoji grid cell: 32 px image (its shortcode as the tooltip; the name when there is no image), dimmed while not usable here; an animated
+         emoji moves only while hovered, as in Discord's picker -->
+    <DataTemplate x:Key="DiscordBridge_DefaultTemplate_EmojiBrowser">
+        <Grid ToolTip="{Binding Shortcode}">
+            <TextBlock x:Name="name" Style="{DynamicResource DiscordBridge_RichTextStyle}" Tag="{Binding Name}" FontSize="9" Width="32" TextTrimming="CharacterEllipsis" TextAlignment="Center" VerticalAlignment="Center"
+                       Foreground="{DynamicResource TextBrush}" Visibility="Collapsed"/>
+            <Image x:Name="img" Style="{DynamicResource DiscordBridge_HoverAnimatedImageStyle}" Tag="{Binding ImageUrl}" Width="32" Height="32"/>
+        </Grid>
+        <DataTemplate.Triggers>
+            <DataTrigger Binding="{Binding ImageUrl}" Value="{x:Null}"><Setter TargetName="name" Property="Visibility" Value="Visible"/></DataTrigger>
+            <DataTrigger Binding="{Binding Usable}" Value="False"><Setter TargetName="img" Property="Opacity" Value="0.35"/></DataTrigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+
+    <!-- Sticker picker cell (Stickers): 80 px image, moving only while hovered as in Discord's picker (name and pack as the tooltip); a sticker
+         without an image shows its name in a box; dimmed while not usable here -->
+    <DataTemplate x:Key="DiscordBridge_DefaultTemplate_Stickers">
+        <Grid x:Name="cell" Width="80" Height="80">
+            <Grid.ToolTip>
+                <TextBlock><Run Text="{Binding Name, Mode=OneWay}"/><LineBreak/><Run Text="{Binding Pack, Mode=OneWay}" Foreground="{DynamicResource TextBrushDarker}"/></TextBlock>
+            </Grid.ToolTip>
+            <Border x:Name="placeholder" Background="{DynamicResource DiscordBridge_RowHoverBrush}" BorderBrush="{DynamicResource PanelSeparatorBrush}" BorderThickness="1" CornerRadius="8" Visibility="Collapsed">
+                <TextBlock Text="{Binding Name}" Foreground="{DynamicResource TextBrushDarker}" FontSize="{DynamicResource FontSizeSmall}" FontWeight="SemiBold" TextWrapping="Wrap"
+                           TextTrimming="CharacterEllipsis" TextAlignment="Center" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="4"/>
+            </Border>
+            <Image x:Name="img" Style="{DynamicResource DiscordBridge_HoverAnimatedImageStyle}" Tag="{Binding Url}" Stretch="Uniform"/>
+        </Grid>
+        <DataTemplate.Triggers>
+            <DataTrigger Binding="{Binding MediaMissing}" Value="True"><Setter TargetName="placeholder" Property="Visibility" Value="Visible"/><Setter TargetName="img" Property="Visibility" Value="Collapsed"/></DataTrigger>
+            <DataTrigger Binding="{Binding Usable}" Value="False"><Setter TargetName="cell" Property="Opacity" Value="0.35"/></DataTrigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+
+    <!-- Soundboard cell (Sounds): Discord's pill, the emoji over the name (its section as the tooltip); a Nitro-locked sound dimmed -->
+    <DataTemplate x:Key="DiscordBridge_DefaultTemplate_Sounds">
+        <Border x:Name="cell" Width="132" Height="44" Margin="2" CornerRadius="8" Background="{DynamicResource DiscordBridge_RowHoverBrush}" ToolTip="{Binding Section}">
+            <StackPanel VerticalAlignment="Center" Margin="6,2">
+                <TextBlock Style="{DynamicResource DiscordBridge_RichTextStyle}" Tag="{Binding Emoji}" HorizontalAlignment="Center"/>
+                <TextBlock Text="{Binding Name}" FontSize="{DynamicResource FontSizeSmall}" TextTrimming="CharacterEllipsis" HorizontalAlignment="Center"/>
+            </StackPanel>
+        </Border>
+        <DataTemplate.Triggers>
+            <DataTrigger Binding="{Binding Locked}" Value="True"><Setter TargetName="cell" Property="Opacity" Value="0.35"/></DataTrigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+
+    <!-- GIF picker cell (Gifs): the site's moving preview filling a tile, as Discord's GIF grid; a preview that failed shows the media placeholder -->
+    <DataTemplate x:Key="DiscordBridge_DefaultTemplate_Gifs">
+        <Grid Width="128" Height="96" ClipToBounds="True">
+            <Image x:Name="img" Style="{DynamicResource DiscordBridge_AnimatedImageStyle}" Tag="{Binding Url}" Width="128" Stretch="UniformToFill" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            <ContentControl Style="{DynamicResource DiscordBridge_MediaPlaceholderStyle}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Margin="0"/>
+        </Grid>
+        <DataTemplate.Triggers>
+            <DataTrigger Binding="{Binding MediaMissing}" Value="True"><Setter TargetName="img" Property="Visibility" Value="Collapsed"/></DataTrigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+
+    <!-- An emoji as a suggestion row (ComposeBox ":" suggestions, mixed lists): 20 px image, shortcode; dimmed while not usable here -->
+    <DataTemplate x:Key="DiscordBridge_DefaultTemplate_EmojiRows">
+        <DockPanel x:Name="row">
+            <Image DockPanel.Dock="Left" Style="{DynamicResource DiscordBridge_AnimatedImageStyle}" Tag="{Binding ImageUrl}" Width="20" Height="20" Margin="0,0,8,0"/>
+            <TextBlock Text="{Binding Shortcode}" Foreground="{DynamicResource TextBrush}" VerticalAlignment="Center"/>
+        </DockPanel>
+        <DataTemplate.Triggers>
+            <DataTrigger Binding="{Binding Usable}" Value="False"><Setter TargetName="row" Property="Opacity" Value="0.35"/></DataTrigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+
+    <!-- A history search hit (Hit): the conversation, the author and time, the message text as the chat draws it -->
+    <DataTemplate x:Key="DiscordBridge_DefaultTemplate_SearchResults">
+        <StackPanel>
+            <DockPanel>
+                <TextBlock DockPanel.Dock="Right" Text="{Binding Message.TimeText}" Foreground="{DynamicResource TextBrushDarker}" FontSize="{DynamicResource FontSizeSmall}" Margin="6,0,0,0"/>
+                <TextBlock Style="{DynamicResource DiscordBridge_RichTextStyle}" Tag="{Binding ConversationName}" Foreground="{DynamicResource TextBrushDarker}" FontSize="{DynamicResource FontSizeSmall}" TextTrimming="CharacterEllipsis"/>
+            </DockPanel>
+            <TextBlock Style="{DynamicResource DiscordBridge_RichTextStyle}" Tag="{Binding Message.Author}" Foreground="{DynamicResource TextBrush}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+            <TextBlock DataContext="{Binding Message}" Style="{DynamicResource DiscordBridge_MessageBodyStyle}" MaxHeight="80" TextTrimming="CharacterEllipsis"/>
+        </StackPanel>
+    </DataTemplate>
+
+    <!-- A stored conversation (Conversation): its icon or initial, its name -->
+    <DataTemplate x:Key="DiscordBridge_DefaultTemplate_HistoryConversations">
+        <DockPanel>
+            <ContentControl DockPanel.Dock="Left" Style="{DynamicResource DiscordBridge_AvatarInitialStyle}" Width="24" Height="24" FontSize="11" Margin="0,0,8,0" Content="{Binding Name}" Tag="{Binding Icon}"/>
+            <TextBlock Style="{DynamicResource DiscordBridge_RichTextStyle}" Tag="{Binding Name}" Foreground="{DynamicResource TextBrush}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+        </DockPanel>
+    </DataTemplate>
+
+    <!-- What the share picker offers (ShareSource), a tile of Discord's dialog: the window or screen live (5 fps) over its program's icon, the
+         icon and title under it; a minimized or ambiguous window shows its icon large. A pick dims the tile with a spinner (Starting). -->
+    <DataTemplate x:Key="DiscordBridge_DefaultTemplate_ShareSources">
+        <StackPanel Width="188">
+            <Grid Height="106">
+                <Border CornerRadius="4" Background="{DynamicResource DiscordBridge_RailBrush}"/>
+                <Image x:Name="bigIcon" Style="{DynamicResource DiscordBridge_ExeIconStyle}" Tag="{Binding ExePath}" Width="40" Height="40"/>
+                <TextBlock x:Name="glyph" Text="&#xE7F4;" FontFamily="{DynamicResource DiscordBridge_IconFont}" FontSize="36" Foreground="{DynamicResource TextBrushDarker}"
+                           HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed"/>
+                <Image x:Name="thumb" Style="{DynamicResource DiscordBridge_LiveImageStyle}" Tag="{Binding}" Visibility="Collapsed"/>
+                <Border x:Name="starting" CornerRadius="4" Background="#99000000" Visibility="Collapsed">
+                    <TextBlock Text="&#xE895;" FontFamily="{DynamicResource DiscordBridge_IconFont}" FontSize="24" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"
+                               RenderTransformOrigin="0.5,0.5">
+                        <TextBlock.RenderTransform><RotateTransform x:Name="spin"/></TextBlock.RenderTransform>
+                    </TextBlock>
+                </Border>
+            </Grid>
+            <DockPanel Margin="2,6,2,0">
+                <Image x:Name="smallIcon" DockPanel.Dock="Left" Style="{DynamicResource DiscordBridge_ExeIconStyle}" Tag="{Binding ExePath}" Width="16" Height="16" Margin="0,0,6,0"/>
+                <TextBlock Style="{DynamicResource DiscordBridge_RichTextStyle}" Tag="{Binding Name}" Foreground="{DynamicResource TextBrush}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+            </DockPanel>
+        </StackPanel>
+        <DataTemplate.Triggers>
+            <DataTrigger Binding="{Binding HasPreview}" Value="True">
+                <Setter TargetName="thumb" Property="Visibility" Value="Visible"/><Setter TargetName="bigIcon" Property="Visibility" Value="Collapsed"/>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding IsScreen}" Value="True">
+                <Setter TargetName="bigIcon" Property="Visibility" Value="Collapsed"/><Setter TargetName="smallIcon" Property="Visibility" Value="Collapsed"/>
+            </DataTrigger>
+            <MultiDataTrigger>
+                <MultiDataTrigger.Conditions><Condition Binding="{Binding IsScreen}" Value="True"/><Condition Binding="{Binding HasPreview}" Value="False"/></MultiDataTrigger.Conditions>
+                <Setter TargetName="glyph" Property="Visibility" Value="Visible"/>
+            </MultiDataTrigger>
+            <DataTrigger Binding="{Binding Starting}" Value="True">
+                <Setter TargetName="starting" Property="Visibility" Value="Visible"/>
+                <DataTrigger.EnterActions>
+                    <BeginStoryboard x:Name="spinning">
+                        <Storyboard><DoubleAnimation Storyboard.TargetName="spin" Storyboard.TargetProperty="Angle" From="0" To="360" Duration="0:0:1" RepeatBehavior="Forever"/></Storyboard>
+                    </BeginStoryboard>
+                </DataTrigger.EnterActions>
+                <DataTrigger.ExitActions><StopStoryboard BeginStoryboardName="spinning"/></DataTrigger.ExitActions>
+            </DataTrigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+
+    <!-- A video of the call (VideoFeed), Discord's tile: the picture live on black, the name in a pill bottom-left, LIVE on a stream top-left;
+         a stream not watched yet offers Watch Stream (voice.watch) in its place. A click focuses it (the list's open: video.focus) -->
+    <DataTemplate x:Key="DiscordBridge_DefaultTemplate_VideoFeeds">
+        <Grid>
+            <Border CornerRadius="8" Background="Black"/>
+            <Image Style="{DynamicResource DiscordBridge_LiveImageStyle}" Tag="{Binding Live}" Margin="1"/>
+            <Border x:Name="live" Margin="8" Padding="5,1" CornerRadius="4" Background="{DynamicResource DiscordBridge_StatusBrush_dnd}" HorizontalAlignment="Left" VerticalAlignment="Top" Visibility="Collapsed">
+                <TextBlock Text="{DynamicResource LOCDiscordBridge_Live}" FontSize="10" FontWeight="Bold" Foreground="White"/>
+            </Border>
+            <Button x:Name="watch" Content="{DynamicResource LOCDiscordBridge_WatchStream}" Padding="16,6" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed"
+                    CommandParameter="{Binding WatchCommand}" Command="{DynamicResource DiscordBridge_RunCommand}"/>
+            <Border Margin="8" Padding="8,3" CornerRadius="12" Background="#B0000000" HorizontalAlignment="Left" VerticalAlignment="Bottom">
+                <TextBlock Style="{DynamicResource DiscordBridge_RichTextStyle}" Tag="{Binding Name}" Foreground="White" FontWeight="SemiBold"/>
+            </Border>
+        </Grid>
+        <DataTemplate.Triggers>
+            <DataTrigger Binding="{Binding Watching}" Value="False"><Setter TargetName="watch" Property="Visibility" Value="Visible"/></DataTrigger>
+            <DataTrigger Binding="{Binding IsStream}" Value="True"><Setter TargetName="live" Property="Visibility" Value="Visible"/></DataTrigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+
+    <!-- Someone in the call, Discord's call view without video: a large avatar, a green ring while speaking, a mute / deafen badge -->
+    <DataTemplate x:Key="DiscordBridge_DefaultTemplate_CallUsers">
+        <Grid Width="96" Height="96" Margin="8" ToolTip="{Binding Name}">
+            <ContentControl Style="{DynamicResource DiscordBridge_AvatarInitialStyle}" FontSize="32" Margin="4" Content="{Binding Name}" Tag="{Binding AvatarUrl}"/>
+            <Ellipse x:Name="speaking" Stroke="{DynamicResource DiscordBridge_StatusBrush_online}" StrokeThickness="3" Visibility="Collapsed"/>
+            <Border x:Name="badge" Width="28" Height="28" CornerRadius="14" HorizontalAlignment="Right" VerticalAlignment="Bottom" Background="{DynamicResource DiscordBridge_StatusBrush_dnd}" Visibility="Collapsed">
+                <TextBlock x:Name="glyph" Text="&#xEC54;" FontFamily="{DynamicResource DiscordBridge_IconFont}" FontSize="14" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+        </Grid>
+        <DataTemplate.Triggers>
+            <DataTrigger Binding="{Binding Speaking}" Value="True"><Setter TargetName="speaking" Property="Visibility" Value="Visible"/></DataTrigger>
+            <DataTrigger Binding="{Binding Muted}" Value="True"><Setter TargetName="badge" Property="Visibility" Value="Visible"/></DataTrigger>
+            <DataTrigger Binding="{Binding Deafened}" Value="True"><Setter TargetName="badge" Property="Visibility" Value="Visible"/><Setter TargetName="glyph" Property="Text" Value="&#xE74F;"/></DataTrigger>
+            <DataTrigger Binding="{Binding LocalMuted}" Value="True"><Setter TargetName="badge" Property="Visibility" Value="Visible"/><Setter TargetName="glyph" Property="Text" Value="&#xEC54;"/></DataTrigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+
+    <!-- Someone in the call without a camera, beside the videos (CallAvatars): the CallUsers tile, smaller -->
+    <DataTemplate x:Key="DiscordBridge_DefaultTemplate_CallAvatars">
+        <Grid Width="56" Height="56" Margin="4" ToolTip="{Binding Name}">
+            <ContentControl Style="{DynamicResource DiscordBridge_AvatarInitialStyle}" FontSize="20" Margin="3" Content="{Binding Name}" Tag="{Binding AvatarUrl}"/>
+            <Ellipse x:Name="speaking" Stroke="{DynamicResource DiscordBridge_StatusBrush_online}" StrokeThickness="2" Visibility="Collapsed"/>
+            <Border x:Name="badge" Width="20" Height="20" CornerRadius="10" HorizontalAlignment="Right" VerticalAlignment="Bottom" Background="{DynamicResource DiscordBridge_StatusBrush_dnd}" Visibility="Collapsed">
+                <TextBlock x:Name="glyph" Text="&#xEC54;" FontFamily="{DynamicResource DiscordBridge_IconFont}" FontSize="10" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+        </Grid>
+        <DataTemplate.Triggers>
+            <DataTrigger Binding="{Binding Speaking}" Value="True"><Setter TargetName="speaking" Property="Visibility" Value="Visible"/></DataTrigger>
+            <DataTrigger Binding="{Binding Muted}" Value="True"><Setter TargetName="badge" Property="Visibility" Value="Visible"/></DataTrigger>
+            <DataTrigger Binding="{Binding Deafened}" Value="True"><Setter TargetName="badge" Property="Visibility" Value="Visible"/><Setter TargetName="glyph" Property="Text" Value="&#xE74F;"/></DataTrigger>
+            <DataTrigger Binding="{Binding LocalMuted}" Value="True"><Setter TargetName="badge" Property="Visibility" Value="Visible"/><Setter TargetName="glyph" Property="Text" Value="&#xEC54;"/></DataTrigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+
+    <!-- The strip under a focused video (VideoStrip): the same tile, small; a click focuses that one -->
+    <DataTemplate x:Key="DiscordBridge_DefaultTemplate_VideoStrip">
+        <Grid Width="176" Height="99">
+            <Border CornerRadius="6" Background="Black"/>
+            <Image Style="{DynamicResource DiscordBridge_LiveImageStyle}" Tag="{Binding Live}" Margin="1"/>
+            <Border x:Name="live" Margin="4" Padding="4,0" CornerRadius="3" Background="{DynamicResource DiscordBridge_StatusBrush_dnd}" HorizontalAlignment="Left" VerticalAlignment="Top" Visibility="Collapsed">
+                <TextBlock Text="{DynamicResource LOCDiscordBridge_Live}" FontSize="9" FontWeight="Bold" Foreground="White"/>
+            </Border>
+            <Border Margin="4" Padding="6,1" CornerRadius="9" Background="#B0000000" HorizontalAlignment="Left" VerticalAlignment="Bottom">
+                <TextBlock Style="{DynamicResource DiscordBridge_RichTextStyle}" Tag="{Binding Name}" Foreground="White" FontSize="11"/>
+            </Border>
+        </Grid>
+        <DataTemplate.Triggers>
+            <DataTrigger Binding="{Binding IsStream}" Value="True"><Setter TargetName="live" Property="Visibility" Value="Visible"/></DataTrigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+
+    <!-- One of the selected item's actions (ItemAction), a tile of the controller strip: its glyph and label -->
+    <DataTemplate x:Key="DiscordBridge_DefaultTemplate_SelectedActions">
+        <StackPanel Orientation="Horizontal">
+            <TextBlock Style="{DynamicResource DiscordBridge_ActionIconStyle}" Foreground="{DynamicResource TextBrushDarker}" Margin="0,0,6,0" VerticalAlignment="Center"/>
+            <TextBlock Text="{Binding Label}" Foreground="{DynamicResource TextBrush}" VerticalAlignment="Center"/>
+        </StackPanel>
+    </DataTemplate>
+
+    <!-- A staged file (ComposeAttachments), Discord's upload tray tile: the image itself or a file icon, the name and size; Remove at the top right -->
+    <DataTemplate x:Key="DiscordBridge_DefaultTemplate_ComposeAttachments">
+        <Grid Width="112">
+            <StackPanel>
+                <Grid Height="72" Margin="0,0,0,6">
+                    <TextBlock x:Name="icon" Text="&#xE7C3;" FontFamily="{DynamicResource DiscordBridge_IconFont}" FontSize="36" Foreground="{DynamicResource TextBrushDarker}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    <Image x:Name="img" Style="{DynamicResource DiscordBridge_AnimatedImageStyle}" Tag="{Binding ImageUrl}" Stretch="Uniform" Visibility="Collapsed"/>
+                </Grid>
+                <TextBlock Text="{Binding Name}" Foreground="{DynamicResource TextBrush}" FontSize="{DynamicResource FontSizeSmall}" TextTrimming="CharacterEllipsis" ToolTip="{Binding Path}"/>
+                <TextBlock Text="{Binding Size}" Foreground="{DynamicResource TextBrushDarker}" FontSize="{DynamicResource FontSizeSmall}"/>
+            </StackPanel>
+            <Button Style="{DynamicResource DiscordBridge_HoverBarButtonStyle}" Content="&#xE74D;" ToolTip="{DynamicResource LOCDiscordBridge_Action_RemoveUpload}" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-4,-4,0"
+                    CommandParameter="{Binding Do[remove]}" Command="{DynamicResource DiscordBridge_RunCommand}"/>
+        </Grid>
+        <DataTemplate.Triggers>
+            <DataTrigger Binding="{Binding IsImage}" Value="True"><Setter TargetName="img" Property="Visibility" Value="Visible"/><Setter TargetName="icon" Property="Visibility" Value="Collapsed"/></DataTrigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+
+    <!-- Discord's quick reactions: the emoji (Shortcode on hover) -->
+    <DataTemplate x:Key="DiscordBridge_DefaultTemplate_QuickReactions">
+        <Image Style="{DynamicResource DiscordBridge_HoverAnimatedImageStyle}" Tag="{Binding ImageUrl}" Width="24" Height="24" Margin="2" ToolTip="{Binding Shortcode}"/>
+    </DataTemplate>
+
+    <!-- Any other list (a mixed suggestion): the item's text with its emoji drawn -->
+    <DataTemplate x:Key="DiscordBridge_DefaultTemplate_Text">
+        <TextBlock Style="{DynamicResource DiscordBridge_RichTextStyle}" Tag="{Binding}" Foreground="{DynamicResource TextBrush}" TextTrimming="CharacterEllipsis"/>
+    </DataTemplate>
+</ResourceDictionary>

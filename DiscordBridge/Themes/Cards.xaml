@@ -1,0 +1,625 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--
+  DiscordBridge message cards: one item of a message each (an attachment, an embed, a poll, a reaction, a sticker, a system row's facts).
+  The message row (Messages.xaml) draws with them through their keys; a theme uses them in its own rows the same way, or replaces one by
+  defining the same key. Item properties: ELEMENTS.md.
+-->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:db="clr-namespace:DiscordBridge;assembly=DiscordBridge">
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="Pieces.xaml"/>
+    </ResourceDictionary.MergedDictionaries>
+
+    <!-- reaction pill: rounded, a tint, outlined in the accent while it is yours -->
+    <Style x:Key="DiscordBridge_ReactionPillStyle" TargetType="Button">
+        <Setter Property="Background" Value="{DynamicResource DiscordBridge_RowHoverBrush}"/>
+        <Setter Property="BorderBrush" Value="Transparent"/>
+        <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
+        <Setter Property="Margin" Value="0,4,4,0"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+        <Setter Property="Command" Value="{x:Static db:BridgeElements.RunCommand}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="8" Padding="6,2">
+                        <ContentPresenter/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="bd" Property="BorderBrush" Value="{DynamicResource TextBrushDarker}"/></Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- media an item has but cannot draw (AttachmentInfo, EmbedInfo, StickerInfo while MediaMissing: no URL yet, a failed load, a video): a box
+         naming its MediaKind; collapsed otherwise. The image replaces it in place once its URL arrives -->
+    <Style x:Key="DiscordBridge_MediaPlaceholderStyle" TargetType="ContentControl">
+        <Setter Property="Focusable" Value="False"/>
+        <Setter Property="HorizontalAlignment" Value="Left"/>
+        <Setter Property="Margin" Value="0,4"/>
+        <Setter Property="Visibility" Value="Collapsed"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ContentControl">
+                    <Border Background="{DynamicResource DiscordBridge_RowHoverBrush}" BorderBrush="{DynamicResource PanelSeparatorBrush}" BorderThickness="1" CornerRadius="8"
+                            MinWidth="96" MinHeight="64" Padding="16,8">
+                        <TextBlock x:Name="kind" Text="{DynamicResource LOCDiscordBridge_MediaOther}" Foreground="{DynamicResource TextBrushDarker}" FontWeight="SemiBold"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <DataTrigger Binding="{Binding MediaKind}" Value="Image"><Setter TargetName="kind" Property="Text" Value="{DynamicResource LOCDiscordBridge_MediaImage}"/></DataTrigger>
+                        <DataTrigger Binding="{Binding MediaKind}" Value="Gif"><Setter TargetName="kind" Property="Text" Value="{DynamicResource LOCDiscordBridge_MediaGif}"/></DataTrigger>
+                        <DataTrigger Binding="{Binding MediaKind}" Value="Video"><Setter TargetName="kind" Property="Text" Value="{DynamicResource LOCDiscordBridge_MediaVideo}"/></DataTrigger>
+                        <DataTrigger Binding="{Binding MediaKind}" Value="Sticker"><Setter TargetName="kind" Property="Text" Value="{DynamicResource LOCDiscordBridge_MediaSticker}"/></DataTrigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Style.Triggers><DataTrigger Binding="{Binding MediaMissing}" Value="True"><Setter Property="Visibility" Value="Visible"/></DataTrigger></Style.Triggers>
+    </Style>
+    <!-- an inline video's controls (DataContext = a MediaPlayback: the item's Playback): play/pause, time, seek, mute, volume, fullscreen; Discord's dark bar over the picture's foot -->
+    <Style x:Key="DiscordBridge_MediaControlsStyle" TargetType="ContentControl">
+        <Setter Property="Focusable" Value="False"/>
+        <Setter Property="VerticalAlignment" Value="Bottom"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ContentControl">
+                    <Border Padding="8,14,8,6">
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#00000000" Offset="0"/><GradientStop Color="#B0000000" Offset="1"/></LinearGradientBrush>
+                        </Border.Background>
+                        <DockPanel>
+                            <Button x:Name="toggle" DockPanel.Dock="Left" Style="{DynamicResource DiscordBridge_HoverBarButtonStyle}" Content="&#xE769;" Foreground="White" VerticalAlignment="Center"
+                                    ToolTip="{DynamicResource LOCDiscordBridge_MediaToggle}" CommandParameter="{Binding ToggleCommand}" Command="{DynamicResource DiscordBridge_RunCommand}"/>
+                            <TextBlock DockPanel.Dock="Left" Text="{Binding PositionText}" Foreground="White" FontSize="{DynamicResource FontSizeSmall}" VerticalAlignment="Center" Margin="6,0,8,0"/>
+                            <Slider DockPanel.Dock="Right" Width="64" Minimum="0" Maximum="100" Value="{Binding Volume, Mode=TwoWay, Delay=100}" VerticalAlignment="Center" Focusable="False"
+                                    IsMoveToPointEnabled="True" ToolTip="{DynamicResource LOCDiscordBridge_MediaVolume}"/>
+                            <Button x:Name="mute" DockPanel.Dock="Right" Style="{DynamicResource DiscordBridge_HoverBarButtonStyle}" Content="&#xE767;" Foreground="White" VerticalAlignment="Center" Margin="8,0,4,0"
+                                    ToolTip="{DynamicResource LOCDiscordBridge_MediaMute}" CommandParameter="{Binding MuteCommand}" Command="{DynamicResource DiscordBridge_RunCommand}"/>
+                            <Button x:Name="full" DockPanel.Dock="Right" Style="{DynamicResource DiscordBridge_HoverBarButtonStyle}" Content="&#xE740;" Foreground="White" VerticalAlignment="Center" Margin="8,0,0,0"
+                                    ToolTip="{DynamicResource LOCDiscordBridge_MediaFullscreen}" CommandParameter="{Binding FullscreenCommand}" Command="{DynamicResource DiscordBridge_RunCommand}"/>
+                            <!-- held still while dragged, one seek on release (SeekBar) -->
+                            <Slider Minimum="0" Maximum="{Binding Duration}" Value="{Binding SeekPosition, Mode=OneWay}" db:BridgeElements.SeekBar="True" VerticalAlignment="Center" Focusable="False" IsMoveToPointEnabled="True"/>
+                        </DockPanel>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <DataTrigger Binding="{Binding Paused}" Value="True"><Setter TargetName="toggle" Property="Content" Value="&#xE768;"/></DataTrigger>
+                        <DataTrigger Binding="{Binding Muted}" Value="True"><Setter TargetName="mute" Property="Content" Value="&#xE74F;"/></DataTrigger>
+                        <DataTrigger Binding="{Binding Fullscreen}" Value="True"><Setter TargetName="full" Property="Content" Value="&#xE73F;"/></DataTrigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <!-- a video over its poster (AttachmentInfo video, EmbedInfo YouTube; collapsed for anything without PlayCommand): Discord's round play button until
+         it plays, then the picture (Playback.Live, captured from the plugin's hidden player on the GPU at the size drawn) once its first frame is due;
+         a click on the picture pauses / plays; the controls show while hovered or paused. Place it in the same cell as the poster -->
+    <Style x:Key="DiscordBridge_MediaPlayerStyle" TargetType="ContentControl">
+        <Setter Property="Focusable" Value="False"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ContentControl">
+                    <Grid x:Name="root" Background="Transparent">
+                        <Image x:Name="live" Style="{DynamicResource DiscordBridge_LiveImageStyle}" Tag="{Binding Playback.Live}" MaxHeight="300" MaxWidth="400" Visibility="Collapsed"/>
+                        <Button x:Name="surface" Cursor="Hand" Focusable="False" Visibility="Collapsed" CommandParameter="{Binding Playback.ToggleCommand}" Command="{DynamicResource DiscordBridge_RunCommand}">
+                            <Button.Template><ControlTemplate TargetType="Button"><Border Background="Transparent"/></ControlTemplate></Button.Template>
+                        </Button>
+                        <Button x:Name="play" Cursor="Hand" Focusable="False" ToolTip="{DynamicResource LOCDiscordBridge_MediaPlay}" CommandParameter="{Binding PlayCommand}" Command="{DynamicResource DiscordBridge_RunCommand}">
+                            <Button.Template>
+                                <ControlTemplate TargetType="Button">
+                                    <Grid Background="Transparent">
+                                        <Ellipse x:Name="disc" Width="48" Height="48" Fill="#99000000" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        <TextBlock Text="&#xE768;" FontFamily="{DynamicResource DiscordBridge_IconFont}" FontSize="20" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="3,0,0,0"/>
+                                    </Grid>
+                                    <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="disc" Property="Fill" Value="#CC000000"/></Trigger></ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </Button.Template>
+                        </Button>
+                        <ContentControl x:Name="controls" Style="{DynamicResource DiscordBridge_MediaControlsStyle}" DataContext="{Binding Playback}" Visibility="Collapsed"/>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <DataTrigger Binding="{Binding IsPlaying}" Value="True">
+                            <Setter TargetName="play" Property="Visibility" Value="Collapsed"/><Setter TargetName="surface" Property="Visibility" Value="Visible"/>
+                        </DataTrigger>
+                        <MultiDataTrigger>
+                            <MultiDataTrigger.Conditions><Condition Binding="{Binding IsPlaying}" Value="True"/><Condition Binding="{Binding Playback.Loading}" Value="False"/></MultiDataTrigger.Conditions>
+                            <Setter TargetName="live" Property="Visibility" Value="Visible"/>
+                        </MultiDataTrigger>
+                        <MultiDataTrigger>
+                            <MultiDataTrigger.Conditions><Condition Binding="{Binding IsPlaying}" Value="True"/><Condition Binding="{Binding IsMouseOver, RelativeSource={RelativeSource TemplatedParent}}" Value="True"/></MultiDataTrigger.Conditions>
+                            <Setter TargetName="controls" Property="Visibility" Value="Visible"/>
+                        </MultiDataTrigger>
+                        <DataTrigger Binding="{Binding Playback.Paused}" Value="True"><Setter TargetName="controls" Property="Visibility" Value="Visible"/></DataTrigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Style.Triggers><DataTrigger Binding="{Binding PlayCommand}" Value="{x:Null}"><Setter Property="Visibility" Value="Collapsed"/></DataTrigger></Style.Triggers>
+    </Style>
+    <!-- a voice message (AttachmentInfo, Voice): Discord's player — round play/pause, the waveform (played bars lit, a click seeks while it plays),
+         its length (the position while it plays), the speed pill (Playback.RateCommand steps 0.75 / 1 / 1.5 / 2). Play is greyed while no URL is
+         known (Discord Desktop shows none: Discord's cache or the web session fills it) -->
+    <Style x:Key="DiscordBridge_VoiceMessageStyle" TargetType="ContentControl">
+        <Setter Property="Focusable" Value="False"/>
+        <Setter Property="HorizontalAlignment" Value="Left"/>
+        <Setter Property="Margin" Value="0,4"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ContentControl">
+                    <Border Background="{DynamicResource DiscordBridge_RowHoverBrush}" BorderBrush="{DynamicResource PanelSeparatorBrush}" BorderThickness="1" CornerRadius="8" Padding="10,8" MinWidth="260" MaxWidth="400">
+                        <DockPanel>
+                            <Button x:Name="play" DockPanel.Dock="Left" Width="32" Height="32" Cursor="Hand" Focusable="False" VerticalAlignment="Center" ToolTip="{DynamicResource LOCDiscordBridge_MediaPlay}"
+                                    CommandParameter="{Binding PlayCommand}" Command="{DynamicResource DiscordBridge_RunCommand}">
+                                <Button.Template>
+                                    <ControlTemplate TargetType="Button">
+                                        <Grid Background="Transparent">
+                                            <Ellipse x:Name="disc" Fill="{DynamicResource DiscordBridge_BrandBrush}"/>
+                                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Grid>
+                                        <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="disc" Property="Opacity" Value="0.85"/></Trigger></ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </Button.Template>
+                                <TextBlock x:Name="glyph" Text="&#xE768;" FontFamily="{DynamicResource DiscordBridge_IconFont}" FontSize="14" Foreground="{DynamicResource DiscordBridge_OnColorBrush}" Margin="2,0,0,0"/>
+                            </Button>
+                            <Button x:Name="rate" DockPanel.Dock="Right" Style="{DynamicResource DiscordBridge_HoverBarButtonStyle}" Content="{Binding Playback.RateText}" FontWeight="SemiBold" VerticalAlignment="Center"
+                                    Margin="8,0,0,0" Visibility="Collapsed" ToolTip="{DynamicResource LOCDiscordBridge_MediaRate}" CommandParameter="{Binding Playback.RateCommand}" Command="{DynamicResource DiscordBridge_RunCommand}"/>
+                            <TextBlock x:Name="time" DockPanel.Dock="Right" Text="{Binding DurationText}" Foreground="{DynamicResource TextBrushDarker}" FontSize="{DynamicResource FontSizeSmall}" VerticalAlignment="Center" Margin="8,0,0,0"/>
+                            <db:WaveformBars Bars="{Binding Bars}" Progress="{Binding Playback.Progress}" Playback="{Binding Playback}" Foreground="{DynamicResource TextBrushDarker}" PlayedBrush="{DynamicResource TextBrush}"
+                                             Height="28" Margin="10,0,0,0" VerticalAlignment="Center"/>
+                        </DockPanel>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <DataTrigger Binding="{Binding IsPlaying}" Value="True">
+                            <Setter TargetName="play" Property="CommandParameter" Value="{Binding Playback.ToggleCommand}"/><Setter TargetName="rate" Property="Visibility" Value="Visible"/>
+                            <Setter TargetName="time" Property="Text" Value="{Binding Playback.PositionClock}"/><Setter TargetName="glyph" Property="Text" Value="&#xE769;"/><Setter TargetName="glyph" Property="Margin" Value="0"/>
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding Playback.Paused}" Value="True"><Setter TargetName="glyph" Property="Text" Value="&#xE768;"/><Setter TargetName="glyph" Property="Margin" Value="2,0,0,0"/></DataTrigger>
+                        <MultiDataTrigger>
+                            <MultiDataTrigger.Conditions><Condition Binding="{Binding PlayCommand}" Value="{x:Null}"/><Condition Binding="{Binding IsPlaying}" Value="False"/></MultiDataTrigger.Conditions>
+                            <Setter TargetName="play" Property="IsEnabled" Value="False"/><Setter TargetName="play" Property="Opacity" Value="0.5"/>
+                        </MultiDataTrigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <!-- a voice message being recorded (DataContext = the view-model): the microphone's last seconds as bars (RecordingBars), newest at the right -->
+    <Style x:Key="DiscordBridge_RecordingBarsStyle" TargetType="ContentControl">
+        <Setter Property="Focusable" Value="False"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ContentControl">
+                    <db:WaveformBars Bars="{Binding RecordingBars}" Progress="1" PlayedBrush="{DynamicResource DiscordBridge_MentionBrush}" Height="24"/>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <!-- an audio file's player (AttachmentInfo, IsAudio, not Voice) under its file card: play/pause, time, seek, mute — Discord's audio bar -->
+    <Style x:Key="DiscordBridge_AudioBarStyle" TargetType="ContentControl">
+        <Setter Property="Focusable" Value="False"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ContentControl">
+                    <DockPanel>
+                        <Button x:Name="toggle" DockPanel.Dock="Left" Style="{DynamicResource DiscordBridge_HoverBarButtonStyle}" Content="&#xE768;" VerticalAlignment="Center"
+                                ToolTip="{DynamicResource LOCDiscordBridge_MediaPlay}" CommandParameter="{Binding PlayCommand}" Command="{DynamicResource DiscordBridge_RunCommand}"/>
+                        <TextBlock x:Name="time" DockPanel.Dock="Left" Text="{Binding DurationText}" Foreground="{DynamicResource TextBrushDarker}" FontSize="{DynamicResource FontSizeSmall}" VerticalAlignment="Center" Margin="6,0,8,0"/>
+                        <Button x:Name="mute" DockPanel.Dock="Right" Style="{DynamicResource DiscordBridge_HoverBarButtonStyle}" Content="&#xE767;" VerticalAlignment="Center" Margin="8,0,0,0" Visibility="Collapsed"
+                                ToolTip="{DynamicResource LOCDiscordBridge_MediaMute}" CommandParameter="{Binding Playback.MuteCommand}" Command="{DynamicResource DiscordBridge_RunCommand}"/>
+                        <Slider x:Name="seek" DataContext="{Binding Playback}" Minimum="0" Maximum="{Binding Duration}" Value="{Binding SeekPosition, Mode=OneWay}" db:BridgeElements.SeekBar="True"
+                                VerticalAlignment="Center" Focusable="False" IsMoveToPointEnabled="True" IsEnabled="False"/>
+                    </DockPanel>
+                    <ControlTemplate.Triggers>
+                        <DataTrigger Binding="{Binding IsPlaying}" Value="True">
+                            <Setter TargetName="toggle" Property="CommandParameter" Value="{Binding Playback.ToggleCommand}"/><Setter TargetName="toggle" Property="Content" Value="&#xE769;"/>
+                            <Setter TargetName="time" Property="Text" Value="{Binding Playback.PositionText}"/><Setter TargetName="mute" Property="Visibility" Value="Visible"/><Setter TargetName="seek" Property="IsEnabled" Value="True"/>
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding Playback.Paused}" Value="True"><Setter TargetName="toggle" Property="Content" Value="&#xE768;"/></DataTrigger>
+                        <DataTrigger Binding="{Binding Playback.Muted}" Value="True"><Setter TargetName="mute" Property="Content" Value="&#xE74F;"/></DataTrigger>
+                        <MultiDataTrigger>
+                            <MultiDataTrigger.Conditions><Condition Binding="{Binding PlayCommand}" Value="{x:Null}"/><Condition Binding="{Binding IsPlaying}" Value="False"/></MultiDataTrigger.Conditions>
+                            <Setter TargetName="toggle" Property="IsEnabled" Value="False"/>
+                        </MultiDataTrigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <!-- a file card's icon (AttachmentInfo): a glyph by its extension's group (archive, code/text, audio, video, image, else a document) -->
+    <Style x:Key="DiscordBridge_FileIconStyle" TargetType="TextBlock">
+        <Setter Property="Text" Value="{Binding Extension, Converter={StaticResource DiscordBridge_FileGlyphConverter}}"/>
+        <Setter Property="FontFamily" Value="{DynamicResource DiscordBridge_IconFont}"/>
+        <Setter Property="FontSize" Value="28"/>
+        <Setter Property="Foreground" Value="{DynamicResource TextBrushDarker}"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+    <!-- a text file's whole text (AttachmentInfo; TextBox, read-only, selectable): what Discord's cache holds of it, else the rendered preview.
+         Read when shown: put it where it exists only on demand (the card's Expand) -->
+    <Style x:Key="DiscordBridge_FileTextStyle" TargetType="TextBox">
+        <Setter Property="Text" Value="{Binding Converter={StaticResource DiscordBridge_FileTextConverter}, Mode=OneWay}"/>
+        <Setter Property="IsReadOnly" Value="True"/>
+        <Setter Property="FontFamily" Value="{DynamicResource DiscordBridge_CodeFont}"/>
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="TextWrapping" Value="Wrap"/>
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="Padding" Value="0"/>
+        <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
+    </Style>
+    <!-- an embed's title (EmbedInfo): Discord's text, a link to the embed's Url when it has one -->
+    <Style x:Key="DiscordBridge_EmbedTitleStyle" TargetType="TextBlock">
+        <Setter Property="db:BridgeElements.RichText" Value="{Binding Title}"/>
+        <Setter Property="db:BridgeElements.LinkTo" Value="{Binding Url}"/>
+        <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="TextWrapping" Value="Wrap"/>
+    </Style>
+    <!-- an embed's author line (EmbedInfo.AuthorName): a link to AuthorUrl when it has one -->
+    <Style x:Key="DiscordBridge_EmbedAuthorStyle" TargetType="TextBlock">
+        <Setter Property="db:BridgeElements.RichText" Value="{Binding AuthorName}"/>
+        <Setter Property="db:BridgeElements.LinkTo" Value="{Binding AuthorUrl}"/>
+        <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
+        <Setter Property="FontSize" Value="{DynamicResource FontSizeSmall}"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="TextWrapping" Value="Wrap"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+
+    <!-- An attachment (AttachmentInfo): an image as itself; any other file as Discord's file card (icon by extension, name, size, Download = OpenCommand:
+         the cdn URL in the default browser), a text file's preview under it (collapsed like Discord's; Expand = the most text there is) -->
+    <DataTemplate x:Key="DiscordBridge_AttachmentCard">
+        <Grid>
+            <Grid x:Name="imageBox" HorizontalAlignment="Left">
+                <Image x:Name="image" Style="{DynamicResource DiscordBridge_AnimatedImageStyle}" Tag="{Binding Url}" MaxHeight="300" MaxWidth="400" Stretch="Uniform" Margin="0,4"/>
+                <ContentControl Style="{DynamicResource DiscordBridge_MediaPlaceholderStyle}"/>
+                <ContentControl Style="{DynamicResource DiscordBridge_MediaPlayerStyle}" Margin="0,4"/>
+                <!-- Discord's hover button on your own image: Remove Attachment (asks first) -->
+                <Border x:Name="imageActions" Background="{DynamicResource PopupBackgroundBrush}" CornerRadius="4" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,10,6,0" Visibility="Collapsed">
+                    <ItemsControl Style="{DynamicResource DiscordBridge_QuickActionsStyle}" Tag="remove"/>
+                </Border>
+            </Grid>
+            <Border x:Name="file" Background="{DynamicResource DiscordBridge_RowHoverBrush}" BorderBrush="{DynamicResource PanelSeparatorBrush}" BorderThickness="1"
+                    CornerRadius="8" Margin="0,4" MaxWidth="520" HorizontalAlignment="Left" Visibility="Collapsed">
+                <StackPanel>
+                    <DockPanel Margin="12,10">
+                        <TextBlock DockPanel.Dock="Left" Style="{DynamicResource DiscordBridge_FileIconStyle}" Margin="0,0,10,0"/>
+                        <Button x:Name="download" DockPanel.Dock="Right" Style="{DynamicResource DiscordBridge_HoverBarButtonStyle}" Content="&#xE896;" VerticalAlignment="Center" Margin="8,0,0,0"
+                                ToolTip="{DynamicResource LOCDiscordBridge_FileDownload}" CommandParameter="{Binding OpenCommand}" Command="{DynamicResource DiscordBridge_RunCommand}"/>
+                        <!-- your own file: Remove Attachment (asks first; only while the message keeps other content) -->
+                        <ItemsControl DockPanel.Dock="Right" Style="{DynamicResource DiscordBridge_QuickActionsStyle}" Tag="remove" VerticalAlignment="Center" Margin="4,0,0,0"/>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock TextTrimming="CharacterEllipsis" ToolTip="{Binding Name}">
+                                <Hyperlink Foreground="{DynamicResource DiscordBridge_LinkBrush}" CommandParameter="{Binding OpenCommand}" Command="{DynamicResource DiscordBridge_RunCommand}"><Run Text="{Binding Name, Mode=OneWay}"/></Hyperlink>
+                            </TextBlock>
+                            <TextBlock x:Name="size" Text="{Binding Size}" Foreground="{DynamicResource TextBrushDarker}" FontSize="{DynamicResource FontSizeSmall}"/>
+                        </StackPanel>
+                    </DockPanel>
+                    <ContentControl x:Name="audioBar" Style="{DynamicResource DiscordBridge_AudioBarStyle}" Margin="10,0,12,8" Visibility="Collapsed"/>
+                    <Border x:Name="preview" Background="{DynamicResource PanelSeparatorBrush}" CornerRadius="0,0,8,8" Padding="12,8" Visibility="Collapsed">
+                        <StackPanel>
+                            <TextBlock x:Name="short" Text="{Binding Preview}" FontFamily="{DynamicResource DiscordBridge_CodeFont}" FontSize="12" TextWrapping="Wrap" MaxHeight="120"
+                                       Foreground="{DynamicResource TextBrush}"/>
+                            <!-- the whole text only while expanded: the template (and its cache read) exists only then -->
+                            <ContentControl x:Name="whole" Content="{Binding}" Focusable="False" Visibility="Collapsed"/>
+                            <ToggleButton x:Name="expand" HorizontalAlignment="Left" Margin="0,6,0,0" Cursor="Hand" Focusable="False">
+                                <ToggleButton.Template>
+                                    <ControlTemplate TargetType="ToggleButton">
+                                        <TextBlock x:Name="label" Text="{DynamicResource LOCDiscordBridge_FileExpand}" Foreground="{DynamicResource TextBrushDarker}" FontSize="{DynamicResource FontSizeSmall}" Background="Transparent"/>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsChecked" Value="True"><Setter TargetName="label" Property="Text" Value="{DynamicResource LOCDiscordBridge_FileCollapse}"/></Trigger>
+                                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="label" Property="Foreground" Value="{DynamicResource TextBrush}"/></Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </ToggleButton.Template>
+                            </ToggleButton>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Border>
+            <ContentControl x:Name="voice" Style="{DynamicResource DiscordBridge_VoiceMessageStyle}" Visibility="Collapsed"/>
+        </Grid>
+        <DataTemplate.Triggers>
+            <DataTrigger Binding="{Binding Url}" Value="{x:Null}"><Setter TargetName="image" Property="Visibility" Value="Collapsed"/><Setter TargetName="download" Property="Visibility" Value="Collapsed"/></DataTrigger>
+            <DataTrigger Binding="{Binding Url}" Value=""><Setter TargetName="image" Property="Visibility" Value="Collapsed"/><Setter TargetName="download" Property="Visibility" Value="Collapsed"/></DataTrigger>
+            <DataTrigger Binding="{Binding Size}" Value="{x:Null}"><Setter TargetName="size" Property="Visibility" Value="Collapsed"/></DataTrigger>
+            <DataTrigger Binding="{Binding Size}" Value=""><Setter TargetName="size" Property="Visibility" Value="Collapsed"/></DataTrigger>
+            <DataTrigger Binding="{Binding MediaKind}" Value="Video"><Setter TargetName="image" Property="Tag" Value="{Binding Poster}"/></DataTrigger>
+            <DataTrigger Binding="{Binding IsFile}" Value="True">
+                <Setter TargetName="imageBox" Property="Visibility" Value="Collapsed"/><Setter TargetName="image" Property="Tag" Value="{x:Null}"/><Setter TargetName="file" Property="Visibility" Value="Visible"/>
+            </DataTrigger>
+            <!-- audio: the file card with Discord's audio bar; a voice message its own player instead -->
+            <DataTrigger Binding="{Binding IsAudio}" Value="True">
+                <Setter TargetName="imageBox" Property="Visibility" Value="Collapsed"/><Setter TargetName="image" Property="Tag" Value="{x:Null}"/><Setter TargetName="file" Property="Visibility" Value="Visible"/>
+                <Setter TargetName="audioBar" Property="Visibility" Value="Visible"/>
+            </DataTrigger>
+            <MultiDataTrigger>
+                <MultiDataTrigger.Conditions><Condition Binding="{Binding IsAudio}" Value="True"/><Condition Binding="{Binding Voice}" Value="True"/></MultiDataTrigger.Conditions>
+                <Setter TargetName="file" Property="Visibility" Value="Collapsed"/><Setter TargetName="voice" Property="Visibility" Value="Visible"/>
+            </MultiDataTrigger>
+            <Trigger SourceName="imageBox" Property="IsMouseOver" Value="True"><Setter TargetName="imageActions" Property="Visibility" Value="Visible"/></Trigger>
+            <DataTrigger Binding="{Binding HasPreview}" Value="True"><Setter TargetName="preview" Property="Visibility" Value="Visible"/></DataTrigger>
+            <Trigger SourceName="expand" Property="IsChecked" Value="True">
+                <Setter TargetName="short" Property="Visibility" Value="Collapsed"/><Setter TargetName="whole" Property="Visibility" Value="Visible"/>
+                <Setter TargetName="whole" Property="ContentTemplate">
+                    <Setter.Value>
+                        <DataTemplate>
+                            <ScrollViewer MaxHeight="400" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                                <TextBox Style="{DynamicResource DiscordBridge_FileTextStyle}"/>
+                            </ScrollViewer>
+                        </DataTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Trigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+
+    <!-- An embed (EmbedInfo): accent bar in its Color, provider, author (icon, name), title (a link to its page), description with Discord's
+         formatting, the small thumbnail at the right, image; bare media (an image link, a "GIF") without the card (Card false). A "GIF"
+         (Tenor/Giphy/Klipy) moves as its poster's animated WebP -->
+    <DataTemplate x:Key="DiscordBridge_EmbedCard">
+        <Border CornerRadius="4" Margin="0,4" MaxWidth="432" HorizontalAlignment="Left">
+            <Border.Style>
+                <Style TargetType="Border">
+                    <Setter Property="BorderThickness" Value="4,0,0,0"/>
+                    <Setter Property="BorderBrush" Value="{Binding Color}"/>
+                    <Setter Property="Background" Value="{DynamicResource DiscordBridge_RowHoverBrush}"/>
+                    <Setter Property="Padding" Value="12,8,12,12"/>
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding Card}" Value="False">
+                            <Setter Property="BorderThickness" Value="0"/>
+                            <Setter Property="Background" Value="{x:Null}"/>
+                            <Setter Property="Padding" Value="0"/>
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding Color}" Value="{x:Null}"><Setter Property="BorderBrush" Value="{DynamicResource TextBrushDarker}"/></DataTrigger>
+                        <!-- nothing to draw (an unmarked embed without image or text): no gap; marked bare media draws its placeholder instead -->
+                        <DataTrigger Binding="{Binding Drawn}" Value="False"><Setter Property="Visibility" Value="Collapsed"/></DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Border.Style>
+            <StackPanel>
+                <Grid>
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                    <StackPanel>
+                        <TextBlock x:Name="provider" Style="{DynamicResource DiscordBridge_RichTextStyle}" Tag="{Binding Provider}" Foreground="{DynamicResource TextBrushDarker}" FontSize="11" Visibility="Collapsed"/>
+                        <StackPanel x:Name="author" Orientation="Horizontal" Margin="0,4,0,0">
+                            <Image x:Name="authorIcon" Style="{DynamicResource DiscordBridge_AnimatedImageStyle}" Tag="{Binding AuthorIconUrl}" Width="24" Height="24" Margin="0,0,8,0">
+                                <Image.Clip><EllipseGeometry Center="12,12" RadiusX="12" RadiusY="12"/></Image.Clip>
+                            </Image>
+                            <TextBlock Style="{DynamicResource DiscordBridge_EmbedAuthorStyle}"/>
+                        </StackPanel>
+                        <TextBlock x:Name="title" Style="{DynamicResource DiscordBridge_EmbedTitleStyle}" Margin="0,4,0,0"/>
+                        <TextBlock x:Name="description" Style="{DynamicResource DiscordBridge_RichTextStyle}" Tag="{Binding DescriptionParts}" Foreground="{DynamicResource TextBrush}" FontSize="{DynamicResource FontSizeSmall}"
+                                   TextWrapping="Wrap" Margin="0,4,0,0"/>
+                    </StackPanel>
+                    <Image x:Name="thumbnail" Grid.Column="1" Style="{DynamicResource DiscordBridge_AnimatedImageStyle}" Tag="{Binding ThumbnailUrl}" MaxWidth="80" MaxHeight="80" Stretch="Uniform"
+                           VerticalAlignment="Top" Margin="16,8,0,0"/>
+                </Grid>
+                <Grid HorizontalAlignment="Left">
+                    <Image x:Name="image" Style="{DynamicResource DiscordBridge_AnimatedImageStyle}" Tag="{Binding ImageUrl}" MaxHeight="300" MaxWidth="400" Stretch="Uniform" HorizontalAlignment="Left" Margin="0,4,0,0"/>
+                    <ContentControl Style="{DynamicResource DiscordBridge_MediaPlaceholderStyle}"/>
+                    <!-- a YouTube video plays here, over its thumbnail -->
+                    <ContentControl Style="{DynamicResource DiscordBridge_MediaPlayerStyle}" Margin="0,4,0,0"/>
+                </Grid>
+            </StackPanel>
+        </Border>
+        <DataTemplate.Triggers>
+            <DataTrigger Binding="{Binding Card}" Value="True"><Setter TargetName="provider" Property="Visibility" Value="Visible"/></DataTrigger>
+            <DataTrigger Binding="{Binding Title}" Value="{x:Null}"><Setter TargetName="title" Property="Visibility" Value="Collapsed"/></DataTrigger>
+            <DataTrigger Binding="{Binding Title}" Value=""><Setter TargetName="title" Property="Visibility" Value="Collapsed"/></DataTrigger>
+            <DataTrigger Binding="{Binding Description}" Value="{x:Null}"><Setter TargetName="description" Property="Visibility" Value="Collapsed"/></DataTrigger>
+            <DataTrigger Binding="{Binding Description}" Value=""><Setter TargetName="description" Property="Visibility" Value="Collapsed"/></DataTrigger>
+            <DataTrigger Binding="{Binding ImageUrl}" Value="{x:Null}"><Setter TargetName="image" Property="Visibility" Value="Collapsed"/></DataTrigger>
+            <DataTrigger Binding="{Binding ImageUrl}" Value=""><Setter TargetName="image" Property="Visibility" Value="Collapsed"/></DataTrigger>
+            <DataTrigger Binding="{Binding AuthorName}" Value="{x:Null}"><Setter TargetName="author" Property="Visibility" Value="Collapsed"/></DataTrigger>
+            <DataTrigger Binding="{Binding AuthorIconUrl}" Value="{x:Null}"><Setter TargetName="authorIcon" Property="Visibility" Value="Collapsed"/></DataTrigger>
+            <DataTrigger Binding="{Binding ThumbnailUrl}" Value="{x:Null}"><Setter TargetName="thumbnail" Property="Visibility" Value="Collapsed"/></DataTrigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+
+    <!-- A bot's link button (ButtonInfo): Discord's grey button, emoji + label + the external-link mark; a click opens Url in the browser (Do[open]),
+         greyed while the url is unknown (a live row before Discord's next fetch of the channel) -->
+    <DataTemplate x:Key="DiscordBridge_LinkButtonCard">
+        <Button x:Name="button" Style="{DynamicResource DiscordBridge_FlatButtonStyle}" Margin="0,4,8,0" ToolTip="{Binding Url}"
+                CommandParameter="{Binding Do[open]}" Command="{DynamicResource DiscordBridge_RunCommand}">
+            <Border x:Name="face" Background="{DynamicResource DiscordBridge_RowHoverBrush}" CornerRadius="4" Padding="12,5">
+                <StackPanel Orientation="Horizontal">
+                    <Image x:Name="emoji" Style="{DynamicResource DiscordBridge_AnimatedImageStyle}" Tag="{Binding EmojiUrl}" Width="18" Height="18" Margin="0,0,6,0"/>
+                    <TextBlock Style="{DynamicResource DiscordBridge_RichTextStyle}" Tag="{Binding Text}" Foreground="{DynamicResource TextBrush}" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                    <TextBlock Text="&#xE8A7;" FontFamily="{DynamicResource DiscordBridge_IconFont}" FontSize="12" Foreground="{DynamicResource TextBrush}" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                </StackPanel>
+            </Border>
+        </Button>
+        <DataTemplate.Triggers>
+            <DataTrigger Binding="{Binding EmojiUrl}" Value="{x:Null}"><Setter TargetName="emoji" Property="Visibility" Value="Collapsed"/></DataTrigger>
+            <DataTrigger Binding="{Binding Url}" Value="{x:Null}"><Setter TargetName="face" Property="Opacity" Value="0.5"/></DataTrigger>
+            <Trigger SourceName="button" Property="IsMouseOver" Value="True"><Setter TargetName="face" Property="Background" Value="{DynamicResource DiscordBridge_RowSelectedBrush}"/></Trigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+
+    <!-- A poll (PollInfo): question, prompt, one bar per answer (percent when counts are known; a click ticks it for the vote), total and time left,
+         Discord's buttons for the state (Show results / Go back to vote, Vote, Remove Vote; none once ended) -->
+    <DataTemplate x:Key="DiscordBridge_PollCard">
+        <Border Background="{DynamicResource DiscordBridge_RowHoverBrush}" CornerRadius="8" Padding="16,12" Margin="0,4" MaxWidth="440" HorizontalAlignment="Left">
+            <StackPanel>
+                <TextBlock Style="{DynamicResource DiscordBridge_RichTextStyle}" Tag="{Binding Question}" Foreground="{DynamicResource TextBrush}" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                <TextBlock x:Name="prompt" Foreground="{DynamicResource TextBrushDarker}" FontSize="{DynamicResource FontSizeSmall}" Margin="0,4,0,0" Visibility="Collapsed"/>
+                <ItemsControl ItemsSource="{Binding Answers}" Margin="0,8,0,0" Focusable="False">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Button Style="{DynamicResource DiscordBridge_FlatButtonStyle}" HorizontalAlignment="Stretch" Margin="0,3"
+                                    CommandParameter="{Binding Do[tick]}" Command="{DynamicResource DiscordBridge_RunCommand}">
+                                <Grid>
+                                    <ProgressBar Value="{Binding Percent, Mode=OneWay, TargetNullValue=0}" Maximum="100" MinHeight="36">
+                                        <ProgressBar.Template>
+                                            <ControlTemplate TargetType="ProgressBar">
+                                                <Border Background="{DynamicResource DiscordBridge_RowHoverBrush}" BorderBrush="{DynamicResource PanelSeparatorBrush}" BorderThickness="1" CornerRadius="6">
+                                                    <Grid>
+                                                        <Border x:Name="PART_Track"/>
+                                                        <Border x:Name="PART_Indicator" HorizontalAlignment="Left" Background="{DynamicResource DiscordBridge_RowSelectedBrush}" CornerRadius="6"/>
+                                                    </Grid>
+                                                </Border>
+                                            </ControlTemplate>
+                                        </ProgressBar.Template>
+                                    </ProgressBar>
+                                    <Grid Margin="12,0" VerticalAlignment="Center">
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                        <Image x:Name="emoji" Style="{DynamicResource DiscordBridge_AnimatedImageStyle}" Tag="{Binding EmojiUrl}" Width="20" Height="20" Margin="0,0,8,0"/>
+                                        <TextBlock Grid.Column="1" Style="{DynamicResource DiscordBridge_RichTextStyle}" Tag="{Binding Text}" Foreground="{DynamicResource TextBrush}" FontWeight="SemiBold" TextWrapping="Wrap" VerticalAlignment="Center"/>
+                                        <TextBlock x:Name="votes" Grid.Column="2" Text="{Binding VotesText}" Foreground="{DynamicResource TextBrushDarker}" FontSize="{DynamicResource FontSizeSmall}" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                                        <TextBlock x:Name="percent" Grid.Column="3" Text="{Binding PercentText}" Foreground="{DynamicResource TextBrush}" FontWeight="Bold" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                                    </Grid>
+                                    <!-- your vote / ticked: an accent outline -->
+                                    <Border x:Name="mark" BorderBrush="{DynamicResource GlyphBrush}" BorderThickness="2" CornerRadius="6" Visibility="Collapsed" IsHitTestVisible="False"/>
+                                </Grid>
+                            </Button>
+                            <DataTemplate.Triggers>
+                                <DataTrigger Binding="{Binding Mine}" Value="True"><Setter TargetName="mark" Property="Visibility" Value="Visible"/></DataTrigger>
+                                <DataTrigger Binding="{Binding Selected}" Value="True"><Setter TargetName="mark" Property="Visibility" Value="Visible"/></DataTrigger>
+                                <DataTrigger Binding="{Binding EmojiUrl}" Value="{x:Null}"><Setter TargetName="emoji" Property="Visibility" Value="Collapsed"/></DataTrigger>
+                                <DataTrigger Binding="{Binding EmojiUrl}" Value=""><Setter TargetName="emoji" Property="Visibility" Value="Collapsed"/></DataTrigger>
+                                <DataTrigger Binding="{Binding VotesText}" Value="{x:Null}"><Setter TargetName="votes" Property="Visibility" Value="Collapsed"/></DataTrigger>
+                                <DataTrigger Binding="{Binding PercentText}" Value="{x:Null}"><Setter TargetName="percent" Property="Visibility" Value="Collapsed"/></DataTrigger>
+                            </DataTemplate.Triggers>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <!-- the total opens who voted (Discord's voters dialog) in the reactors popout -->
+                <DockPanel Margin="0,8,0,0">
+                    <Button DockPanel.Dock="Left" Style="{DynamicResource DiscordBridge_FlatButtonStyle}" CommandParameter="{Binding Do[voters]}" Command="{DynamicResource DiscordBridge_RunCommand}">
+                        <TextBlock Foreground="{DynamicResource TextBrushDarker}" FontSize="{DynamicResource FontSizeSmall}" TextDecorations="Underline">
+                            <Run Text="{Binding TotalText, Mode=OneWay}"/> <Run Text="{DynamicResource LOCDiscordBridge_PollVotes}"/>
+                        </TextBlock>
+                    </Button>
+                    <TextBlock Text="{Binding Footer}" Foreground="{DynamicResource TextBrushDarker}" FontSize="{DynamicResource FontSizeSmall}" Margin="4,0,0,0" TextWrapping="Wrap"/>
+                </DockPanel>
+                <StackPanel x:Name="actions" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,8,0,0">
+                    <Button x:Name="results" Content="{DynamicResource LOCDiscordBridge_PollShowResults}" CommandParameter="{Binding Do[results]}" Command="{DynamicResource DiscordBridge_RunCommand}" Margin="0,0,8,0" Padding="10,4"/>
+                    <Button x:Name="back" Content="{DynamicResource LOCDiscordBridge_PollBack}" CommandParameter="{Binding Do[back]}" Command="{DynamicResource DiscordBridge_RunCommand}" Margin="0,0,8,0" Padding="10,4" Visibility="Collapsed"/>
+                    <Button x:Name="vote" Content="{DynamicResource LOCDiscordBridge_PollVote}" CommandParameter="{Binding Do[vote]}" Command="{DynamicResource DiscordBridge_RunCommand}" Padding="14,4" IsEnabled="{Binding AnyTicked, Mode=OneWay}"/>
+                    <Button x:Name="unvote" Content="{DynamicResource LOCDiscordBridge_PollRemoveVote}" CommandParameter="{Binding Do[unvote]}" Command="{DynamicResource DiscordBridge_RunCommand}" Padding="10,4" Visibility="Collapsed"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+        <DataTemplate.Triggers>
+            <DataTrigger Binding="{Binding Multi}" Value="True">
+                <Setter TargetName="prompt" Property="Text" Value="{DynamicResource LOCDiscordBridge_PollMulti}"/><Setter TargetName="prompt" Property="Visibility" Value="Visible"/>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Multi}" Value="False">
+                <Setter TargetName="prompt" Property="Text" Value="{DynamicResource LOCDiscordBridge_PollSingle}"/><Setter TargetName="prompt" Property="Visibility" Value="Visible"/>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Results}" Value="True">
+                <Setter TargetName="results" Property="Visibility" Value="Collapsed"/><Setter TargetName="back" Property="Visibility" Value="Visible"/>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Voted}" Value="True">
+                <Setter TargetName="results" Property="Visibility" Value="Collapsed"/><Setter TargetName="back" Property="Visibility" Value="Collapsed"/>
+                <Setter TargetName="vote" Property="Visibility" Value="Collapsed"/><Setter TargetName="unvote" Property="Visibility" Value="Visible"/>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Closed}" Value="True"><Setter TargetName="actions" Property="Visibility" Value="Collapsed"/></DataTrigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+
+    <!-- A reaction (ReactionInfo): emoji (its characters when there is no image or it fails) and count; a click toggles yours, the right-click
+         menu shows who reacted with it -->
+    <DataTemplate x:Key="DiscordBridge_ReactionPill">
+        <Button x:Name="pill" Style="{DynamicResource DiscordBridge_ReactionPillStyle}" CommandParameter="{Binding Do[toggle]}" Command="{DynamicResource DiscordBridge_RunCommand}">
+            <Button.ContextMenu>
+                <ContextMenu>
+                    <MenuItem Header="{DynamicResource LOCDiscordBridge_Action_Reactions}" CommandParameter="{Binding Do[reactors]}" Command="{DynamicResource DiscordBridge_RunCommand}"/>
+                </ContextMenu>
+            </Button.ContextMenu>
+            <StackPanel Orientation="Horizontal">
+                <Image x:Name="image" Style="{DynamicResource DiscordBridge_EmojiImageStyle}" Tag="{Binding ImageUrl}" Width="16" Height="16" VerticalAlignment="Center"/>
+                <TextBlock x:Name="text" Style="{DynamicResource DiscordBridge_RichTextStyle}" Tag="{Binding Emoji}" Visibility="Collapsed"/>
+                <TextBlock x:Name="count" Text="{Binding Count}" Margin="6,0,0,0" FontWeight="SemiBold" VerticalAlignment="Center"/>
+            </StackPanel>
+        </Button>
+        <DataTemplate.Triggers>
+            <DataTrigger Binding="{Binding ImageUrl}" Value="{x:Null}"><Setter TargetName="image" Property="Visibility" Value="Collapsed"/><Setter TargetName="text" Property="Visibility" Value="Visible"/></DataTrigger>
+            <DataTrigger Binding="{Binding ImageUrl}" Value=""><Setter TargetName="image" Property="Visibility" Value="Collapsed"/><Setter TargetName="text" Property="Visibility" Value="Visible"/></DataTrigger>
+            <!-- a forum's default reaction (Count 0): the emoji alone, as Discord's card -->
+            <DataTrigger Binding="{Binding Count}" Value="0"><Setter TargetName="count" Property="Visibility" Value="Collapsed"/></DataTrigger>
+            <DataTrigger Binding="{Binding Me}" Value="True">
+                <Setter TargetName="pill" Property="BorderBrush" Value="{DynamicResource GlyphBrush}"/>
+                <Setter TargetName="pill" Property="Background" Value="{DynamicResource DiscordBridge_RowSelectedBrush}"/>
+            </DataTrigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+
+    <!-- A sticker (StickerInfo): the image at Discord's 160 px, animated ones move (APNG, GIF, Lottie; its name as the tooltip); the placeholder
+         while it has no image -->
+    <DataTemplate x:Key="DiscordBridge_StickerCard">
+        <Grid HorizontalAlignment="Left" ToolTip="{Binding Name}">
+            <Image x:Name="image" Style="{DynamicResource DiscordBridge_AnimatedImageStyle}" Tag="{Binding Url}" Width="160" Height="160" Stretch="Uniform" Margin="0,4"/>
+            <ContentControl Style="{DynamicResource DiscordBridge_MediaPlaceholderStyle}"/>
+        </Grid>
+        <DataTemplate.Triggers>
+            <DataTrigger Binding="{Binding MediaMissing}" Value="True"><Setter TargetName="image" Property="Visibility" Value="Collapsed"/></DataTrigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+
+    <!-- A person a system row names (PersonInfo): avatar and name; a click starts a DM (Do[open], by username) -->
+    <DataTemplate x:Key="DiscordBridge_SystemPerson">
+        <Button Style="{DynamicResource DiscordBridge_FlatButtonStyle}" Margin="0,2,10,0" ToolTip="{Binding Username}" CommandParameter="{Binding Do[open]}" Command="{DynamicResource DiscordBridge_RunCommand}">
+            <StackPanel Orientation="Horizontal">
+                <ContentControl Style="{DynamicResource DiscordBridge_AvatarInitialStyle}" Width="16" Height="16" FontSize="9" Margin="0,0,4,0" Content="{Binding Name}" Tag="{Binding AvatarUrl}"/>
+                <TextBlock Style="{DynamicResource DiscordBridge_RichTextStyle}" Tag="{Binding Name}" Foreground="{DynamicResource TextBrush}" FontSize="{DynamicResource FontSizeSmall}" VerticalAlignment="Center"/>
+            </StackPanel>
+        </Button>
+    </DataTemplate>
+
+    <!-- Discord's thread box: the name, its count line in link blue, the last message (web only); a press opens the thread (thread.open) -->
+    <DataTemplate x:Key="DiscordBridge_ThreadCard">
+        <Button Style="{DynamicResource DiscordBridge_FlatButtonStyle}" HorizontalAlignment="Left" MaxWidth="440" Margin="0,4" Cursor="Hand"
+                CommandParameter="{Binding OpenCommand}" Command="{DynamicResource DiscordBridge_RunCommand}">
+            <Border Background="{DynamicResource DiscordBridge_RowHoverBrush}" CornerRadius="8" Padding="12,8">
+                <StackPanel>
+                    <TextBlock TextTrimming="CharacterEllipsis">
+                        <Run Text="{Binding Name, Mode=OneWay}" Foreground="{DynamicResource TextBrush}" FontWeight="SemiBold"/>
+                        <Run Text="  "/><Run Text="{Binding Label, Mode=OneWay}" Foreground="{DynamicResource DiscordBridge_LinkBrush}" FontWeight="SemiBold"/>
+                    </TextBlock>
+                    <TextBlock x:Name="preview" Style="{DynamicResource DiscordBridge_RichTextStyle}" Tag="{Binding Preview}" Foreground="{DynamicResource TextBrushDarker}"
+                               FontSize="{DynamicResource FontSizeSmall}" TextTrimming="CharacterEllipsis" Margin="0,2,0,0"/>
+                </StackPanel>
+            </Border>
+        </Button>
+        <DataTemplate.Triggers>
+            <DataTrigger Binding="{Binding Preview}" Value=""><Setter TargetName="preview" Property="Visibility" Value="Collapsed"/></DataTrigger>
+            <DataTrigger Binding="{Binding Preview}" Value="{x:Null}"><Setter TargetName="preview" Property="Visibility" Value="Collapsed"/></DataTrigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+
+    <!-- A system row's facts (SystemInfo), under Discord's sentence: a call's length (or "ongoing") and who took part; a poll result's winner and
+         votes; Jump / View Poll to the pinned message or the poll (Do[jump]: msgs.jump, absent while the target is unknown) -->
+    <DataTemplate x:Key="DiscordBridge_SystemCard">
+        <StackPanel>
+            <StackPanel x:Name="call" Orientation="Horizontal" Visibility="Collapsed" Margin="0,2,0,0">
+                <TextBlock x:Name="length" Text="{Binding DurationText}" Foreground="{DynamicResource TextBrushDarker}" FontSize="{DynamicResource FontSizeSmall}" Margin="0,2,10,0"/>
+                <ItemsControl Style="{DynamicResource DiscordBridge_SystemPeopleStyle}"/>
+            </StackPanel>
+            <Border x:Name="poll" Visibility="Collapsed" Background="{DynamicResource DiscordBridge_RowHoverBrush}" CornerRadius="8" Padding="12,8" Margin="0,4" MaxWidth="440" HorizontalAlignment="Left">
+                <StackPanel>
+                    <TextBlock x:Name="winner" Style="{DynamicResource DiscordBridge_RichTextStyle}" Tag="{Binding WinnerText}" Foreground="{DynamicResource TextBrush}" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                    <TextBlock x:Name="score" Foreground="{DynamicResource TextBrushDarker}" FontSize="{DynamicResource FontSizeSmall}">
+                        <Run Text="{DynamicResource LOCDiscordBridge_SystemWinner}"/> <Run Text="{Binding WinnerPercentText, Mode=OneWay}"/>
+                    </TextBlock>
+                </StackPanel>
+            </Border>
+            <Button x:Name="jump" Content="{DynamicResource LOCDiscordBridge_SystemJump}" CommandParameter="{Binding Do[jump]}" Command="{DynamicResource DiscordBridge_RunCommand}"
+                    HorizontalAlignment="Left" Padding="10,2" Margin="0,4,0,0"/>
+        </StackPanel>
+        <DataTemplate.Triggers>
+            <DataTrigger Binding="{Binding IsCall}" Value="True"><Setter TargetName="call" Property="Visibility" Value="Visible"/></DataTrigger>
+            <DataTrigger Binding="{Binding OngoingNow}" Value="True"><Setter TargetName="length" Property="Text" Value="{DynamicResource LOCDiscordBridge_SystemOngoing}"/></DataTrigger>
+            <DataTrigger Binding="{Binding Kind}" Value="PollResult">
+                <Setter TargetName="poll" Property="Visibility" Value="Visible"/><Setter TargetName="jump" Property="Content" Value="{DynamicResource LOCDiscordBridge_SystemViewPoll}"/>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding HasWinner}" Value="False">
+                <Setter TargetName="winner" Property="Tag" Value="{DynamicResource LOCDiscordBridge_SystemNoWinner}"/><Setter TargetName="score" Property="Visibility" Value="Collapsed"/>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding JumpCommand}" Value="{x:Null}"><Setter TargetName="jump" Property="Visibility" Value="Collapsed"/></DataTrigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+</ResourceDictionary>

@@ -1,0 +1,76 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net462</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <RootNamespace>DiscordBridge</RootNamespace>
+    <AssemblyName>DiscordBridge</AssemblyName>
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+    <!-- NU1903: Newtonsoft.Json 10.0.3 is the version Playnite itself loads; a newer one would be a second copy in-process. -->
+    <NoWarn>$(NoWarn);NU1903</NoWarn>
+  </PropertyGroup>
+
+  <!-- Release = what Toolbox packs into the .pext (as PlayniteAchievements does): no .pdb (.NET Framework cannot read portable
+       ones anyway) and no IntelliSense .xml copied next to referenced assemblies; neither is loaded at runtime. Build Debug for symbols. -->
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+    <AllowedReferenceRelatedFileExtensions>none</AllowedReferenceRelatedFileExtensions>
+  </PropertyGroup>
+
+  <ItemGroup>
+    
+    <InternalsVisibleTo Include="DiscordBridge.Dashboard" />
+    <InternalsVisibleTo Include="DiscordBridge.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Playnite-provided (versions from source/Playnite/Playnite.csproj): compiled against, never shipped. Playnite is x86. -->
+    <PackageReference Include="PlayniteSDK" Version="6.14.0" ExcludeAssets="runtime" />
+    <PackageReference Include="Newtonsoft.Json" Version="10.0.3" ExcludeAssets="runtime" />
+    <Reference Include="SQLNado"><HintPath>lib\SQLNado.dll</HintPath><Private>false</Private></Reference>
+    <!-- Not bundled by Playnite: free versions. -->
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.2903.40" />
+    <PackageReference Include="FlaUI.UIA3" Version="4.0.0" />
+    <Reference Include="System.IO.Compression" />   <!-- diagnostics.save's zip (GAC) -->
+    <Reference Include="System.IO.Compression.FileSystem" />
+    <Reference Include="Accessibility" />   <!-- .NET Framework's IAccessible (GAC): Ia2 -->
+    <!-- LiveCapture (Windows.Graphics.Capture): D3D11 through SharpDX as PlayniteAchievements does; the WinRT contracts are winmd metadata
+         only (the OS provides them), System.Runtime.WindowsRuntime is the framework's. -->
+    <PackageReference Include="SharpDX.Direct3D11" Version="4.2.0" />
+    <PackageReference Include="SharpDX.DXGI" Version="4.2.0" />
+    <PackageReference Include="SharpDX.Direct3D9" Version="4.2.0" />   <!-- D3DImage: WPF composes D3D9Ex surfaces shared with the D3D11 device -->
+    <PackageReference Include="SharpDX.D3DCompiler" Version="4.2.0" />   <!-- the scaling shader, compiled once at first use (d3dcompiler_47 ships with Windows) -->
+    <PackageReference Include="Microsoft.Windows.SDK.Contracts" Version="10.0.19041.1" ExcludeAssets="runtime" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Page Remove="ThemeSample.xaml" />
+    <Page Remove="Localization\*.xaml" />
+    <Page Remove="Themes\*.xaml" />
+    <None Include="Themes\*.xaml" CopyToOutputDirectory="PreserveNewest" />   <!-- loose: theme authors read and copy them from the add-on folder -->
+
+    <None Include="ThemeSample.xaml" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="extension.yaml" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="icon.png" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="selectors.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="emojis.json" CopyToOutputDirectory="PreserveNewest" />   <!-- standard emoji catalog: tools/harvest-emojis.py -->
+    <None Include="lang\*.json" Exclude="lang\labels.all.json" CopyToOutputDirectory="PreserveNewest" />   <!-- labels.all.json is the generator's aggregate, read by nobody -->
+    <None Include="lang\labels.all.json" />
+    <None Include="Localization\*.xaml" CopyToOutputDirectory="PreserveNewest" />
+    <None Remove="lib\**" />
+  </ItemGroup>
+
+  <!-- PlayniteOwnedFiles.txt = Playnite's build/ExtensionsRefIgnoreList.txt (what Toolbox strips from a .pext).
+       Deleting those from the output keeps the plugin folder clash-free however NuGet resolves transitive copies.
+       Playnite is x86: the x64/arm64 WebView2Loader copies NuGet adds under runtimes\ are dead weight in the package. -->
+  <Target Name="DropPlayniteOwnedFiles" AfterTargets="Build">
+    <ReadLinesFromFile File="PlayniteOwnedFiles.txt"><Output TaskParameter="Lines" ItemName="_OwnedName" /></ReadLinesFromFile>
+    <ItemGroup><_Owned Include="@(_OwnedName->'$(OutDir)%(Identity)')" /></ItemGroup>
+    <Delete Files="@(_Owned)" ContinueOnError="true" />
+    <RemoveDir Directories="$(OutDir)runtimes\win-x64;$(OutDir)runtimes\win-arm64" ContinueOnError="true" />
+  </Target>
+
+</Project>

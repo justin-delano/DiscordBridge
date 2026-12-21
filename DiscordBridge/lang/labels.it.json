@@ -1,0 +1,182 @@
+{
+  "Locale": "it",
+  "NativeName": "Italiano",
+  "Actions": {
+    "more": [
+      "Di più"
+    ],
+    "mute": [
+      "Silenzia"
+    ],
+    "deafen": [
+      "Silenzia l'audio"
+    ],
+    "settings": [
+      "Impostazioni utente"
+    ],
+    "joinVoice": [
+      "Unisciti alla chiamata vocale",
+      "Avvia la chiamata vocale"
+    ],
+    "startCall": [
+      "Unisciti alla chiamata vocale",
+      "Avvia la chiamata vocale"
+    ],
+    "startVideoCall": [
+      "Avvia la videochiamata"
+    ],
+    "pins": [
+      "Messaggi attaccati",
+      "Attacca il messaggio"
+    ],
+    "addReaction": [
+      "Aggiungi una reazione"
+    ],
+    "edit": [
+      "Modifica"
+    ],
+    "reply": [
+      "Rispondi"
+    ],
+    "delete": [
+      "Elimina"
+    ],
+    "memberList": [
+      "Mostra lista dei membri",
+      "Nascondi lista dei membri"
+    ],
+    "createDm": [
+      "Nuova chat di gruppo"
+    ],
+    "camera": [
+      "Altre opzioni microfono"
+    ],
+    "shareScreen": [
+      "Altre opzioni webcam"
+    ],
+    "disconnect": [
+      "Opzioni aggiuntive"
+    ]
+  },
+  "ChannelKinds": {
+    "text": [
+      "(canale testuale)"
+    ],
+    "forum": [
+      "(canale forum)"
+    ],
+    "announcement": [
+      "(canale delle notizie)"
+    ],
+    "voice": [
+      "(canale vocale)"
+    ]
+  },
+  "Statuses": {
+    "online": [
+      "Online",
+      "Online su dispositivo mobile"
+    ],
+    "dnd": [
+      "Non disturbare"
+    ],
+    "idle": [
+      "Inattivo"
+    ]
+  },
+  "Terms": {
+    "markAsRead": "Segna come già letto",
+    "friendsOnline": "Online",
+    "friendsAll": "Tutti",
+    "addFriend": "Aggiungi amico",
+    "friends": "Amici",
+    "directMessages": "Messaggi diretti",
+    "message": "Messaggio",
+    "call": "Avvia una chiamata"
+  },
+  "SettingsFields": {
+    "voice_category": "Microfono",
+    "voice_input_output_device_split": "Microfono",
+    "voice_microphone_input_select": "Microfono",
+    "voice_speakers_output_select": "Altoparlante",
+    "voice_input_output_volume_split": "Volume microfono",
+    "voice_input_volume_setting": "Volume microfono",
+    "voice_output_volume_setting": "Volume altoparlante",
+    "voice_microphone_test_setting": "Test del microfonoTest del microfono",
+    "voice_input_profile_category": "Profilo di ingresso",
+    "voice_input_profile_setting": "Profilo di ingresso",
+    "voice_input_sensitivity_field_set": "Sensibilità dell'ingresso",
+    "voice_noise_suppression_setting": "Riduzione del rumore",
+    "voice_echo_cancellation_setting": "Cancellazione dell'eco",
+    "voice_push_to_talk_setting": "Push-to-talk (limitato)",
+    "input_profile_voice_advanced_accordion": "Controllo automatico del guadagno",
+    "voice_automatic_gain_control_setting": "Controllo automatico del guadagno",
+    "advanced_voice_activity_processing_setting": "Attività vocale avanzata",
+    "voice_switch_channel_alert_setting": "Avvertimento cambio canale vocale",
+    "camera_category": "Mostra sempre anteprima del video",
+    "camera_video_preview": "Prova la videocamera",
+    "camera_preview_preference": "Mostra sempre anteprima del video",
+    "camera_selection_setting": "Webcam",
+    "streaming_category": "Mostra le anteprime di streaming",
+    "streaming_show_stream_previews": "Mostra le anteprime di streaming",
+    "sounds_category": "Silenzia l'audio",
+    "voice_and_video_sounds_list": "Silenzia l'audio",
+    "sounds_list_item_deafen": "Silenzia l'audio",
+    "sounds_list_item_undeafen": "Riattiva audio",
+    "sounds_list_item_mute": "Silenzia",
+    "sounds_list_item_unmute": "Togli il silenziamento al microfono",
+    "sounds_list_item_camera_on": "Webcam: attivata",
+    "sounds_list_item_camera_off": "Webcam: disattivata",
+    "sounds_list_item_disconnect": "Disconnessione",
+    "sounds_list_item_ptt_start": "PTT attivato",
+    "sounds_list_item_ptt_stop": "PTT disattivato",
+    "sounds_list_item_user_join": "Un utente si è unito al canale",
+    "sounds_list_item_user_leave": "Un utente è uscito dal canale",
+    "sounds_list_item_user_moved": "Un utente viene spostato in un canale",
+    "sounds_list_item_call_calling": "Squillo in uscita",
+    "sounds_list_item_stream_started": "Stream iniziato",
+    "sounds_list_item_stream_ended": "Stream interrotto",
+    "sounds_list_item_stream_user_joined": "Spettatore in più",
+    "sounds_list_item_stream_user_left": "Spettatore in meno",
+    "sounds_list_item_activity_launch": "Inizio attività",
+    "sounds_list_item_activity_end": "Fine attività",
+    "sounds_list_item_activity_user_join": "Un utente si è unito all'attività",
+    "sounds_list_item_activity_user_left": "Un utente è uscito dall'attività",
+    "sounds_list_item_reconnect": "Invitato a parlare",
+    "sounds_holiday_notice": "Notifiche",
+    "voice_and_video_sounds_related_settings": "Impostazioni correlate",
+    "voice_and_video_to_notification_sounds_navigator": "Notifiche",
+    "soundboard_category": "Volume Soundboard",
+    "soundboard_volume_setting": "Volume Soundboard",
+    "entrance_sounds_setting": "Suoni d'ingresso",
+    "voice_and_video_diagnostics_category": "Avanzate",
+    "voice_and_video_reset_all_settings": "Ripristina tutte le impostazioni di voce e video",
+    "language_and_time_category": "Seleziona una lingua",
+    "language_select_setting": "Seleziona una lingua",
+    "time_format_setting": "Formato dell'ora"
+  },
+  "SettingsRows": {
+    "account_panel": "Account",
+    "account_info_category": "Informazioni dell'account",
+    "account_password_security_category": "Password e sicurezza",
+    "account_standing_category": "Stato dell'account",
+    "account_family_center_category": "Centro famiglie",
+    "data_and_privacy_panel": "Dati e privacy",
+    "messaging_permissions_panel": "Permessi dei messaggi",
+    "notifications_panel": "Notifiche",
+    "nitro_panel": "Nitro2 settimane gratis⏰ Hai solo 3 gior",
+    "premium_guild_subscriptions_panel": "Potenziamento server",
+    "subscriptions_panel": "Abbonamenti",
+    "gift_panel": "Inventario regali",
+    "billing_panel": "Fatturazione",
+    "voice_and_video_panel": "Voce e video",
+    "appearance_panel": "Aspetto",
+    "accessibility_panel": "Accessibilità",
+    "system_panel": "Sistema",
+    "language_and_time_panel": "Lingua e orario",
+    "activity_privacy_panel": "Privacy attività",
+    "connected_apps_panel": "App collegate",
+    "developer_panel": "Sviluppatore",
+    "logout_sidebar_item": "Esci"
+  }
+}

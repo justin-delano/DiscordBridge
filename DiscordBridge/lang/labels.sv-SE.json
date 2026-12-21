@@ -1,0 +1,180 @@
+{
+  "Locale": "sv-SE",
+  "NativeName": "Svenska",
+  "Actions": {
+    "more": [
+      "Mer"
+    ],
+    "mute": [
+      "Tysta"
+    ],
+    "deafen": [
+      "Ljud av"
+    ],
+    "settings": [
+      "Användarinställningar"
+    ],
+    "joinVoice": [
+      "Påbörja röstsamtal"
+    ],
+    "startCall": [
+      "Påbörja röstsamtal"
+    ],
+    "startVideoCall": [
+      "Påbörja videosamtal"
+    ],
+    "pins": [
+      "Fästa meddelanden",
+      "Fäst meddelande"
+    ],
+    "addReaction": [
+      "Lägg till reaktion"
+    ],
+    "edit": [
+      "Ändra"
+    ],
+    "reply": [
+      "Svara"
+    ],
+    "delete": [
+      "Ta bort"
+    ],
+    "memberList": [
+      "Visa medlemslista",
+      "Dölj medlemslista"
+    ],
+    "createDm": [
+      "Ny direktmeddelandegrupp"
+    ],
+    "camera": [
+      "Slå på kamera"
+    ],
+    "shareScreen": [
+      "Dela din skärm"
+    ],
+    "disconnect": [
+      "Koppla från"
+    ]
+  },
+  "ChannelKinds": {
+    "text": [
+      "(textkanal)"
+    ],
+    "forum": [
+      "(forumkanal)"
+    ],
+    "announcement": [
+      "(meddelandekanal)"
+    ],
+    "voice": [
+      "(röstkanal)"
+    ]
+  },
+  "Statuses": {
+    "online": [
+      "Online",
+      "Online via mobil"
+    ],
+    "dnd": [
+      "Stör ej"
+    ],
+    "idle": [
+      "Inaktiv"
+    ]
+  },
+  "Terms": {
+    "markAsRead": "Markera som läst",
+    "friendsOnline": "Online",
+    "friendsAll": "Alla",
+    "addFriend": "Lägg till vän",
+    "friends": "Vänner",
+    "directMessages": "Direktmeddelanden",
+    "message": "Meddelande",
+    "call": "Starta ett samtal"
+  },
+  "SettingsFields": {
+    "voice_category": "Mikrofon",
+    "voice_input_output_device_split": "Mikrofon",
+    "voice_microphone_input_select": "Mikrofon",
+    "voice_speakers_output_select": "Högtalare",
+    "voice_input_output_volume_split": "Mikrofonvolym",
+    "voice_input_volume_setting": "Mikrofonvolym",
+    "voice_output_volume_setting": "Högtalarvolym",
+    "voice_microphone_test_setting": "MikrofontestMikrofontest",
+    "voice_input_profile_category": "Inmatningsprofil",
+    "voice_input_profile_setting": "Inmatningsprofil",
+    "voice_input_sensitivity_field_set": "Ingångskänslighet",
+    "voice_noise_suppression_setting": "Brusreducering",
+    "voice_echo_cancellation_setting": "Ekoreduktion",
+    "voice_push_to_talk_setting": "Tryck-för-tal (begränsad)",
+    "input_profile_voice_advanced_accordion": "Automatisk förstärkningskontroll",
+    "voice_automatic_gain_control_setting": "Automatisk förstärkningskontroll",
+    "advanced_voice_activity_processing_setting": "Avancerad röstaktivering",
+    "voice_switch_channel_alert_setting": "Varning vid röstkanalsbyte",
+    "camera_category": "Förhandsgranska alltid video",
+    "camera_video_preview": "Testa video",
+    "camera_preview_preference": "Förhandsgranska alltid video",
+    "camera_selection_setting": "Kamera",
+    "streaming_category": "Visa Streamförhandsgranskningar",
+    "streaming_show_stream_previews": "Visa Streamförhandsgranskningar",
+    "sounds_category": "Ljud av",
+    "voice_and_video_sounds_list": "Ljud av",
+    "sounds_list_item_deafen": "Ljud av",
+    "sounds_list_item_undeafen": "Ljud på",
+    "sounds_list_item_mute": "Tysta",
+    "sounds_list_item_unmute": "Sluta tysta",
+    "sounds_list_item_camera_on": "Kamera på",
+    "sounds_list_item_camera_off": "Kamera av",
+    "sounds_list_item_disconnect": "Röst frånkopplad",
+    "sounds_list_item_ptt_start": "Tryck-för-tal på",
+    "sounds_list_item_ptt_stop": "Tryck-för-tal av",
+    "sounds_list_item_user_join": "Användare anslöt",
+    "sounds_list_item_user_leave": "Användare lämnar",
+    "sounds_list_item_user_moved": "Användare flyttad",
+    "sounds_list_item_call_calling": "Utgående samtal",
+    "sounds_list_item_stream_started": "Stream startad",
+    "sounds_list_item_stream_ended": "Stream stoppad",
+    "sounds_list_item_stream_user_joined": "Åskådare anslöt",
+    "sounds_list_item_stream_user_left": "Åskådare lämnade",
+    "sounds_list_item_activity_launch": "Aktivitet startar",
+    "sounds_list_item_activity_end": "Aktivitet slutar",
+    "sounds_list_item_activity_user_join": "Användare ansluter till aktivitet",
+    "sounds_list_item_activity_user_left": "Användare lämnar aktivitet",
+    "sounds_list_item_reconnect": "Inbjuden att prata",
+    "sounds_holiday_notice": "Aviseringar",
+    "voice_and_video_sounds_related_settings": "Relaterade inställningar",
+    "voice_and_video_to_notification_sounds_navigator": "Aviseringar",
+    "soundboard_category": "Ljudskärmsvolym",
+    "soundboard_volume_setting": "Ljudskärmsvolym",
+    "entrance_sounds_setting": "Entréljud",
+    "voice_and_video_diagnostics_category": "Avancerat",
+    "voice_and_video_reset_all_settings": "Återställ alla Röst- och videoinställningar",
+    "language_and_time_category": "Välj ett språk",
+    "language_select_setting": "Välj ett språk",
+    "time_format_setting": "Tidsformat"
+  },
+  "SettingsRows": {
+    "account_panel": "Konto",
+    "account_info_category": "Kontoinfo",
+    "account_password_security_category": "Lösenord och säkerhet",
+    "account_standing_category": "Kontostatus",
+    "account_family_center_category": "Familjecenter",
+    "data_and_privacy_panel": "Data och integritet",
+    "messaging_permissions_panel": "Meddelandebehörigheter",
+    "notifications_panel": "Aviseringar",
+    "nitro_panel": "Nitro2 kostnadsfria veckor⏰ Endast 3 dag",
+    "premium_guild_subscriptions_panel": "Serverboost",
+    "subscriptions_panel": "Prenumerationer",
+    "gift_panel": "Gåvolager",
+    "billing_panel": "Fakturering",
+    "voice_and_video_panel": "Röst & video",
+    "appearance_panel": "Utseende",
+    "accessibility_panel": "Tillgänglighet",
+    "system_panel": "System",
+    "language_and_time_panel": "Språk och tid",
+    "activity_privacy_panel": "Aktivitetsintegritet",
+    "connected_apps_panel": "Anslutna appar",
+    "developer_panel": "Utvecklare",
+    "logout_sidebar_item": "Logga ut"
+  }
+}

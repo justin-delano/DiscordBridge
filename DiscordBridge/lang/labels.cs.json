@@ -1,0 +1,182 @@
+{
+  "Locale": "cs",
+  "NativeName": "Čeština",
+  "Actions": {
+    "more": [
+      "Více"
+    ],
+    "mute": [
+      "Ztlumit"
+    ],
+    "deafen": [
+      "Ztlumit zvuk"
+    ],
+    "settings": [
+      "Uživatelská nastavení"
+    ],
+    "joinVoice": [
+      "Přidat se k hlasovému hovoru",
+      "Zahájit hlasový hovor"
+    ],
+    "startCall": [
+      "Přidat se k hlasovému hovoru",
+      "Zahájit hlasový hovor"
+    ],
+    "startVideoCall": [
+      "Zahájit videohovor"
+    ],
+    "pins": [
+      "Připnuté zprávy",
+      "Připnout zprávu"
+    ],
+    "addReaction": [
+      "Přidat reakci"
+    ],
+    "edit": [
+      "Upravit"
+    ],
+    "reply": [
+      "Odpovědět"
+    ],
+    "delete": [
+      "Smazat"
+    ],
+    "memberList": [
+      "Zobrazit seznam členů",
+      "Skrýt seznam členů"
+    ],
+    "createDm": [
+      "Nová skupinová přímá zpráva"
+    ],
+    "camera": [
+      "Další možnosti mikrofonu"
+    ],
+    "shareScreen": [
+      "Další možnosti kamery"
+    ],
+    "disconnect": [
+      "Další možnosti"
+    ]
+  },
+  "ChannelKinds": {
+    "text": [
+      "(textový kanál)"
+    ],
+    "forum": [
+      "(kanál fóra)"
+    ],
+    "announcement": [
+      "(kanál oznámení)"
+    ],
+    "voice": [
+      "(hlasový kanál)"
+    ]
+  },
+  "Statuses": {
+    "online": [
+      "Online",
+      "Online přes mobil"
+    ],
+    "dnd": [
+      "Nerušit"
+    ],
+    "idle": [
+      "Nečinný"
+    ]
+  },
+  "Terms": {
+    "markAsRead": "Označit jako přečtené",
+    "friendsOnline": "Online",
+    "friendsAll": "Vše",
+    "addFriend": "Přidat přítele",
+    "friends": "Přátelé",
+    "directMessages": "Přímé zprávy",
+    "message": "Zpráva",
+    "call": "Zahájit hovor"
+  },
+  "SettingsFields": {
+    "voice_category": "Mikrofon",
+    "voice_input_output_device_split": "Mikrofon",
+    "voice_microphone_input_select": "Mikrofon",
+    "voice_speakers_output_select": "Reproduktor",
+    "voice_input_output_volume_split": "Hlasitost mikrofonu",
+    "voice_input_volume_setting": "Hlasitost mikrofonu",
+    "voice_output_volume_setting": "Hlasitost reproduktoru",
+    "voice_microphone_test_setting": "Zastavit testováníOtestovat mikrofon",
+    "voice_input_profile_category": "Profil vstupu",
+    "voice_input_profile_setting": "Profil vstupu",
+    "voice_input_sensitivity_field_set": "Citlivost vstupu",
+    "voice_noise_suppression_setting": "Potlačení šumu",
+    "voice_echo_cancellation_setting": "Redukce ozvěny",
+    "voice_push_to_talk_setting": "Push to Talk (omezeně)",
+    "input_profile_voice_advanced_accordion": "Automatická regulace mikrofonu",
+    "voice_automatic_gain_control_setting": "Automatická regulace mikrofonu",
+    "advanced_voice_activity_processing_setting": "Pokročilá hlasová aktivita",
+    "voice_switch_channel_alert_setting": "Varování: Přepnutí hlasového kanálu",
+    "camera_category": "Vždy zobrazit náhled videa",
+    "camera_video_preview": "Zkušební video",
+    "camera_preview_preference": "Vždy zobrazit náhled videa",
+    "camera_selection_setting": "Kamera",
+    "streaming_category": "Zobrazit náhledy streamů",
+    "streaming_show_stream_previews": "Zobrazit náhledy streamů",
+    "sounds_category": "Ztlumit zvuk",
+    "voice_and_video_sounds_list": "Ztlumit zvuk",
+    "sounds_list_item_deafen": "Ztlumit zvuk",
+    "sounds_list_item_undeafen": "Zrušit ztlumení zvuk",
+    "sounds_list_item_mute": "Ztlumit",
+    "sounds_list_item_unmute": "Zrušit ztlumení",
+    "sounds_list_item_camera_on": "Kamera zap.",
+    "sounds_list_item_camera_off": "Kamera vyp.",
+    "sounds_list_item_disconnect": "Hlas odpojen",
+    "sounds_list_item_ptt_start": "Aktivovat PTT",
+    "sounds_list_item_ptt_stop": "Deaktivovat PTT",
+    "sounds_list_item_user_join": "Připojení uživatele",
+    "sounds_list_item_user_leave": "Odpojení uživatele",
+    "sounds_list_item_user_moved": "Přesunutí uživatele",
+    "sounds_list_item_call_calling": "Odchozí zvonění",
+    "sounds_list_item_stream_started": "Stream zahájen",
+    "sounds_list_item_stream_ended": "Stream zastaven",
+    "sounds_list_item_stream_user_joined": "Připojení diváka",
+    "sounds_list_item_stream_user_left": "Odpojení diváka",
+    "sounds_list_item_activity_launch": "Začátek aktivity",
+    "sounds_list_item_activity_end": "Konec aktivity",
+    "sounds_list_item_activity_user_join": "Připojení uživatele k aktivitě",
+    "sounds_list_item_activity_user_left": "Odpojení uživatele od aktivity",
+    "sounds_list_item_reconnect": "Pozvání na pódium",
+    "sounds_holiday_notice": "Oznámení",
+    "voice_and_video_sounds_related_settings": "Související nastavení",
+    "voice_and_video_to_notification_sounds_navigator": "Oznámení",
+    "soundboard_category": "Hlasitost soundboardu",
+    "soundboard_volume_setting": "Hlasitost soundboardu",
+    "entrance_sounds_setting": "Zvuky při vstupu",
+    "voice_and_video_diagnostics_category": "Pokročilé",
+    "voice_and_video_reset_all_settings": "Obnovit všechna nastavení hlasu a videa",
+    "language_and_time_category": "Vybrat jazyk",
+    "language_select_setting": "Vybrat jazyk",
+    "time_format_setting": "Formát času"
+  },
+  "SettingsRows": {
+    "account_panel": "Účet",
+    "account_info_category": "Informace o účtu",
+    "account_password_security_category": "Heslo a bezpečnost",
+    "account_standing_category": "Stav účtu",
+    "account_family_center_category": "Rodinné centrum",
+    "data_and_privacy_panel": "Data a soukromí",
+    "messaging_permissions_panel": "Oprávnění pro zasílání zpráv",
+    "notifications_panel": "Oznámení",
+    "nitro_panel": "Nitro2 týdny zdarma⏰ Zbývají už jen 3 dn",
+    "premium_guild_subscriptions_panel": "Vylepšení serveru",
+    "subscriptions_panel": "Předplatné",
+    "gift_panel": "Inventář dárků",
+    "billing_panel": "Fakturace",
+    "voice_and_video_panel": "Hlas a video",
+    "appearance_panel": "Vzhled",
+    "accessibility_panel": "Dostupnost",
+    "system_panel": "Systém",
+    "language_and_time_panel": "Jazyk a čas",
+    "activity_privacy_panel": "Ochrana osobních údajů při aktivitách",
+    "connected_apps_panel": "Propojené aplikace",
+    "developer_panel": "Vývojář",
+    "logout_sidebar_item": "Odhlásit se"
+  }
+}

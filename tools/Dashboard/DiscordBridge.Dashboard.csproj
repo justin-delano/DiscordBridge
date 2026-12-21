@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Dev-only dashboard (not shipped): exercises the plugin's Discord layer without Playnite — LEARN icon signatures,
+       selector probes, language packs, fixture capture, every read/action. Like PlayniteAchievements/tools. -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net462</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>DiscordBridge.Dashboard</RootNamespace>
+    <AssemblyName>DiscordBridge.Dashboard</AssemblyName>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <NoWarn>$(NoWarn);NU1903</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\DiscordBridge\DiscordBridge.csproj" />
+    <!-- runs outside Playnite → needs its own copies of what the plugin leaves to Playnite -->
+    <PackageReference Include="Newtonsoft.Json" Version="10.0.3" />
+    <PackageReference Include="PlayniteSDK" Version="6.14.0" />
+    <Reference Include="Accessibility" />
+    <Reference Include="SQLNado"><HintPath>..\..\DiscordBridge\lib\SQLNado.dll</HintPath><Private>true</Private></Reference>
+    <None Include="..\..\DiscordBridge\selectors.json" Link="selectors.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

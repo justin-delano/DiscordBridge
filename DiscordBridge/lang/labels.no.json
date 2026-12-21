@@ -1,0 +1,182 @@
+{
+  "Locale": "no",
+  "NativeName": "Norsk",
+  "Actions": {
+    "more": [
+      "Mer"
+    ],
+    "mute": [
+      "Demp"
+    ],
+    "deafen": [
+      "Slå av lyd"
+    ],
+    "settings": [
+      "Brukerinnstillinger"
+    ],
+    "joinVoice": [
+      "Bli med i taleanrop",
+      "Start et taleanrop"
+    ],
+    "startCall": [
+      "Bli med i taleanrop",
+      "Start et taleanrop"
+    ],
+    "startVideoCall": [
+      "Start en videosamtale"
+    ],
+    "pins": [
+      "Festede meldinger",
+      "Fest en melding"
+    ],
+    "addReaction": [
+      "Legg til reaksjon"
+    ],
+    "edit": [
+      "Rediger"
+    ],
+    "reply": [
+      "Svar"
+    ],
+    "delete": [
+      "Slett"
+    ],
+    "memberList": [
+      "Vis medlemsliste",
+      "Skjul medlemsliste"
+    ],
+    "createDm": [
+      "Ny gruppe-DM"
+    ],
+    "camera": [
+      "Flere mikrofonvalg"
+    ],
+    "shareScreen": [
+      "Flere kameravalg"
+    ],
+    "disconnect": [
+      "Flere alternativer"
+    ]
+  },
+  "ChannelKinds": {
+    "text": [
+      "(tekstkanal)"
+    ],
+    "forum": [
+      "(forumkanal)"
+    ],
+    "announcement": [
+      "(kunngjøringskanal)"
+    ],
+    "voice": [
+      "(talekanal)"
+    ]
+  },
+  "Statuses": {
+    "online": [
+      "Pålogget",
+      "Pålogget via mobil"
+    ],
+    "dnd": [
+      "Ikke forstyrr"
+    ],
+    "idle": [
+      "Inaktiv"
+    ]
+  },
+  "Terms": {
+    "markAsRead": "Marker som lest",
+    "friendsOnline": "Pålogget",
+    "friendsAll": "Alle",
+    "addFriend": "Legg til venn",
+    "friends": "Venner",
+    "directMessages": "Direktemeldinger",
+    "message": "Melding",
+    "call": "Start en samtale"
+  },
+  "SettingsFields": {
+    "voice_category": "Mikrofon",
+    "voice_input_output_device_split": "Mikrofon",
+    "voice_microphone_input_select": "Mikrofon",
+    "voice_speakers_output_select": "Høyttaler",
+    "voice_input_output_volume_split": "Mikrofonvolum",
+    "voice_input_volume_setting": "Mikrofonvolum",
+    "voice_output_volume_setting": "Høyttalervolum",
+    "voice_microphone_test_setting": "Test av mikrofonTest av mikrofon",
+    "voice_input_profile_category": "Lydprofil",
+    "voice_input_profile_setting": "Lydprofil",
+    "voice_input_sensitivity_field_set": "Inngangsfølsomhet",
+    "voice_noise_suppression_setting": "Støydemping",
+    "voice_echo_cancellation_setting": "Ekkokansellering",
+    "voice_push_to_talk_setting": "Trykk og Snakk (Begrenset)",
+    "input_profile_voice_advanced_accordion": "Automatisk forsterkning",
+    "voice_automatic_gain_control_setting": "Automatisk forsterkning",
+    "advanced_voice_activity_processing_setting": "Avansert taleaktivitet",
+    "voice_switch_channel_alert_setting": "Bytte av talekanal – advarsel",
+    "camera_category": "Forhåndsvis alltid video",
+    "camera_video_preview": "Testvideo",
+    "camera_preview_preference": "Forhåndsvis alltid video",
+    "camera_selection_setting": "Kamera",
+    "streaming_category": "Vis forhåndsvisning av strøm",
+    "streaming_show_stream_previews": "Vis forhåndsvisning av strøm",
+    "sounds_category": "Slå av lyd",
+    "voice_and_video_sounds_list": "Slå av lyd",
+    "sounds_list_item_deafen": "Slå av lyd",
+    "sounds_list_item_undeafen": "Slå på lyd",
+    "sounds_list_item_mute": "Demp",
+    "sounds_list_item_unmute": "Opphev demping",
+    "sounds_list_item_camera_on": "Kamera på",
+    "sounds_list_item_camera_off": "Kamera av",
+    "sounds_list_item_disconnect": "Tale er Frakoblet",
+    "sounds_list_item_ptt_start": "ToS-aktivering",
+    "sounds_list_item_ptt_stop": "Trykk-og-snakk er av",
+    "sounds_list_item_user_join": "Brukeren er tilkoblet",
+    "sounds_list_item_user_leave": "Brukeren dro",
+    "sounds_list_item_user_moved": "Brukeren flyttet",
+    "sounds_list_item_call_calling": "Utgående samtale",
+    "sounds_list_item_stream_started": "Strømmen har begynt",
+    "sounds_list_item_stream_ended": "Strømmen har stoppet",
+    "sounds_list_item_stream_user_joined": "Seer – bli med",
+    "sounds_list_item_stream_user_left": "Seer – dra",
+    "sounds_list_item_activity_launch": "Aktivitetsstart",
+    "sounds_list_item_activity_end": "Aktivitetsslutt",
+    "sounds_list_item_activity_user_join": "Bruker ble med",
+    "sounds_list_item_activity_user_left": "Bruker forlot",
+    "sounds_list_item_reconnect": "Invitert til å snakke",
+    "sounds_holiday_notice": "Varsler",
+    "voice_and_video_sounds_related_settings": "Relaterte innstillinger",
+    "voice_and_video_to_notification_sounds_navigator": "Varsler",
+    "soundboard_category": "Lydnivå for lydkatalog",
+    "soundboard_volume_setting": "Lydnivå for lydkatalog",
+    "entrance_sounds_setting": "Inngangslyder",
+    "voice_and_video_diagnostics_category": "Avansert",
+    "voice_and_video_reset_all_settings": "Tilbakestill alle innstillinger for tale og video",
+    "language_and_time_category": "Velg et språk",
+    "language_select_setting": "Velg et språk",
+    "time_format_setting": "Tidsformat"
+  },
+  "SettingsRows": {
+    "account_panel": "Konto",
+    "account_info_category": "Kontoinfo",
+    "account_password_security_category": "Passord og sikkerhet",
+    "account_standing_category": "Kontostatus",
+    "account_family_center_category": "Familiesenter",
+    "data_and_privacy_panel": "Data og personvern",
+    "messaging_permissions_panel": "Tillatelser mangler",
+    "notifications_panel": "Varsler",
+    "nitro_panel": "Nitro2 uker gratis⏰ Nå har du bare 3 dag",
+    "premium_guild_subscriptions_panel": "Server Boost",
+    "subscriptions_panel": "Abonnementer",
+    "gift_panel": "Gaver",
+    "billing_panel": "Fakturering",
+    "voice_and_video_panel": "Tale og video",
+    "appearance_panel": "Utseende",
+    "accessibility_panel": "Tilgjengelighet",
+    "system_panel": "System",
+    "language_and_time_panel": "Språk og tid",
+    "activity_privacy_panel": "Personvern ved aktivitet",
+    "connected_apps_panel": "Tilknyttede apper",
+    "developer_panel": "Utvikler",
+    "logout_sidebar_item": "Logg ut"
+  }
+}

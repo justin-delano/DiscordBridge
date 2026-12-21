@@ -1,0 +1,180 @@
+{
+  "Locale": "hu",
+  "NativeName": "Magyar",
+  "Actions": {
+    "more": [
+      "Több"
+    ],
+    "mute": [
+      "Némítás"
+    ],
+    "deafen": [
+      "Süketítés"
+    ],
+    "settings": [
+      "Felhasználói beállítások"
+    ],
+    "joinVoice": [
+      "Hanghívás indítása"
+    ],
+    "startCall": [
+      "Hanghívás indítása"
+    ],
+    "startVideoCall": [
+      "Videohívás indítása"
+    ],
+    "pins": [
+      "Kitűzött üzenetek",
+      "Üzenet kitűzése"
+    ],
+    "addReaction": [
+      "Reakció hozzáadása"
+    ],
+    "edit": [
+      "Szerkesztés"
+    ],
+    "reply": [
+      "Válasz"
+    ],
+    "delete": [
+      "Törlés"
+    ],
+    "memberList": [
+      "Taglista megjelenítése",
+      "Taglista elrejtése"
+    ],
+    "createDm": [
+      "Új csoportos közvetlen üzenet"
+    ],
+    "camera": [
+      "Kamera bekapcsolása"
+    ],
+    "shareScreen": [
+      "Oszd meg a képernyődet"
+    ],
+    "disconnect": [
+      "Szétkapcsolás"
+    ]
+  },
+  "ChannelKinds": {
+    "text": [
+      "(szövegcsatorna)"
+    ],
+    "forum": [
+      "(fórumcsatorna)"
+    ],
+    "announcement": [
+      "(bejelentési csatorna)"
+    ],
+    "voice": [
+      "(hangcsatorna)"
+    ]
+  },
+  "Statuses": {
+    "online": [
+      "Online",
+      "Online mobillal"
+    ],
+    "dnd": [
+      "Elfoglalt"
+    ],
+    "idle": [
+      "Tétlen"
+    ]
+  },
+  "Terms": {
+    "markAsRead": "Megjelölés olvasottként",
+    "friendsOnline": "Online",
+    "friendsAll": "Mind",
+    "addFriend": "Barát hozzáadása",
+    "friends": "Barátok",
+    "directMessages": "Közvetlen üzenetek",
+    "message": "Üzenet",
+    "call": "Hívás indítása"
+  },
+  "SettingsFields": {
+    "voice_category": "Mikrofon",
+    "voice_input_output_device_split": "Mikrofon",
+    "voice_microphone_input_select": "Mikrofon",
+    "voice_speakers_output_select": "Beszélő",
+    "voice_input_output_volume_split": "Mikrofon hangereje",
+    "voice_input_volume_setting": "Mikrofon hangereje",
+    "voice_output_volume_setting": "Beszélő hangereje",
+    "voice_microphone_test_setting": "Tesztelés leállításaMikrofonteszt",
+    "voice_input_profile_category": "Profilbevitel",
+    "voice_input_profile_setting": "Profilbevitel",
+    "voice_input_sensitivity_field_set": "Bemeneti érzékenység",
+    "voice_noise_suppression_setting": "Zajcsökkentés",
+    "voice_echo_cancellation_setting": "Visszhangcsökkentés",
+    "voice_push_to_talk_setting": "Push to Talk (limitált)",
+    "input_profile_voice_advanced_accordion": "Automatikus erősségszabályozás",
+    "voice_automatic_gain_control_setting": "Automatikus erősségszabályozás",
+    "advanced_voice_activity_processing_setting": "Haladó Voice Activity",
+    "voice_switch_channel_alert_setting": "Hangcsatornák közötti váltásra vonatkozó figyelmeztetés",
+    "camera_category": "Videó előnézete mindig",
+    "camera_video_preview": "Videó tesztelése",
+    "camera_preview_preference": "Videó előnézete mindig",
+    "camera_selection_setting": "Kamera",
+    "streaming_category": "Közvetítések előnézetének megjelenítése",
+    "streaming_show_stream_previews": "Közvetítések előnézetének megjelenítése",
+    "sounds_category": "Süketítés",
+    "voice_and_video_sounds_list": "Süketítés",
+    "sounds_list_item_deafen": "Süketítés",
+    "sounds_list_item_undeafen": "Süketítés ki",
+    "sounds_list_item_mute": "Némítás",
+    "sounds_list_item_unmute": "Némítás visszavonása",
+    "sounds_list_item_camera_on": "Kamera be",
+    "sounds_list_item_camera_off": "Kamera ki",
+    "sounds_list_item_disconnect": "Hangkapcsolat bontva",
+    "sounds_list_item_ptt_start": "PTT-aktiválás",
+    "sounds_list_item_ptt_stop": "PTT-deaktiválás",
+    "sounds_list_item_user_join": "Felhasználó csatlakozás",
+    "sounds_list_item_user_leave": "Felhasználó kilépés",
+    "sounds_list_item_user_moved": "Felhasználó áthelyezve",
+    "sounds_list_item_call_calling": "Kimenő csengetés",
+    "sounds_list_item_stream_started": "Élő közvetítés elindítva",
+    "sounds_list_item_stream_ended": "Élő közvetítés leállítva",
+    "sounds_list_item_stream_user_joined": "Csatlakozás nézőként",
+    "sounds_list_item_stream_user_left": "Kilépés nézőként",
+    "sounds_list_item_activity_launch": "Tevékenység kezdete",
+    "sounds_list_item_activity_end": "Tevékenység vége",
+    "sounds_list_item_activity_user_join": "Felhasználói csatlakozás egy tevékenységhez",
+    "sounds_list_item_activity_user_left": "Felhasználó távozás egy tevékenységből",
+    "sounds_list_item_reconnect": "Felkérve beszédre",
+    "sounds_holiday_notice": "Értesítések",
+    "voice_and_video_sounds_related_settings": "Kapcsolódó beállítások",
+    "voice_and_video_to_notification_sounds_navigator": "Értesítések",
+    "soundboard_category": "Soundboard hangereje",
+    "soundboard_volume_setting": "Soundboard hangereje",
+    "entrance_sounds_setting": "Belépőhangok",
+    "voice_and_video_diagnostics_category": "Speciális",
+    "voice_and_video_reset_all_settings": "Az összes hang- és videóbeállítás visszaállítása",
+    "language_and_time_category": "Nyelv kiválasztása",
+    "language_select_setting": "Nyelv kiválasztása",
+    "time_format_setting": "Időformátum"
+  },
+  "SettingsRows": {
+    "account_panel": "Fiók",
+    "account_info_category": "Fiókadatok",
+    "account_password_security_category": "Jelszó és biztonság",
+    "account_standing_category": "Fiók állapota",
+    "account_family_center_category": "Családi központ",
+    "data_and_privacy_panel": "Adatok és adatvédelem",
+    "messaging_permissions_panel": "Üzenetküldési jogosultságok",
+    "notifications_panel": "Értesítések",
+    "nitro_panel": "Nitro2 hét ingyen⏰ Már csak 3 napig igén",
+    "premium_guild_subscriptions_panel": "Szervergyorsítás",
+    "subscriptions_panel": "Előfizetések",
+    "gift_panel": "Ajándék leltár",
+    "billing_panel": "Számlázás",
+    "voice_and_video_panel": "Hang és videó",
+    "appearance_panel": "Megjelenés",
+    "accessibility_panel": "Kisegítő lehetőségek",
+    "system_panel": "Rendszer",
+    "language_and_time_panel": "Nyelv és idő",
+    "activity_privacy_panel": "Tevékenység-adatvédelem",
+    "connected_apps_panel": "Hozzákapcsolt alkalmazások",
+    "developer_panel": "Fejlesztő",
+    "logout_sidebar_item": "Kijelentkezés"
+  }
+}

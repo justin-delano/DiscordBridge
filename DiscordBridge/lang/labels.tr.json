@@ -1,0 +1,180 @@
+{
+  "Locale": "tr",
+  "NativeName": "Türkçe",
+  "Actions": {
+    "more": [
+      "Daha fazla"
+    ],
+    "mute": [
+      "Sustur"
+    ],
+    "deafen": [
+      "Sağırlaştır"
+    ],
+    "settings": [
+      "Kullanıcı Ayarları"
+    ],
+    "joinVoice": [
+      "Sesli Arama Başlat"
+    ],
+    "startCall": [
+      "Sesli Arama Başlat"
+    ],
+    "startVideoCall": [
+      "Görüntülü Arama Başlat"
+    ],
+    "pins": [
+      "Sabitlenmiş Mesajlar",
+      "Mesajı Sabitle"
+    ],
+    "addReaction": [
+      "Tepki Ekle"
+    ],
+    "edit": [
+      "Düzenle"
+    ],
+    "reply": [
+      "Yanıtla"
+    ],
+    "delete": [
+      "Sil"
+    ],
+    "memberList": [
+      "Üye Listesini Göster",
+      "Üye Listesini Gizle"
+    ],
+    "createDm": [
+      "Yeni Grup DM'si"
+    ],
+    "camera": [
+      "Kamerayı Aç"
+    ],
+    "shareScreen": [
+      "Ekranını Paylaş"
+    ],
+    "disconnect": [
+      "Bağlantıyı Kes"
+    ]
+  },
+  "ChannelKinds": {
+    "text": [
+      "(metin kanalı)"
+    ],
+    "forum": [
+      "(forum kanalı)"
+    ],
+    "announcement": [
+      "(duyuru kanalı)"
+    ],
+    "voice": [
+      "(ses kanalı)"
+    ]
+  },
+  "Statuses": {
+    "online": [
+      "Çevrim içi",
+      "Mobil üzerinden çevrimiçi"
+    ],
+    "dnd": [
+      "Rahatsız Etmeyin"
+    ],
+    "idle": [
+      "Boşta"
+    ]
+  },
+  "Terms": {
+    "markAsRead": "Okunmuş Olarak İşaretle",
+    "friendsOnline": "Çevrim içi",
+    "friendsAll": "Tümü",
+    "addFriend": "Arkadaş Ekle",
+    "friends": "Arkadaşlar",
+    "directMessages": "Direkt Mesajlar",
+    "message": "Mesaj Gönder",
+    "call": "Bir Arama Başlat"
+  },
+  "SettingsFields": {
+    "voice_category": "Mikrofon",
+    "voice_input_output_device_split": "Mikrofon",
+    "voice_microphone_input_select": "Mikrofon",
+    "voice_speakers_output_select": "Hoparlör",
+    "voice_input_output_volume_split": "Mikrofon Ses Seviyesi",
+    "voice_input_volume_setting": "Mikrofon Ses Seviyesi",
+    "voice_output_volume_setting": "Hoparlör Ses Seviyesi",
+    "voice_microphone_test_setting": "Mikrofon TestiMikrofon Testi",
+    "voice_input_profile_category": "Giriş Profili",
+    "voice_input_profile_setting": "Giriş Profili",
+    "voice_input_sensitivity_field_set": "Giriş duyarlılığı",
+    "voice_noise_suppression_setting": "Gürültü Azaltma",
+    "voice_echo_cancellation_setting": "Yankı Engelleme",
+    "voice_push_to_talk_setting": "Bas-Konuş (Sınırlı)",
+    "input_profile_voice_advanced_accordion": "Otomatik Kazanç Kontrolü",
+    "voice_automatic_gain_control_setting": "Otomatik Kazanç Kontrolü",
+    "advanced_voice_activity_processing_setting": "Gelişmiş Ses Etkinliği",
+    "voice_switch_channel_alert_setting": "Ses Kanalını Değiştirme Uyarısı",
+    "camera_category": "Kamerayı her zaman önizle",
+    "camera_video_preview": "Görüntüyü Test Et",
+    "camera_preview_preference": "Kamerayı her zaman önizle",
+    "camera_selection_setting": "Kamera",
+    "streaming_category": "Yayın Ön İzlemelerini göster",
+    "streaming_show_stream_previews": "Yayın Ön İzlemelerini göster",
+    "sounds_category": "Sağırlaştır",
+    "voice_and_video_sounds_list": "Sağırlaştır",
+    "sounds_list_item_deafen": "Sağırlaştır",
+    "sounds_list_item_undeafen": "Sağırlığı Kaldır",
+    "sounds_list_item_mute": "Sustur",
+    "sounds_list_item_unmute": "Susturmayı Kaldır",
+    "sounds_list_item_camera_on": "Kamera Açık",
+    "sounds_list_item_camera_off": "Kamera Kapalı",
+    "sounds_list_item_disconnect": "Ses Bağlantısı Kesildi",
+    "sounds_list_item_ptt_start": "Bas-Konuş Etkin",
+    "sounds_list_item_ptt_stop": "Bas-Konuş Etkin Değil",
+    "sounds_list_item_user_join": "Kullanıcı girişi",
+    "sounds_list_item_user_leave": "Kullanıcı Ayrılınca",
+    "sounds_list_item_user_moved": "Kullanıcı Taşındı",
+    "sounds_list_item_call_calling": "Giden Çaldırma",
+    "sounds_list_item_stream_started": "Yayın Başladı",
+    "sounds_list_item_stream_ended": "Yayın Durduruldu",
+    "sounds_list_item_stream_user_joined": "İzleyici Katılınca",
+    "sounds_list_item_stream_user_left": "İzleyici Ayrılınca",
+    "sounds_list_item_activity_launch": "Etkinlik Başlangıcı",
+    "sounds_list_item_activity_end": "Etkinlik Bitişi",
+    "sounds_list_item_activity_user_join": "Etkinlik Kullanıcısı Katıldığında",
+    "sounds_list_item_activity_user_left": "Etkinlik Kullanıcısı Ayrıldığında",
+    "sounds_list_item_reconnect": "Konuşmaya Davet Edildin",
+    "sounds_holiday_notice": "Bildirimler",
+    "voice_and_video_sounds_related_settings": "İlgili Ayarlar",
+    "voice_and_video_to_notification_sounds_navigator": "Bildirimler",
+    "soundboard_category": "Ses Paneli Ses Seviyesi",
+    "soundboard_volume_setting": "Ses Paneli Ses Seviyesi",
+    "entrance_sounds_setting": "Giriş Sesleri",
+    "voice_and_video_diagnostics_category": "Gelişmiş",
+    "voice_and_video_reset_all_settings": "Tüm Ses ve Görüntü Ayarlarını sıfırla",
+    "language_and_time_category": "Bir dil seç",
+    "language_select_setting": "Bir dil seç",
+    "time_format_setting": "Zaman formatı"
+  },
+  "SettingsRows": {
+    "account_panel": "Hesap",
+    "account_info_category": "Hesap Bilgileri",
+    "account_password_security_category": "Şifre ve Güvenlik",
+    "account_standing_category": "Hesap Durumu",
+    "account_family_center_category": "Aile Merkezi",
+    "data_and_privacy_panel": "Veri ve Gizlilik",
+    "messaging_permissions_panel": "Mesajlaşma İzinleri",
+    "notifications_panel": "Bildirimler",
+    "nitro_panel": "Nitro2 hafta ücretsiz⏰ $0 karşılığında 2",
+    "premium_guild_subscriptions_panel": "Sunucu Takviyesi",
+    "subscriptions_panel": "Abonelikler",
+    "gift_panel": "Hediye Envanteri",
+    "billing_panel": "Faturalandırma",
+    "voice_and_video_panel": "Ses ve Görüntü",
+    "appearance_panel": "Görünüm",
+    "accessibility_panel": "Erişilebilirlik",
+    "system_panel": "Sistem",
+    "language_and_time_panel": "Dil ve Zaman",
+    "activity_privacy_panel": "Etkinlik Gizliliği",
+    "connected_apps_panel": "Bağlı Uygulamalar",
+    "developer_panel": "Geliştirici",
+    "logout_sidebar_item": "Çıkış Yap"
+  }
+}

@@ -1,0 +1,7 @@
+Id: DiscordBridge
+Name: DiscordBridge
+Author: Justin Delano
+Version: 1.0.0
+Module: DiscordBridge.dll
+Type: GenericPlugin
+Icon: icon.png

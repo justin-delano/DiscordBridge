@@ -1,0 +1,21 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>a.cell{display:block;width:200px;height:150px;margin:4px}</style></head>
+<body>
+<!-- Klipy's structure, hand-made (no Klipy content): cells a[href="/gifs/<slug>"] with a blurred data: preview, then the picture on static*.klipy.com -->
+<nav><a href="/gifs">GIFs</a><a href="/stickers/some-sticker">sticker</a></nav>
+<div id="grid">
+  <a class="cell" href="/gifs/first-gif-1"><div><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="blur preview"></div><img src="https://static.klipy.com/ii/aaaa/11/22/one.webp" alt="first"></a>
+  <a class="cell" href="/gifs/second-gif"><div><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="blur preview"></div><img src="https://static2.klipy.com/ii/bbbb/33/44/two.webp" alt="second"></a>
+  <a class="cell" href="/gifs/still-loading"><div><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="blur preview"></div></a>
+  <a class="cell" href="/stickers/a-sticker"><img src="https://static.klipy.com/ii/cccc/55/66/s.webp" alt="sticker"></a>
+</div>
+<button id="more" type="button">Load More</button>
+<footer style="margin-top:600px"><button type="button">Contact</button></footer>
+<script>
+  document.getElementById('more').addEventListener('click', () => {
+    const g = document.getElementById('grid');
+    for (const s of ['third-gif', 'fourth-gif']) { const a = document.createElement('a'); a.className = 'cell'; a.href = '/gifs/' + s; const i = document.createElement('img'); i.src = 'https://static.klipy.com/ii/dddd/77/88/' + s + '.webp'; a.appendChild(i); g.appendChild(a); }
+    document.getElementById('more').remove();
+  });
+</script>
+</body></html>

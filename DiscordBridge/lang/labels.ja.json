@@ -1,0 +1,180 @@
+{
+  "Locale": "ja",
+  "NativeName": "日本語",
+  "Actions": {
+    "more": [
+      "その他"
+    ],
+    "mute": [
+      "ミュート"
+    ],
+    "deafen": [
+      "スピーカーミュート"
+    ],
+    "settings": [
+      "ユーザー設定"
+    ],
+    "joinVoice": [
+      "音声通話を開始"
+    ],
+    "startCall": [
+      "音声通話を開始"
+    ],
+    "startVideoCall": [
+      "ビデオ通話を開始"
+    ],
+    "pins": [
+      "ピン留めされたメッセージ",
+      "メッセージをピン留め"
+    ],
+    "addReaction": [
+      "リアクションを付ける"
+    ],
+    "edit": [
+      "編集"
+    ],
+    "reply": [
+      "返信"
+    ],
+    "delete": [
+      "削除"
+    ],
+    "memberList": [
+      "メンバーリストを表示",
+      "メンバーリストを非表示"
+    ],
+    "createDm": [
+      "新規グループDM"
+    ],
+    "camera": [
+      "カメラをオン"
+    ],
+    "shareScreen": [
+      "画面を共有する"
+    ],
+    "disconnect": [
+      "切断"
+    ]
+  },
+  "ChannelKinds": {
+    "text": [
+      "(テキストチャンネル)"
+    ],
+    "voice": [
+      "(ボイスチャンネル)"
+    ],
+    "forum": [
+      "（フォーラムチャンネル）"
+    ],
+    "announcement": [
+      "(アナウンスチャンネル)"
+    ]
+  },
+  "Statuses": {
+    "online": [
+      "オンライン",
+      "モバイル経由のオンライン"
+    ],
+    "dnd": [
+      "取り込み中"
+    ],
+    "idle": [
+      "退席中"
+    ]
+  },
+  "Terms": {
+    "markAsRead": "既読にする",
+    "friendsOnline": "オンライン",
+    "friendsAll": "全て表示",
+    "addFriend": "フレンドに追加",
+    "friends": "フレンド",
+    "directMessages": "死者を祝うオフレンダやカラベラがショップに登場。",
+    "message": "メッセージ",
+    "call": "通話を開始"
+  },
+  "SettingsFields": {
+    "voice_category": "マイク",
+    "voice_input_output_device_split": "マイク",
+    "voice_microphone_input_select": "マイク",
+    "voice_speakers_output_select": "スピーカー",
+    "voice_input_output_volume_split": "マイク音量",
+    "voice_input_volume_setting": "マイク音量",
+    "voice_output_volume_setting": "スピーカー音量",
+    "voice_microphone_test_setting": "テストを中止マイクテストお困りですか？トラブルシューティングガイドをご確認ください。",
+    "voice_input_profile_category": "入力プロファイル",
+    "voice_input_profile_setting": "入力プロファイル",
+    "voice_input_sensitivity_field_set": "入力感度",
+    "voice_noise_suppression_setting": "ノイズ抑制",
+    "voice_echo_cancellation_setting": "エコー除去",
+    "voice_push_to_talk_setting": "プッシュトゥトーク(限定的)",
+    "input_profile_voice_advanced_accordion": "音量調節の自動化",
+    "voice_automatic_gain_control_setting": "音量調節の自動化",
+    "advanced_voice_activity_processing_setting": "高度音声検出",
+    "voice_switch_channel_alert_setting": "ボイスチャンネルの切り替え警告",
+    "camera_category": "常にビデオのプレビューを確認する",
+    "camera_video_preview": "ビデオをテスト",
+    "camera_preview_preference": "常にビデオのプレビューを確認する",
+    "camera_selection_setting": "カメラ",
+    "streaming_category": "配信プレビューを表示",
+    "streaming_show_stream_previews": "配信プレビューを表示",
+    "sounds_category": "スピーカーミュート",
+    "voice_and_video_sounds_list": "スピーカーミュート",
+    "sounds_list_item_deafen": "スピーカーミュート",
+    "sounds_list_item_undeafen": "スピーカーミュート解除",
+    "sounds_list_item_mute": "ミュート",
+    "sounds_list_item_unmute": "ミュート解除",
+    "sounds_list_item_camera_on": "カメラON",
+    "sounds_list_item_camera_off": "カメラOFF",
+    "sounds_list_item_disconnect": "通話切断",
+    "sounds_list_item_ptt_start": "プッシュツートーク ON",
+    "sounds_list_item_ptt_stop": "プッシュツートーク OFF",
+    "sounds_list_item_user_join": "ユーザー参加音",
+    "sounds_list_item_user_leave": "ユーザー退出音",
+    "sounds_list_item_user_moved": "ユーザー移動音",
+    "sounds_list_item_call_calling": "発信音",
+    "sounds_list_item_stream_started": "配信開始音",
+    "sounds_list_item_stream_ended": "配信停止音",
+    "sounds_list_item_stream_user_joined": "視聴者参加音",
+    "sounds_list_item_stream_user_left": "視聴者退室音",
+    "sounds_list_item_activity_launch": "アクティビティ開始",
+    "sounds_list_item_activity_end": "アクティビティ終了",
+    "sounds_list_item_activity_user_join": "ユーザーのアクティビティ参加",
+    "sounds_list_item_activity_user_left": "アクティビティユーザーが退出",
+    "sounds_list_item_reconnect": "スピーカーとして招待されました",
+    "sounds_holiday_notice": "イベントサウンドパックの設定をお探しですか？通知にありますよ。",
+    "voice_and_video_sounds_related_settings": "関連設定通知新着メッセージと着信のサウンドを有効または無効にします。",
+    "voice_and_video_to_notification_sounds_navigator": "通知新着メッセージと着信のサウンドを有効または無効にします。",
+    "soundboard_category": "サウンドボードの音量",
+    "soundboard_volume_setting": "サウンドボードの音量",
+    "entrance_sounds_setting": "入場サウンド",
+    "voice_and_video_diagnostics_category": "詳細設定",
+    "voice_and_video_reset_all_settings": "全ての音声・ビデオ設定をリセット音声・ビデオ設定がデフォルトに戻ります。リセット",
+    "language_and_time_category": "言語を選択",
+    "language_select_setting": "言語を選択",
+    "time_format_setting": "時間形式"
+  },
+  "SettingsRows": {
+    "account_panel": "アカウント",
+    "account_info_category": "アカウント情報",
+    "account_password_security_category": "パスワードとセキュリティ",
+    "account_standing_category": "アカウントステータス",
+    "account_family_center_category": "ファミリーセンター",
+    "data_and_privacy_panel": "データ&プライバシー",
+    "messaging_permissions_panel": "メッセージの権限",
+    "notifications_panel": "通知",
+    "nitro_panel": "Nitro2 週間無料⏰2 週間のNitro体験を無料で受け取れるのはあと3日だ",
+    "premium_guild_subscriptions_panel": "サーバーブースト",
+    "subscriptions_panel": "サブスクリプション",
+    "gift_panel": "ギフトインベントリ",
+    "billing_panel": "請求",
+    "voice_and_video_panel": "音声・ビデオ",
+    "appearance_panel": "テーマ",
+    "accessibility_panel": "ユーザー補助",
+    "system_panel": "システム",
+    "language_and_time_panel": "言語・時間",
+    "activity_privacy_panel": "アクティビティのプライバシー",
+    "connected_apps_panel": "連携済みアプリ",
+    "developer_panel": "開発者",
+    "logout_sidebar_item": "ログアウト"
+  }
+}

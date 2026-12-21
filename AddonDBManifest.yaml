@@ -1,0 +1,16 @@
+AddonId: DiscordBridge
+Type: Generic
+InstallerManifestUrl: https://raw.githubusercontent.com/justin-delano/DiscordBridge/main/InstallerManifest.yaml
+ShortDescription: Discord inside any Playnite theme, from the Discord Desktop app or a hidden web session
+Name: DiscordBridge
+Author: Justin Delano
+SourceUrl: https://github.com/justin-delano/DiscordBridge
+IconUrl: https://raw.githubusercontent.com/justin-delano/DiscordBridge/main/DiscordBridge/icon.png
+Description: DiscordBridge puts Discord into any Playnite theme (desktop or fullscreen) through named elements the theme places and styles. Without logging in it reads and controls the Discord Desktop app you already run (servers, channels, DMs, friends, messages, forum posts, pins, voice, output volume). Logging in to its hidden web session adds sending, replies, reactions, edit and delete, mark read, group DMs, camera, device pickers and works with Discord Desktop closed. Everything shown is cached locally and searchable. Nothing takes focus from Playnite or a game; official clients only, no developer app or API.
+Links:
+  GitHub: https://github.com/justin-delano/DiscordBridge
+  Issues Tracker: https://github.com/justin-delano/DiscordBridge/issues
+  Support: https://ko-fi.com/justindelano
+Screenshots:
+  - Thumbnail: https://raw.githubusercontent.com/justin-delano/DiscordBridge/main/BrandingPackage/03-branding-kit/02-promo-materials/discordbridge-promotional-screenshot.png
+    Image: https://raw.githubusercontent.com/justin-delano/DiscordBridge/main/BrandingPackage/03-branding-kit/02-promo-materials/discordbridge-promotional-screenshot.png

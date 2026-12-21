@@ -1,0 +1,180 @@
+{
+  "Locale": "bg",
+  "NativeName": "български",
+  "Actions": {
+    "more": [
+      "Още"
+    ],
+    "mute": [
+      "Изкл. на звука"
+    ],
+    "deafen": [
+      "Заглушаване"
+    ],
+    "settings": [
+      "Потребителски настройки"
+    ],
+    "joinVoice": [
+      "Започни гласово обаждане"
+    ],
+    "startCall": [
+      "Започни гласово обаждане"
+    ],
+    "startVideoCall": [
+      "Започни видео обаждане"
+    ],
+    "pins": [
+      "Закачени съобщения",
+      "Закачи съобщение"
+    ],
+    "addReaction": [
+      "Добави реакция"
+    ],
+    "edit": [
+      "Редактиране"
+    ],
+    "reply": [
+      "Отговор"
+    ],
+    "delete": [
+      "Изтриване"
+    ],
+    "memberList": [
+      "Показване на списъка с членове",
+      "Скриване на списъка с членове"
+    ],
+    "createDm": [
+      "Ново групово DM"
+    ],
+    "camera": [
+      "Включи камерата"
+    ],
+    "shareScreen": [
+      "Сподели екрана си"
+    ],
+    "disconnect": [
+      "Прекъсни връзката"
+    ]
+  },
+  "ChannelKinds": {
+    "text": [
+      "(текстов канал)"
+    ],
+    "forum": [
+      "(форум на канала)"
+    ],
+    "announcement": [
+      "(канал за обяви)"
+    ],
+    "voice": [
+      "(гласов канал)"
+    ]
+  },
+  "Statuses": {
+    "online": [
+      "На линия",
+      "Онлайн чрез мобилно приложение"
+    ],
+    "dnd": [
+      "Не ме безпокой"
+    ],
+    "idle": [
+      "Не се използва"
+    ]
+  },
+  "Terms": {
+    "markAsRead": "Маркиране като прочетено",
+    "friendsOnline": "На линия",
+    "friendsAll": "Всички",
+    "addFriend": "Добавяне на приятел",
+    "friends": "Приятели",
+    "directMessages": "Директни съобщения",
+    "message": "Съобщение",
+    "call": "Започни обаждане"
+  },
+  "SettingsFields": {
+    "voice_category": "Микрофон",
+    "voice_input_output_device_split": "Микрофон",
+    "voice_microphone_input_select": "Микрофон",
+    "voice_speakers_output_select": "Говорител",
+    "voice_input_output_volume_split": "Сила на звука на микрофона",
+    "voice_input_volume_setting": "Сила на звука на микрофона",
+    "voice_output_volume_setting": "Сила на звука на говорителя",
+    "voice_microphone_test_setting": "Проверка на микрофонаПроверка на микрофона",
+    "voice_input_profile_category": "Входящ профил",
+    "voice_input_profile_setting": "Входящ профил",
+    "voice_input_sensitivity_field_set": "Чувствителност на входа",
+    "voice_noise_suppression_setting": "Потискане на шума",
+    "voice_echo_cancellation_setting": "Заглушаване на ехото",
+    "voice_push_to_talk_setting": "Push-to-Talk (ограничен)",
+    "input_profile_voice_advanced_accordion": "Автоматично регулиране на усилването",
+    "voice_automatic_gain_control_setting": "Автоматично регулиране на усилването",
+    "advanced_voice_activity_processing_setting": "Разширена гласова активност",
+    "voice_switch_channel_alert_setting": "Предупреждение при смяна на гласов канал",
+    "camera_category": "Винаги да има визуализация на видео",
+    "camera_video_preview": "Тестово видео",
+    "camera_preview_preference": "Винаги да има визуализация на видео",
+    "camera_selection_setting": "Камера",
+    "streaming_category": "Показване на предварителните прегледи на стрийма",
+    "streaming_show_stream_previews": "Показване на предварителните прегледи на стрийма",
+    "sounds_category": "Заглушаване",
+    "voice_and_video_sounds_list": "Заглушаване",
+    "sounds_list_item_deafen": "Заглушаване",
+    "sounds_list_item_undeafen": "Премахване на заглушаване",
+    "sounds_list_item_mute": "Изкл. на звука",
+    "sounds_list_item_unmute": "Вкл. на звука",
+    "sounds_list_item_camera_on": "Камера вкл.",
+    "sounds_list_item_camera_off": "Камера изкл.",
+    "sounds_list_item_disconnect": "Говорът разкачен",
+    "sounds_list_item_ptt_start": "Push-to-Talk активиране",
+    "sounds_list_item_ptt_stop": "Push-to-Talk деактивиране",
+    "sounds_list_item_user_join": "Присъединяване на потребител",
+    "sounds_list_item_user_leave": "Напускане на потребител",
+    "sounds_list_item_user_moved": "Преместен потребител",
+    "sounds_list_item_call_calling": "Изходящо позвъняване",
+    "sounds_list_item_stream_started": "Стриймът започна",
+    "sounds_list_item_stream_ended": "Стриймът спря",
+    "sounds_list_item_stream_user_joined": "Присъединяване на зрители",
+    "sounds_list_item_stream_user_left": "Напускане на зрители",
+    "sounds_list_item_activity_launch": "Начало на дейност",
+    "sounds_list_item_activity_end": "Край на дейност",
+    "sounds_list_item_activity_user_join": "Дейност присъединяване на потребител",
+    "sounds_list_item_activity_user_left": "Дейност напускане на потребител",
+    "sounds_list_item_reconnect": "Поканен да говори",
+    "sounds_holiday_notice": "Известия",
+    "voice_and_video_sounds_related_settings": "Свързани настройки",
+    "voice_and_video_to_notification_sounds_navigator": "Известия",
+    "soundboard_category": "Сила на звука на звуковото табло",
+    "soundboard_volume_setting": "Сила на звука на звуковото табло",
+    "entrance_sounds_setting": "Звуци за влизане",
+    "voice_and_video_diagnostics_category": "Разширени",
+    "voice_and_video_reset_all_settings": "Нулиране на всички настройки за глас и видео",
+    "language_and_time_category": "Избери език",
+    "language_select_setting": "Избери език",
+    "time_format_setting": "Формат за час"
+  },
+  "SettingsRows": {
+    "account_panel": "Акаунт",
+    "account_info_category": "Информация за акаунта",
+    "account_password_security_category": "Парола и сигурност",
+    "account_standing_category": "Статус на акаунта",
+    "account_family_center_category": "Семеен център",
+    "data_and_privacy_panel": "Данни и поверителност",
+    "messaging_permissions_panel": "Разрешения за чат",
+    "notifications_panel": "Известия",
+    "nitro_panel": "Nitro2 седмици безплатно⏰ Още само 3 дни",
+    "premium_guild_subscriptions_panel": "Усилване на сървър",
+    "subscriptions_panel": "Абонаменти",
+    "gift_panel": "Инвентар с подаръци",
+    "billing_panel": "Таксуване",
+    "voice_and_video_panel": "Глас и видео",
+    "appearance_panel": "Външен вид",
+    "accessibility_panel": "Достъпност",
+    "system_panel": "Системни",
+    "language_and_time_panel": "Език и час",
+    "activity_privacy_panel": "Поверителност на дейностите",
+    "connected_apps_panel": "Свързани приложения",
+    "developer_panel": "Разработчик",
+    "logout_sidebar_item": "Отписване"
+  }
+}

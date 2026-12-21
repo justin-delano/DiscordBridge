@@ -1,0 +1,180 @@
+{
+  "Locale": "vi",
+  "NativeName": "Tiếng Việt",
+  "Actions": {
+    "more": [
+      "Những Mục Khác"
+    ],
+    "mute": [
+      "Tắt âm"
+    ],
+    "deafen": [
+      "Tắt tiếng"
+    ],
+    "settings": [
+      "Cài đặt người dùng"
+    ],
+    "joinVoice": [
+      "Bắt Đầu Cuộc Gọi Thoại"
+    ],
+    "startCall": [
+      "Bắt Đầu Cuộc Gọi Thoại"
+    ],
+    "startVideoCall": [
+      "Bắt Đầu Cuộc Gọi Video"
+    ],
+    "pins": [
+      "Tin Nhắn Đã Được Ghim",
+      "Ghim tin nhắn"
+    ],
+    "addReaction": [
+      "Thêm Biểu Cảm"
+    ],
+    "edit": [
+      "Chỉnh sửa"
+    ],
+    "reply": [
+      "Trả lời"
+    ],
+    "delete": [
+      "Xóa"
+    ],
+    "memberList": [
+      "Hiện Danh sách thành viên",
+      "Ẩn Danh sách thành viên"
+    ],
+    "createDm": [
+      "Nhóm DM Mới"
+    ],
+    "camera": [
+      "Bật Máy Ảnh"
+    ],
+    "shareScreen": [
+      "Chia Sẻ Màn Hình"
+    ],
+    "disconnect": [
+      "Ngắt kết nối"
+    ]
+  },
+  "ChannelKinds": {
+    "text": [
+      "(kênh văn bản)"
+    ],
+    "forum": [
+      "(kênh diễn đàn)"
+    ],
+    "announcement": [
+      "(kênh thông báo)"
+    ],
+    "voice": [
+      "(kênh thoại)"
+    ]
+  },
+  "Statuses": {
+    "online": [
+      "Trực tuyến",
+      "Trực tuyến trên điện thoại"
+    ],
+    "dnd": [
+      "Vui Lòng Không Làm Phiền"
+    ],
+    "idle": [
+      "Chờ"
+    ]
+  },
+  "Terms": {
+    "markAsRead": "Đánh Dấu Đã Đọc",
+    "friendsOnline": "Trực tuyến",
+    "friendsAll": "Tất cả",
+    "addFriend": "Thêm Bạn",
+    "friends": "Bạn bè",
+    "directMessages": "Tin nhắn trực tiếp",
+    "message": "Nhắn tin",
+    "call": "Bắt Đầu Cuộc Gọi"
+  },
+  "SettingsFields": {
+    "voice_category": "Micro",
+    "voice_input_output_device_split": "Micro",
+    "voice_microphone_input_select": "Micro",
+    "voice_speakers_output_select": "Người nói",
+    "voice_input_output_volume_split": "Âm Lượng Microphone",
+    "voice_input_volume_setting": "Âm Lượng Microphone",
+    "voice_output_volume_setting": "Âm Lượng Loa Ngoài",
+    "voice_microphone_test_setting": "Dừng Kiểm TraKiểm tra Mic",
+    "voice_input_profile_category": "Nhập thông tin Hồ sơ",
+    "voice_input_profile_setting": "Nhập thông tin Hồ sơ",
+    "voice_input_sensitivity_field_set": "Độ Nhạy Đầu Vào",
+    "voice_noise_suppression_setting": "Chặn Tiếng Ồn",
+    "voice_echo_cancellation_setting": "Huỷ Tiếng Vang",
+    "voice_push_to_talk_setting": "Nhấn Để Nói (Bị giới hạn)",
+    "input_profile_voice_advanced_accordion": "Tự Động Nhận Điều Khiển",
+    "voice_automatic_gain_control_setting": "Tự Động Nhận Điều Khiển",
+    "advanced_voice_activity_processing_setting": "Nhận Diện Giọng Nói Nâng Cao",
+    "voice_switch_channel_alert_setting": "Cảnh Báo Hoán Đổi Kênh Thoại",
+    "camera_category": "Luôn xem trước video",
+    "camera_video_preview": "Video Kiểm Tra",
+    "camera_preview_preference": "Luôn xem trước video",
+    "camera_selection_setting": "Camera",
+    "streaming_category": "Hiển Thị Xem Trước Stream",
+    "streaming_show_stream_previews": "Hiển Thị Xem Trước Stream",
+    "sounds_category": "Tắt tiếng",
+    "voice_and_video_sounds_list": "Tắt tiếng",
+    "sounds_list_item_deafen": "Tắt tiếng",
+    "sounds_list_item_undeafen": "Bỏ tắt tiếng",
+    "sounds_list_item_mute": "Tắt âm",
+    "sounds_list_item_unmute": "Bỏ tắt âm",
+    "sounds_list_item_camera_on": "Bật Camera",
+    "sounds_list_item_camera_off": "Tắt Camera",
+    "sounds_list_item_disconnect": "Ngắt Kết Nối Giọng Nói",
+    "sounds_list_item_ptt_start": "Kích hoạt PTT",
+    "sounds_list_item_ptt_stop": "Ngừng kích hoạt PTT",
+    "sounds_list_item_user_join": "Người Dùng Tham Gia",
+    "sounds_list_item_user_leave": "Người Dùng Thoát Ra",
+    "sounds_list_item_user_moved": "Người Dùng Đã Di Chuyển",
+    "sounds_list_item_call_calling": "Chuông Đi",
+    "sounds_list_item_stream_started": "Stream Đã Bắt Đầu",
+    "sounds_list_item_stream_ended": "Stream Đã Ngừng",
+    "sounds_list_item_stream_user_joined": "Người Xem Tham Gia",
+    "sounds_list_item_stream_user_left": "Người Xem Rời Đi",
+    "sounds_list_item_activity_launch": "Hoạt động bắt đầu",
+    "sounds_list_item_activity_end": "Hoạt động kết thúc",
+    "sounds_list_item_activity_user_join": "Người Dùng Tham Gia Hoạt Động",
+    "sounds_list_item_activity_user_left": "Người Dùng Thoát Hoạt Động",
+    "sounds_list_item_reconnect": "Đã mời Nói",
+    "sounds_holiday_notice": "Thông Báo",
+    "voice_and_video_sounds_related_settings": "Cài Đặt Liên Quan",
+    "voice_and_video_to_notification_sounds_navigator": "Các Thông Báo",
+    "soundboard_category": "Âm lượng Biểu Cảm Tiếng",
+    "soundboard_volume_setting": "Âm lượng Biểu Cảm Tiếng",
+    "entrance_sounds_setting": "Âm thanh gia nhập",
+    "voice_and_video_diagnostics_category": "Nâng cao",
+    "voice_and_video_reset_all_settings": "Đặt lại tất cả cài đặt Giọng nói và Video",
+    "language_and_time_category": "Chọn Ngôn ngữ",
+    "language_select_setting": "Chọn Ngôn ngữ",
+    "time_format_setting": "Định dạng thời gian"
+  },
+  "SettingsRows": {
+    "account_panel": "Tài Khoản",
+    "account_info_category": "Thông Tin Tài Khoản",
+    "account_password_security_category": "Mật Khẩu & Bảo Mật",
+    "account_standing_category": "Trạng thái tài khoản",
+    "account_family_center_category": "Trung Tâm Gia Đình",
+    "data_and_privacy_panel": "Dữ Liệu & Bảo Mật",
+    "messaging_permissions_panel": "Quyền Hạn Tin Nhắn",
+    "notifications_panel": "Các Thông Báo",
+    "nitro_panel": "Nitro2 tuần miễn phí⏰ Chỉ còn 3 ngày để",
+    "premium_guild_subscriptions_panel": "Nâng Cấp Máy Chủ",
+    "subscriptions_panel": "Đăng Ký",
+    "gift_panel": "Kho Quà Tặng",
+    "billing_panel": "Thanh toán",
+    "voice_and_video_panel": "Giọng nói và Video",
+    "appearance_panel": "Hiển thị",
+    "accessibility_panel": "Trợ Năng",
+    "system_panel": "Hệ Thống",
+    "language_and_time_panel": "Ngôn Ngữ & Thời Gian",
+    "activity_privacy_panel": "Tính bảo mật của Hoạt động",
+    "connected_apps_panel": "Ứng Dụng Đã Kết Nối",
+    "developer_panel": "Nhà phát triển",
+    "logout_sidebar_item": "Đăng Xuất"
+  }
+}

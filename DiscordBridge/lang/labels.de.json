@@ -1,0 +1,180 @@
+{
+  "Locale": "de",
+  "NativeName": "Deutsch",
+  "Actions": {
+    "more": [
+      "Mehr"
+    ],
+    "mute": [
+      "Stummschalten"
+    ],
+    "deafen": [
+      "Ein- und Ausgabe deaktivieren"
+    ],
+    "settings": [
+      "Benutzereinstellungen"
+    ],
+    "joinVoice": [
+      "Sprachanruf starten"
+    ],
+    "startCall": [
+      "Sprachanruf starten"
+    ],
+    "startVideoCall": [
+      "Videoanruf starten"
+    ],
+    "pins": [
+      "Angepinnte Nachrichten",
+      "Nachricht anpinnen"
+    ],
+    "addReaction": [
+      "Reaktion hinzufügen"
+    ],
+    "edit": [
+      "Bearbeiten"
+    ],
+    "reply": [
+      "Antworten"
+    ],
+    "delete": [
+      "Löschen"
+    ],
+    "memberList": [
+      "Mitgliederliste anzeigen",
+      "Mitgliederliste ausblenden"
+    ],
+    "createDm": [
+      "Neuer Gruppenchat"
+    ],
+    "camera": [
+      "Kamera anschalten"
+    ],
+    "shareScreen": [
+      "Bildschirm übertragen"
+    ],
+    "disconnect": [
+      "Verbindung trennen"
+    ]
+  },
+  "ChannelKinds": {
+    "text": [
+      "(Textkanal)"
+    ],
+    "forum": [
+      "(Forenkanal)"
+    ],
+    "announcement": [
+      "(Ankündigungskanal)"
+    ],
+    "voice": [
+      "(Sprachkanal)"
+    ]
+  },
+  "Statuses": {
+    "online": [
+      "Online",
+      "Via Mobilgerät online"
+    ],
+    "dnd": [
+      "Bitte nicht stören"
+    ],
+    "idle": [
+      "Abwesend"
+    ]
+  },
+  "Terms": {
+    "markAsRead": "Als gelesen markieren",
+    "friendsOnline": "Online",
+    "friendsAll": "Alle",
+    "addFriend": "Freund hinzufügen",
+    "friends": "Freunde",
+    "directMessages": "Direktnachrichten",
+    "message": "Nachricht",
+    "call": "Anruf starten"
+  },
+  "SettingsFields": {
+    "voice_category": "Mikrofon",
+    "voice_input_output_device_split": "Mikrofon",
+    "voice_microphone_input_select": "Mikrofon",
+    "voice_speakers_output_select": "Lautsprecher",
+    "voice_input_output_volume_split": "Mikrofonlautstärke",
+    "voice_input_volume_setting": "Mikrofonlautstärke",
+    "voice_output_volume_setting": "Lautsprecherlautstärke",
+    "voice_microphone_test_setting": "Test beendenMikrofontest",
+    "voice_input_profile_category": "Aufnahmeprofil",
+    "voice_input_profile_setting": "Aufnahmeprofil",
+    "voice_input_sensitivity_field_set": "Mikrofonempfindlichkeit",
+    "voice_noise_suppression_setting": "Hintergrundgeräusche unterdrücken",
+    "voice_echo_cancellation_setting": "Echo unterdrücken",
+    "voice_push_to_talk_setting": "Push-to-Talk (limitiert)",
+    "input_profile_voice_advanced_accordion": "Automatische Verstärkung",
+    "voice_automatic_gain_control_setting": "Automatische Verstärkung",
+    "advanced_voice_activity_processing_setting": "Erweiterte Sprachaktivierung",
+    "voice_switch_channel_alert_setting": "Warnung beim Wechsel des Sprachkanals",
+    "camera_category": "Immer Videovorschau anzeigen",
+    "camera_video_preview": "Testvideo",
+    "camera_preview_preference": "Immer Videovorschau anzeigen",
+    "camera_selection_setting": "Video",
+    "streaming_category": "Stream-Vorschau anzeigen",
+    "streaming_show_stream_previews": "Stream-Vorschau anzeigen",
+    "sounds_category": "Ein- und Ausgabe deaktivieren",
+    "voice_and_video_sounds_list": "Ein- und Ausgabe deaktivieren",
+    "sounds_list_item_deafen": "Ein- und Ausgabe deaktivieren",
+    "sounds_list_item_undeafen": "Ein- und Ausgabe aktivieren",
+    "sounds_list_item_mute": "Stummschalten",
+    "sounds_list_item_unmute": "Stummschaltung aufheben",
+    "sounds_list_item_camera_on": "Kamera an",
+    "sounds_list_item_camera_off": "Kamera aus",
+    "sounds_list_item_disconnect": "Sprachchat getrennt",
+    "sounds_list_item_ptt_start": "PTT aktivieren",
+    "sounds_list_item_ptt_stop": "PTT deaktivieren",
+    "sounds_list_item_user_join": "Benutzer tritt Kanal bei",
+    "sounds_list_item_user_leave": "Benutzer verlässt Kanal",
+    "sounds_list_item_user_moved": "Benutzer verschoben",
+    "sounds_list_item_call_calling": "Ausgehender Anruf",
+    "sounds_list_item_stream_started": "Stream gestartet",
+    "sounds_list_item_stream_ended": "Stream gestoppt",
+    "sounds_list_item_stream_user_joined": "Zuschauer tritt Stream bei",
+    "sounds_list_item_stream_user_left": "Zuschauer verlässt Stream",
+    "sounds_list_item_activity_launch": "Aktivität – Start",
+    "sounds_list_item_activity_end": "Aktivität – Ende",
+    "sounds_list_item_activity_user_join": "Benutzer tritt Aktivität bei",
+    "sounds_list_item_activity_user_left": "Benutzer verlässt Aktivität",
+    "sounds_list_item_reconnect": "Zum Sprechen eingeladen",
+    "sounds_holiday_notice": "Benachrichtigungen",
+    "voice_and_video_sounds_related_settings": "Verwandte Einstellungen",
+    "voice_and_video_to_notification_sounds_navigator": "Benachrichtigungen",
+    "soundboard_category": "Soundboard-Lautstärke",
+    "soundboard_volume_setting": "Soundboard-Lautstärke",
+    "entrance_sounds_setting": "Beitrittssounds",
+    "voice_and_video_diagnostics_category": "Erweitert",
+    "voice_and_video_reset_all_settings": "Setzt alle Sprach- & Videoeinstellungen zurück",
+    "language_and_time_category": "Sprache auswählen",
+    "language_select_setting": "Sprache auswählen",
+    "time_format_setting": "Zeitformat"
+  },
+  "SettingsRows": {
+    "account_panel": "Account",
+    "account_info_category": "Account-Info",
+    "account_password_security_category": "Passwort & Sicherheit",
+    "account_standing_category": "Accountstatus",
+    "account_family_center_category": "Familiencenter",
+    "data_and_privacy_panel": "Daten & Privatsphäre",
+    "messaging_permissions_panel": "Berechtigungen für Nachrichten",
+    "notifications_panel": "Benachrichtigungen",
+    "nitro_panel": "Nitro2 Wochen kostenlos⏰ Nur noch 3 Tage",
+    "premium_guild_subscriptions_panel": "Server-Boost",
+    "subscriptions_panel": "Abonnements",
+    "gift_panel": "Geschenkinventar",
+    "billing_panel": "Zahlungsabwicklung",
+    "voice_and_video_panel": "Sprach- & Videochat",
+    "appearance_panel": "Erscheinungsbild",
+    "accessibility_panel": "Barrierefreiheit",
+    "system_panel": "System",
+    "language_and_time_panel": "Sprache & Zeit",
+    "activity_privacy_panel": "Privatsphäre deiner Aktivitäten",
+    "connected_apps_panel": "Verbundene Anwendungen",
+    "developer_panel": "Entwickler",
+    "logout_sidebar_item": "Abmelden"
+  }
+}

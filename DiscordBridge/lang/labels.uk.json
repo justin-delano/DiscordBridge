@@ -1,0 +1,179 @@
+{
+  "Locale": "uk",
+  "NativeName": "Українська",
+  "Actions": {
+    "more": [
+      "Ще"
+    ],
+    "mute": [
+      "Заглушити"
+    ],
+    "deafen": [
+      "Вимкнути звук"
+    ],
+    "settings": [
+      "Користувацькі налаштування"
+    ],
+    "joinVoice": [
+      "Почати голосовий виклик"
+    ],
+    "startCall": [
+      "Почати голосовий виклик"
+    ],
+    "startVideoCall": [
+      "Розпочати відеовиклик"
+    ],
+    "pins": [
+      "Закріплені повідомлення",
+      "Закріпити повідомлення"
+    ],
+    "addReaction": [
+      "Додати реакцію"
+    ],
+    "edit": [
+      "Редагувати"
+    ],
+    "reply": [
+      "Відповісти"
+    ],
+    "delete": [
+      "Видалити"
+    ],
+    "memberList": [
+      "Показати список учасників",
+      "Сховати список учасників"
+    ],
+    "createDm": [
+      "Нова група ПП"
+    ],
+    "camera": [
+      "Увімкнути камеру"
+    ],
+    "shareScreen": [
+      "Почати демонстрацію екрану"
+    ],
+    "disconnect": [
+      "Відключитися"
+    ]
+  },
+  "ChannelKinds": {
+    "text": [
+      "(текстовий канал)"
+    ],
+    "forum": [
+      "(канал форуму)"
+    ],
+    "announcement": [
+      "(канал оголошень)"
+    ],
+    "voice": [
+      "(голосовий канал)"
+    ]
+  },
+  "Statuses": {
+    "online": [
+      "В мережі"
+    ],
+    "dnd": [
+      "Не турбувати"
+    ],
+    "idle": [
+      "Відійшов"
+    ]
+  },
+  "Terms": {
+    "markAsRead": "Позначити як прочитане",
+    "friendsOnline": "В мережі",
+    "friendsAll": "Усі",
+    "addFriend": "Додати друга",
+    "friends": "Друзі",
+    "directMessages": "Приватні повідомлення",
+    "message": "Повідомлення ()",
+    "call": "Розпочати виклик"
+  },
+  "SettingsFields": {
+    "voice_category": "Мікрофон",
+    "voice_input_output_device_split": "Мікрофон",
+    "voice_microphone_input_select": "Мікрофон",
+    "voice_speakers_output_select": "Динамік",
+    "voice_input_output_volume_split": "Гучність мікрофона",
+    "voice_input_volume_setting": "Гучність мікрофона",
+    "voice_output_volume_setting": "Гучність динаміка",
+    "voice_microphone_test_setting": "Припинити перевіркуПеревірка мікрофона",
+    "voice_input_profile_category": "Профіль введення",
+    "voice_input_profile_setting": "Профіль введення",
+    "voice_input_sensitivity_field_set": "Чутливість введення",
+    "voice_noise_suppression_setting": "Поглинання шуму",
+    "voice_echo_cancellation_setting": "Усунення відлуння",
+    "voice_push_to_talk_setting": "Активація кнопкою (обмежена)",
+    "input_profile_voice_advanced_accordion": "Автоматичне регулювання підсилення",
+    "voice_automatic_gain_control_setting": "Автоматичне регулювання підсилення",
+    "advanced_voice_activity_processing_setting": "Додаткова голосова активність",
+    "voice_switch_channel_alert_setting": "Попередження про зміну голосового каналу",
+    "camera_category": "Завжди попередньо переглядати відео",
+    "camera_video_preview": "Перевірити відео",
+    "camera_preview_preference": "Завжди попередньо переглядати відео",
+    "camera_selection_setting": "Камера",
+    "streaming_category": "Показати попередній перегляд трансляції",
+    "streaming_show_stream_previews": "Показати попередній перегляд трансляції",
+    "sounds_category": "Вимкнути звук",
+    "voice_and_video_sounds_list": "Вимкнути звук",
+    "sounds_list_item_deafen": "Вимкнути звук",
+    "sounds_list_item_undeafen": "Увімкнути звук",
+    "sounds_list_item_mute": "Заглушити",
+    "sounds_list_item_unmute": "Увімкнути мікрофон",
+    "sounds_list_item_camera_on": "Камеру увімкнено",
+    "sounds_list_item_camera_off": "Камеру вимкнено",
+    "sounds_list_item_disconnect": "Голосовий зв'язок вимкнено",
+    "sounds_list_item_ptt_start": "Увімкнути активацію кнопкою",
+    "sounds_list_item_ptt_stop": "Вимкнути активацію кнопкою",
+    "sounds_list_item_user_join": "Користувач приєднався",
+    "sounds_list_item_user_leave": "Користувач вийшов",
+    "sounds_list_item_user_moved": "Користувача переміщено",
+    "sounds_list_item_call_calling": "Вихідний дзвінок",
+    "sounds_list_item_stream_started": "Трансляцію розпочато",
+    "sounds_list_item_stream_ended": "Трансляцію припинено",
+    "sounds_list_item_stream_user_joined": "Глядач приєднався",
+    "sounds_list_item_stream_user_left": "Глядач вийшов",
+    "sounds_list_item_activity_launch": "Початок активності",
+    "sounds_list_item_activity_end": "Кінець активності",
+    "sounds_list_item_activity_user_join": "Користувач приєднався до активності",
+    "sounds_list_item_activity_user_left": "Користувач залишив активність",
+    "sounds_list_item_reconnect": "Запрошено говорити",
+    "sounds_holiday_notice": "Сповіщеннях",
+    "voice_and_video_sounds_related_settings": "Пов'язані налаштування",
+    "voice_and_video_to_notification_sounds_navigator": "Сповіщення",
+    "soundboard_category": "Гучність звукової панелі",
+    "soundboard_volume_setting": "Гучність звукової панелі",
+    "entrance_sounds_setting": "Звуки приєднання",
+    "voice_and_video_diagnostics_category": "Додаткові налаштування",
+    "voice_and_video_reset_all_settings": "Скинути всі налаштування голосу та відео",
+    "language_and_time_category": "Вибери мову",
+    "language_select_setting": "Вибери мову",
+    "time_format_setting": "Формат часу"
+  },
+  "SettingsRows": {
+    "account_panel": "Акаунт",
+    "account_info_category": "Інформація про акаунт",
+    "account_password_security_category": "Пароль і безпека",
+    "account_standing_category": "Статус акаунту",
+    "account_family_center_category": "Сімейний центр",
+    "data_and_privacy_panel": "Дані й конфіденційність",
+    "messaging_permissions_panel": "Дозволи на повідомлення",
+    "notifications_panel": "Сповіщення",
+    "nitro_panel": "Nitro2 тижні безкоштовно⏰ У вас є лише 3",
+    "premium_guild_subscriptions_panel": "Бусти сервера",
+    "subscriptions_panel": "Передплати",
+    "gift_panel": "Перелік подарунків",
+    "billing_panel": "Виставлення рахунку",
+    "voice_and_video_panel": "Голос та відео",
+    "appearance_panel": "Зовнішній вигляд",
+    "accessibility_panel": "Спеціальні можливості",
+    "system_panel": "Система",
+    "language_and_time_panel": "Мова і час",
+    "activity_privacy_panel": "Конфіденційність активності",
+    "connected_apps_panel": "Підключені програми",
+    "developer_panel": "Розробник",
+    "logout_sidebar_item": "Вийти"
+  }
+}

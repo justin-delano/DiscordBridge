@@ -1,0 +1,180 @@
+{
+  "Locale": "el",
+  "NativeName": "Ελληνικά",
+  "Actions": {
+    "more": [
+      "Περισσότερα"
+    ],
+    "mute": [
+      "Σίγαση"
+    ],
+    "deafen": [
+      "Κώφωση"
+    ],
+    "settings": [
+      "Ρυθμίσεις χρήστη"
+    ],
+    "joinVoice": [
+      "Έναρξη φωνητικής κλήσης"
+    ],
+    "startCall": [
+      "Έναρξη φωνητικής κλήσης"
+    ],
+    "startVideoCall": [
+      "Έναρξη βιντεοκλήσης"
+    ],
+    "pins": [
+      "Καρφιτσωμένα μηνύματα",
+      "Καρφίτσωμα μηνύματος"
+    ],
+    "addReaction": [
+      "Προσθήκη αντίδρασης"
+    ],
+    "edit": [
+      "Επεξεργασία"
+    ],
+    "reply": [
+      "Απάντηση"
+    ],
+    "delete": [
+      "Διαγραφή"
+    ],
+    "memberList": [
+      "Εμφάνιση λίστας μελών",
+      "Απόκρυψη λίστας μελών"
+    ],
+    "createDm": [
+      "Νέα ομάδα άμεσων μηνυμάτων"
+    ],
+    "camera": [
+      "Ενεργοποίηση κάμερας"
+    ],
+    "shareScreen": [
+      "Κοινή χρήση οθόνης"
+    ],
+    "disconnect": [
+      "Αποσύνδεση"
+    ]
+  },
+  "ChannelKinds": {
+    "text": [
+      "(κανάλι κειμένου)"
+    ],
+    "forum": [
+      "(κανάλι φόρουμ)"
+    ],
+    "announcement": [
+      "(κανάλι ανακοινώσεων)"
+    ],
+    "voice": [
+      "(κανάλι ομιλίας)"
+    ]
+  },
+  "Statuses": {
+    "online": [
+      "Συνδεδεμένος",
+      "Σύνδεση μέσω κινητού"
+    ],
+    "dnd": [
+      "Μην ενοχλείτε"
+    ],
+    "idle": [
+      "Αδρανής"
+    ]
+  },
+  "Terms": {
+    "markAsRead": "Σήμανση ως αναγνωσμένο",
+    "friendsOnline": "Συνδεδεμένος",
+    "friendsAll": "Όλα",
+    "addFriend": "Προσθήκη φίλου",
+    "friends": "Φίλοι",
+    "directMessages": "Άμεσα μηνύματα",
+    "message": "Μήνυμα",
+    "call": "Ξεκίνα μια κλήση"
+  },
+  "SettingsFields": {
+    "voice_category": "Μικρόφωνο",
+    "voice_input_output_device_split": "Μικρόφωνο",
+    "voice_microphone_input_select": "Μικρόφωνο",
+    "voice_speakers_output_select": "Ηχείο",
+    "voice_input_output_volume_split": "Ένταση μικροφώνου",
+    "voice_input_volume_setting": "Ένταση μικροφώνου",
+    "voice_output_volume_setting": "Ένταση ηχείου",
+    "voice_microphone_test_setting": "Δοκιμή μικροφώνουΔοκιμή μικροφώνου",
+    "voice_input_profile_category": "Προφίλ εισόδου",
+    "voice_input_profile_setting": "Προφίλ εισόδου",
+    "voice_input_sensitivity_field_set": "Ευαισθησία εισόδου",
+    "voice_noise_suppression_setting": "Καταστολή θορύβου",
+    "voice_echo_cancellation_setting": "Ακύρωση ηχούς",
+    "voice_push_to_talk_setting": "Push-to-Talk (περιορισμένη)",
+    "input_profile_voice_advanced_accordion": "Αυτόματος έλεγχος ενίσχυσης",
+    "voice_automatic_gain_control_setting": "Αυτόματος έλεγχος ενίσχυσης",
+    "advanced_voice_activity_processing_setting": "Προχωρημένη δραστηριότητα ομιλίας",
+    "voice_switch_channel_alert_setting": "Προειδοποίηση Αλλαγή καναλιού ομιλίας",
+    "camera_category": "Πάντα προεπισκόπηση βίντεο",
+    "camera_video_preview": "Δοκιμή βίντεο",
+    "camera_preview_preference": "Πάντα προεπισκόπηση βίντεο",
+    "camera_selection_setting": "Κάμερα",
+    "streaming_category": "Εμφάνιση προεπισκοπήσεων ζωντανής μετάδοσης",
+    "streaming_show_stream_previews": "Εμφάνιση προεπισκοπήσεων ζωντανής μετάδοσης",
+    "sounds_category": "Κώφωση",
+    "voice_and_video_sounds_list": "Κώφωση",
+    "sounds_list_item_deafen": "Κώφωση",
+    "sounds_list_item_undeafen": "Κατάργηση κώφωσης",
+    "sounds_list_item_mute": "Σίγαση",
+    "sounds_list_item_unmute": "Κατάργηση σίγασης",
+    "sounds_list_item_camera_on": "Κάμερα ενεργοποιημένη",
+    "sounds_list_item_camera_off": "Κάμερα απενεργοποιημένη",
+    "sounds_list_item_disconnect": "Έγινε αποσύνδεση ομιλίας",
+    "sounds_list_item_ptt_start": "Ενεργοποίηση PTT",
+    "sounds_list_item_ptt_stop": "Απενεργοποίηση PTT",
+    "sounds_list_item_user_join": "Σύνδεση χρήστη",
+    "sounds_list_item_user_leave": "Αποσύνδεση χρήστη",
+    "sounds_list_item_user_moved": "Έγινε μετακίνηση χρήστη",
+    "sounds_list_item_call_calling": "Εξερχόμενη κλήση",
+    "sounds_list_item_stream_started": "Η ζωντανή μετάδοση ξεκίνησε",
+    "sounds_list_item_stream_ended": "Η ζωντανή μετάδοση σταμάτησε",
+    "sounds_list_item_stream_user_joined": "Ένας θεατής προστέθηκε",
+    "sounds_list_item_stream_user_left": "Ένας θεατής αποχώρησε",
+    "sounds_list_item_activity_launch": "Έναρξη δραστηριότητας",
+    "sounds_list_item_activity_end": "Λήξη δραστηριότητας",
+    "sounds_list_item_activity_user_join": "Σύνδεση χρήστη στη Δραστηριότητα",
+    "sounds_list_item_activity_user_left": "Αποχώρηση χρήστη από τη Δραστηριότητα",
+    "sounds_list_item_reconnect": "Έγινε πρόσκληση για ομιλία",
+    "sounds_holiday_notice": "Ειδοποιήσεις",
+    "voice_and_video_sounds_related_settings": "Σχετικές ρυθμίσεις",
+    "voice_and_video_to_notification_sounds_navigator": "Ειδοποιήσεις",
+    "soundboard_category": "Ένταση soundboard",
+    "soundboard_volume_setting": "Ένταση soundboard",
+    "entrance_sounds_setting": "Ήχοι εισόδου",
+    "voice_and_video_diagnostics_category": "Προχωρημένες",
+    "voice_and_video_reset_all_settings": "Επαναφορά όλων των ρυθμίσεων φωνής και βίντεο",
+    "language_and_time_category": "Επιλέξτε Γλώσσα",
+    "language_select_setting": "Επιλέξτε Γλώσσα",
+    "time_format_setting": "Μορφή ώρας"
+  },
+  "SettingsRows": {
+    "account_panel": "Λογαριασμός",
+    "account_info_category": "Πληροφορίες λογαριασμού",
+    "account_password_security_category": "Κωδικός πρόσβασης και Ασφάλεια",
+    "account_standing_category": "Κατάσταση λογαριασμού",
+    "account_family_center_category": "Κέντρο οικογένειας",
+    "data_and_privacy_panel": "Δεδομένα και Απόρρητο",
+    "messaging_permissions_panel": "Άδειες μηνυμάτων",
+    "notifications_panel": "Ειδοποιήσεις",
+    "nitro_panel": "Nitro2 εβδομάδες δωρεάν⏰ Μόνο 3 ημέρες α",
+    "premium_guild_subscriptions_panel": "Ενίσχυση διακομιστή",
+    "subscriptions_panel": "Συνδρομές",
+    "gift_panel": "Απόθεμα δώρων",
+    "billing_panel": "Τιμολόγηση",
+    "voice_and_video_panel": "Φωνή & Βίντεο",
+    "appearance_panel": "Εμφάνιση",
+    "accessibility_panel": "Προσβασιμότητα",
+    "system_panel": "Σύστημα",
+    "language_and_time_panel": "Γλώσσα και Ώρα",
+    "activity_privacy_panel": "Απόρρητο δραστηριότητας",
+    "connected_apps_panel": "Συνδεδεμένες εφαρμογές",
+    "developer_panel": "Προγραμματιστής",
+    "logout_sidebar_item": "Αποσύνδεση"
+  }
+}

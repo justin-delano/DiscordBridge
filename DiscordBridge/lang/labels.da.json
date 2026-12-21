@@ -1,0 +1,180 @@
+{
+  "Locale": "da",
+  "NativeName": "Dansk",
+  "Actions": {
+    "more": [
+      "Mere"
+    ],
+    "mute": [
+      "Gør stum"
+    ],
+    "deafen": [
+      "Gør døv"
+    ],
+    "settings": [
+      "Brugerindstillinger"
+    ],
+    "joinVoice": [
+      "Start taleopkald"
+    ],
+    "startCall": [
+      "Start taleopkald"
+    ],
+    "startVideoCall": [
+      "Start videoopkald"
+    ],
+    "pins": [
+      "Fastgjorte beskeder",
+      "Fastgør besked"
+    ],
+    "addReaction": [
+      "Tilføj reaktion"
+    ],
+    "edit": [
+      "Rediger"
+    ],
+    "reply": [
+      "Svar"
+    ],
+    "delete": [
+      "Slet"
+    ],
+    "memberList": [
+      "Vis medlemsliste",
+      "Skjul medlemsliste"
+    ],
+    "createDm": [
+      "Ny gruppe DM"
+    ],
+    "camera": [
+      "Tænd kameraet"
+    ],
+    "shareScreen": [
+      "Del din skærm"
+    ],
+    "disconnect": [
+      "Frakobl"
+    ]
+  },
+  "ChannelKinds": {
+    "text": [
+      "(tekstkanal)"
+    ],
+    "forum": [
+      "(forumkanal)"
+    ],
+    "announcement": [
+      "(bekendtgørelseskanal)"
+    ],
+    "voice": [
+      "(talekanal)"
+    ]
+  },
+  "Statuses": {
+    "online": [
+      "Online",
+      "Online via mobil"
+    ],
+    "dnd": [
+      "Vil ikke forstyrres"
+    ],
+    "idle": [
+      "Inaktiv"
+    ]
+  },
+  "Terms": {
+    "markAsRead": "Marker som læst",
+    "friendsOnline": "Online",
+    "friendsAll": "Alle",
+    "addFriend": "Tilføj en ven",
+    "friends": "Venner",
+    "directMessages": "Direkte beskeder",
+    "message": "Besked",
+    "call": "Start et opkald"
+  },
+  "SettingsFields": {
+    "voice_category": "Mikrofon",
+    "voice_input_output_device_split": "Mikrofon",
+    "voice_microphone_input_select": "Mikrofon",
+    "voice_speakers_output_select": "Højtaler",
+    "voice_input_output_volume_split": "Lydstyrke for mikrofon",
+    "voice_input_volume_setting": "Lydstyrke for mikrofon",
+    "voice_output_volume_setting": "Lydstyrke for højtaler",
+    "voice_microphone_test_setting": "Stop med at testeMikrofon test",
+    "voice_input_profile_category": "AV-profil",
+    "voice_input_profile_setting": "AV-profil",
+    "voice_input_sensitivity_field_set": "Indgangsfølsomhed",
+    "voice_noise_suppression_setting": "Støjdæmpning",
+    "voice_echo_cancellation_setting": "Fjernelse af ekko",
+    "voice_push_to_talk_setting": "Tryk-og-tal (Begrænset)",
+    "input_profile_voice_advanced_accordion": "Automatisk forstærkningskontrol",
+    "voice_automatic_gain_control_setting": "Automatisk forstærkningskontrol",
+    "advanced_voice_activity_processing_setting": "Avanceret stemmeaktivitet",
+    "voice_switch_channel_alert_setting": "Skift advarsel for stemmekanal",
+    "camera_category": "Forhåndsvis altid video",
+    "camera_video_preview": "Testvideo",
+    "camera_preview_preference": "Forhåndsvis altid video",
+    "camera_selection_setting": "Kamera",
+    "streaming_category": "Vis streamforhåndsvisninger",
+    "streaming_show_stream_previews": "Vis streamforhåndsvisninger",
+    "sounds_category": "Gør døv",
+    "voice_and_video_sounds_list": "Gør døv",
+    "sounds_list_item_deafen": "Gør døv",
+    "sounds_list_item_undeafen": "Ophæv døvhed",
+    "sounds_list_item_mute": "Gør stum",
+    "sounds_list_item_unmute": "Ophæv stumhed",
+    "sounds_list_item_camera_on": "Kamera til",
+    "sounds_list_item_camera_off": "Kamera fra",
+    "sounds_list_item_disconnect": "Stemme frakoblet",
+    "sounds_list_item_ptt_start": "Aktivér Tryk-og-tal",
+    "sounds_list_item_ptt_stop": "Deaktiver Tryk-og-tal",
+    "sounds_list_item_user_join": "Brugertilslutning",
+    "sounds_list_item_user_leave": "Brugerfrakobling",
+    "sounds_list_item_user_moved": "Brugerflytning",
+    "sounds_list_item_call_calling": "Udgående ring",
+    "sounds_list_item_stream_started": "Stream startet",
+    "sounds_list_item_stream_ended": "Stream stoppet",
+    "sounds_list_item_stream_user_joined": "Seer deltag",
+    "sounds_list_item_stream_user_left": "Seer forlad",
+    "sounds_list_item_activity_launch": "Aktivitet, start",
+    "sounds_list_item_activity_end": "Aktivitet, slut",
+    "sounds_list_item_activity_user_join": "Aktivitetsbrugertilslutning",
+    "sounds_list_item_activity_user_left": "Aktivitetsbrugerfrakobling",
+    "sounds_list_item_reconnect": "Inviteret til tale",
+    "sounds_holiday_notice": "Meddelelser",
+    "voice_and_video_sounds_related_settings": "Tilknyttede indstillinger",
+    "voice_and_video_to_notification_sounds_navigator": "Meddelelser",
+    "soundboard_category": "Soundboard lydstyrke",
+    "soundboard_volume_setting": "Soundboard lydstyrke",
+    "entrance_sounds_setting": "Tilslutningslyde",
+    "voice_and_video_diagnostics_category": "Avanceret",
+    "voice_and_video_reset_all_settings": "Nulstil alle Stemme- og videoindstillinger",
+    "language_and_time_category": "Vælg sprog",
+    "language_select_setting": "Vælg sprog",
+    "time_format_setting": "Tidsformat"
+  },
+  "SettingsRows": {
+    "account_panel": "Konto",
+    "account_info_category": "Kontooplysninger",
+    "account_password_security_category": "Adgangskode og sikkerhed",
+    "account_standing_category": "Kontos status",
+    "account_family_center_category": "Familiecenter",
+    "data_and_privacy_panel": "Data og privatliv",
+    "messaging_permissions_panel": "Beskedtilladelser",
+    "notifications_panel": "Meddelelser",
+    "nitro_panel": "Nitro2 uger gratis⏰ Du har nu kun 3 dage",
+    "premium_guild_subscriptions_panel": "Serverboost",
+    "subscriptions_panel": "Abonnementer",
+    "gift_panel": "Gave inventar",
+    "billing_panel": "Fakturering",
+    "voice_and_video_panel": "Stemme og video",
+    "appearance_panel": "Udseende",
+    "accessibility_panel": "Tilgængelighed",
+    "system_panel": "System",
+    "language_and_time_panel": "Sprog og tid",
+    "activity_privacy_panel": "Aktivitet privatliv",
+    "connected_apps_panel": "Forbundne apps",
+    "developer_panel": "Udvikler",
+    "logout_sidebar_item": "Log ud"
+  }
+}

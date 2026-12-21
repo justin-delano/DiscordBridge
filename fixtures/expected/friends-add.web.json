@@ -1,0 +1,213 @@
+{
+  "servers": [
+    {
+      "id": "1567243728408678662",
+      "name": "xxxxxxxxxxxxx xxxxxxx",
+      "label": "",
+      "icon": "",
+      "guilds": [],
+      "OpenCommand": "guild.open:1567243728408678662",
+      "SelectCommand": "select.server:1567243728408678662",
+      "MarkReadCommand": "guild.read:1567243728408678662",
+      "NotifyTarget": "1567243728408678662"
+    },
+    {
+      "id": "1512077170195828858",
+      "name": "xx5 xxxxxxxxxx - xxxxxxxx xxxxx",
+      "label": "",
+      "icon": "https://cdn.discordapp.com/icons/0/anon.png?size=256&quality=lossless",
+      "guilds": [],
+      "OpenCommand": "guild.open:1512077170195828858",
+      "SelectCommand": "select.server:1512077170195828858",
+      "MarkReadCommand": "guild.read:1512077170195828858",
+      "NotifyTarget": "1512077170195828858"
+    },
+    {
+      "id": "283467363729408000",
+      "name": "xxxxxx xxxxxx",
+      "label": "",
+      "icon": "https://cdn.discordapp.com/icons/0/anon.png?size=256&quality=lossless",
+      "guilds": [],
+      "OpenCommand": "guild.open:283467363729408000",
+      "SelectCommand": "select.server:283467363729408000",
+      "MarkReadCommand": "guild.read:283467363729408000",
+      "NotifyTarget": "283467363729408000"
+    },
+    {
+      "id": "178184607169118208",
+      "name": "xxxxxx",
+      "label": "",
+      "icon": "https://cdn.discordapp.com/icons/0/anon.png?size=256&quality=lossless",
+      "guilds": [],
+      "OpenCommand": "guild.open:178184607169118208",
+      "SelectCommand": "select.server:178184607169118208",
+      "MarkReadCommand": "guild.read:178184607169118208",
+      "NotifyTarget": "178184607169118208"
+    }
+  ],
+  "dms": [
+    {
+      "id": "1564407124858114148",
+      "name": "xxx",
+      "label": "xxx (xxxxxx xxxxxxx), xxxxxx",
+      "avatar": "https://cdn.discordapp.com/avatars/0/anon.png?size=256",
+      "avatars": [],
+      "status": "online",
+      "subtext": "",
+      "OpenCommand": "dm.open:1564407124858114148",
+      "SelectCommand": "select.dm:1564407124858114148",
+      "CallCommand": "dm.call:1564407124858114148",
+      "MarkReadCommand": "dm.read:1564407124858114148",
+      "NotifyTarget": "@me/1564407124858114148",
+      "CloseCommand": "dm.close:1564407124858114148",
+      "AddCommand": "dm.add:1564407124858114148"
+    },
+    {
+      "id": "1567276011350003902",
+      "name": "x, xxx",
+      "label": "xxxxxx, x, xxx (xxxxx xxxxxxx), 3 xxxxxxx",
+      "avatar": "https://cdn.discordapp.com/avatars/0/anon.png?size=256",
+      "avatars": [
+        "https://cdn.discordapp.com/avatars/0/anon.png?size=256",
+        "https://cdn.discordapp.com/avatars/0/anon.png?size=256"
+      ],
+      "HasStackedAvatars": true,
+      "unread": true,
+      "status": "unknown",
+      "subtext": "",
+      "group": true,
+      "members": 3,
+      "OpenCommand": "dm.open:1567276011350003902",
+      "SelectCommand": "select.dm:1567276011350003902",
+      "CallCommand": "dm.call:1567276011350003902",
+      "MarkReadCommand": "dm.read:1567276011350003902",
+      "NotifyTarget": "@me/1567276011350003902",
+      "LeaveCommand": "dm.leave:1567276011350003902",
+      "AddCommand": "dm.add:1567276011350003902"
+    },
+    {
+      "id": "1564419386683424858",
+      "name": "xxxxxxxxxxxxx",
+      "label": "xxxxxx, xxxxxxxxxxxxx (xxxxx xxxxxxx), 4 xxxxxxx",
+      "avatar": "https://cdn.discordapp.com/avatars/0/anon.png?size=256",
+      "avatars": [
+        "https://cdn.discordapp.com/avatars/0/anon.png?size=256",
+        "https://cdn.discordapp.com/avatars/0/anon.png?size=256"
+      ],
+      "HasStackedAvatars": true,
+      "unread": true,
+      "status": "unknown",
+      "subtext": "",
+      "group": true,
+      "members": 4,
+      "OpenCommand": "dm.open:1564419386683424858",
+      "SelectCommand": "select.dm:1564419386683424858",
+      "CallCommand": "dm.call:1564419386683424858",
+      "MarkReadCommand": "dm.read:1564419386683424858",
+      "NotifyTarget": "@me/1564419386683424858",
+      "LeaveCommand": "dm.leave:1564419386683424858",
+      "AddCommand": "dm.add:1564419386683424858"
+    },
+    {
+      "id": "1565446654205763739",
+      "name": "x",
+      "label": "x (xxxxxx xxxxxxx), xxxx",
+      "avatar": "https://cdn.discordapp.com/avatars/0/anon.png?size=256",
+      "avatars": [],
+      "status": "idle",
+      "subtext": "",
+      "OpenCommand": "dm.open:1565446654205763739",
+      "SelectCommand": "select.dm:1565446654205763739",
+      "CallCommand": "dm.call:1565446654205763739",
+      "MarkReadCommand": "dm.read:1565446654205763739",
+      "NotifyTarget": "@me/1565446654205763739",
+      "CloseCommand": "dm.close:1565446654205763739",
+      "AddCommand": "dm.add:1565446654205763739"
+    },
+    {
+      "id": "1565011804461989968",
+      "name": "xxxx xxxxx",
+      "label": "xxxx xxxxx (xxxxxx xxxxxxx)",
+      "avatar": "https://cdn.discordapp.com/avatars/0/anon.png?size=256",
+      "avatars": [],
+      "status": "offline",
+      "subtext": "",
+      "OpenCommand": "dm.open:1565011804461989968",
+      "SelectCommand": "select.dm:1565011804461989968",
+      "CallCommand": "dm.call:1565011804461989968",
+      "MarkReadCommand": "dm.read:1565011804461989968",
+      "NotifyTarget": "@me/1565011804461989968",
+      "CloseCommand": "dm.close:1565011804461989968",
+      "AddCommand": "dm.add:1565011804461989968"
+    }
+  ],
+  "channels": [],
+  "members": [],
+  "friends": [
+    {
+      "id": "150412296185839618",
+      "name": "xxx",
+      "status": "online",
+      "subtext": "xxxxxx",
+      "avatar": "https://cdn.discordapp.com/avatars/0/anon.png?size=256",
+      "label": "xxxx xxxxxxxxxxxx xxxx xxx",
+      "relation": "friend",
+      "IsFriend": true,
+      "username": "xxx056",
+      "PickCommand": "newdm.tick:150412296185839618",
+      "IsOnline": true,
+      "OpenCommand": "friend.open:150412296185839618",
+      "SelectCommand": "select.friend:150412296185839618",
+      "CallCommand": "friend.call:150412296185839618"
+    },
+    {
+      "id": "681873423143665665",
+      "name": "x",
+      "status": "idle",
+      "subtext": "xxxx",
+      "avatar": "https://cdn.discordapp.com/avatars/0/anon.png?size=256",
+      "label": "xxxx xxxxxxxxxxxx xxxx x",
+      "relation": "friend",
+      "IsFriend": true,
+      "username": "xxxxxxxx",
+      "PickCommand": "newdm.tick:681873423143665665",
+      "IsOnline": true,
+      "OpenCommand": "friend.open:681873423143665665",
+      "SelectCommand": "select.friend:681873423143665665",
+      "CallCommand": "friend.call:681873423143665665"
+    }
+  ],
+  "messages": [],
+  "composer": {
+    "reason": "no-composer",
+    "lang": "en-US",
+    "typing": []
+  },
+  "voice": {
+    "muted": true,
+    "speaking": [],
+    "participants": [],
+    "effects": {},
+    "muteAttr": "true,-,-,-,-",
+    "deafenAttr": "false,-,-,-,-",
+    "camera": false,
+    "videos": []
+  },
+  "pins": null,
+  "threads": [],
+  "reactors": null,
+  "voters": null,
+  "forward": null,
+  "switcher": [],
+  "videos": [],
+  "status": "",
+  "upload": {
+    "dialogs": 0,
+    "items": 0
+  },
+  "quickreact": {
+    "recent": [],
+    "slots": []
+  },
+  "soundgrid": null
+}

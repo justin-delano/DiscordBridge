@@ -1,0 +1,180 @@
+{
+  "Locale": "hr",
+  "NativeName": "Hrvatski",
+  "Actions": {
+    "more": [
+      "Više"
+    ],
+    "mute": [
+      "Isključi mikrofon"
+    ],
+    "deafen": [
+      "Isključi zvuk"
+    ],
+    "settings": [
+      "Korisničke postavke"
+    ],
+    "joinVoice": [
+      "Započni glasovni poziv"
+    ],
+    "startCall": [
+      "Započni glasovni poziv"
+    ],
+    "startVideoCall": [
+      "Započni video poziv"
+    ],
+    "pins": [
+      "Prikvačene poruke",
+      "Prikvači poruku"
+    ],
+    "addReaction": [
+      "Dodaj reakciju"
+    ],
+    "edit": [
+      "Uredi"
+    ],
+    "reply": [
+      "Odgovor"
+    ],
+    "delete": [
+      "Izbriši"
+    ],
+    "memberList": [
+      "Prikaži popis članova",
+      "Sakrij popis članova"
+    ],
+    "createDm": [
+      "Nova grupna izravna poruka"
+    ],
+    "camera": [
+      "Uključi kameru"
+    ],
+    "shareScreen": [
+      "Dijeli svoj zaslon"
+    ],
+    "disconnect": [
+      "Prekini vezu"
+    ]
+  },
+  "ChannelKinds": {
+    "text": [
+      "(tekstualni kanal)"
+    ],
+    "forum": [
+      "(kanal za forum)"
+    ],
+    "announcement": [
+      "(kanal za najave)"
+    ],
+    "voice": [
+      "(glasovni kanal)"
+    ]
+  },
+  "Statuses": {
+    "online": [
+      "Na mreži",
+      "Online na mobilnom uređaju"
+    ],
+    "dnd": [
+      "Ne uznemiravaj"
+    ],
+    "idle": [
+      "U mirovanju"
+    ]
+  },
+  "Terms": {
+    "markAsRead": "Označi kao pročitano",
+    "friendsOnline": "Na mreži",
+    "friendsAll": "Svi",
+    "addFriend": "Dodaj prijatelja",
+    "friends": "Prijatelji",
+    "directMessages": "Izravne poruke",
+    "message": "Poruka",
+    "call": "Započni poziv"
+  },
+  "SettingsFields": {
+    "voice_category": "Mikrofon",
+    "voice_input_output_device_split": "Mikrofon",
+    "voice_microphone_input_select": "Mikrofon",
+    "voice_speakers_output_select": "Govornik",
+    "voice_input_output_volume_split": "Glasnoća mikrofona",
+    "voice_input_volume_setting": "Glasnoća mikrofona",
+    "voice_output_volume_setting": "Glasnoća zvučnika",
+    "voice_microphone_test_setting": "Zaustavi testiranjeProba mikrofona",
+    "voice_input_profile_category": "Ulazni profil",
+    "voice_input_profile_setting": "Ulazni profil",
+    "voice_input_sensitivity_field_set": "Ulazna osjetljivost",
+    "voice_noise_suppression_setting": "Potiskivanje šuma",
+    "voice_echo_cancellation_setting": "Poništavanje odjeka",
+    "voice_push_to_talk_setting": "Push to Talk (ograničen)",
+    "input_profile_voice_advanced_accordion": "Automatska regulacija pojačanja",
+    "voice_automatic_gain_control_setting": "Automatska regulacija pojačanja",
+    "advanced_voice_activity_processing_setting": "Napredna glasovna aktivnost",
+    "voice_switch_channel_alert_setting": "Upozorenje za promjenu glasovnog kanala",
+    "camera_category": "Uvijek prvo pregledaj video",
+    "camera_video_preview": "Testiraj video",
+    "camera_preview_preference": "Uvijek prvo pregledaj video",
+    "camera_selection_setting": "Kamera",
+    "streaming_category": "Prikaži pretpreglede streama",
+    "streaming_show_stream_previews": "Prikaži pretpreglede streama",
+    "sounds_category": "Isključi zvuk",
+    "voice_and_video_sounds_list": "Isključi zvuk",
+    "sounds_list_item_deafen": "Isključi zvuk",
+    "sounds_list_item_undeafen": "Uključi zvuk",
+    "sounds_list_item_mute": "Isključi mikrofon",
+    "sounds_list_item_unmute": "Ukini utišavanje",
+    "sounds_list_item_camera_on": "Uključi kameru",
+    "sounds_list_item_camera_off": "Isključi kameru",
+    "sounds_list_item_disconnect": "Glas isključen",
+    "sounds_list_item_ptt_start": "Uključen PTT",
+    "sounds_list_item_ptt_stop": "Isključen PTT",
+    "sounds_list_item_user_join": "Ulazak korisnika",
+    "sounds_list_item_user_leave": "Izlazak korisnika",
+    "sounds_list_item_user_moved": "Korisnik premješten",
+    "sounds_list_item_call_calling": "Odlazni poziv",
+    "sounds_list_item_stream_started": "Stream je započeo",
+    "sounds_list_item_stream_ended": "Stream je stao",
+    "sounds_list_item_stream_user_joined": "Ulazak gledatelja",
+    "sounds_list_item_stream_user_left": "Izlazak gledatelja",
+    "sounds_list_item_activity_launch": "Početak aktivnosti",
+    "sounds_list_item_activity_end": "Završetak aktivnosti",
+    "sounds_list_item_activity_user_join": "Pridruživanje korisnika aktivnosti",
+    "sounds_list_item_activity_user_left": "Napuštanje korisnika aktivnosti",
+    "sounds_list_item_reconnect": "Pozvan(a) da govori",
+    "sounds_holiday_notice": "Obavijestima",
+    "voice_and_video_sounds_related_settings": "Povezane postavke",
+    "voice_and_video_to_notification_sounds_navigator": "Obavijesti",
+    "soundboard_category": "Glasnoća zvučne ploče",
+    "soundboard_volume_setting": "Glasnoća zvučne ploče",
+    "entrance_sounds_setting": "Ulazni zvukovi",
+    "voice_and_video_diagnostics_category": "Napredno",
+    "voice_and_video_reset_all_settings": "Vrati sve postavke za glasovne i video sadržaje",
+    "language_and_time_category": "Odaberi jezik",
+    "language_select_setting": "Odaberi jezik",
+    "time_format_setting": "Format vremena"
+  },
+  "SettingsRows": {
+    "account_panel": "Račun",
+    "account_info_category": "Informacije o računu",
+    "account_password_security_category": "Lozinka i sigurnost",
+    "account_standing_category": "Status računa",
+    "account_family_center_category": "Obiteljski centar",
+    "data_and_privacy_panel": "Podaci i privatnost",
+    "messaging_permissions_panel": "Dozvole za poruke",
+    "notifications_panel": "Obavijesti",
+    "nitro_panel": "Nitro2 tjedna besplatno⏰ Imaš još samo 3",
+    "premium_guild_subscriptions_panel": "Server boost",
+    "subscriptions_panel": "Pretplate",
+    "gift_panel": "Popis darova",
+    "billing_panel": "Obračun",
+    "voice_and_video_panel": "Glas i video",
+    "appearance_panel": "Izgled",
+    "accessibility_panel": "Pristupačnost",
+    "system_panel": "Sustav",
+    "language_and_time_panel": "Jezik i vrijeme",
+    "activity_privacy_panel": "Privatnost aktivnosti",
+    "connected_apps_panel": "Povezane aplikacije",
+    "developer_panel": "Developer",
+    "logout_sidebar_item": "Odjava"
+  }
+}

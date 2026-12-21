@@ -1,0 +1,40 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net462</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <LangVersion>latest</LangVersion>
+    <IsPackable>false</IsPackable>
+    <RootNamespace>DiscordBridge.Tests</RootNamespace>
+    <NoWarn>$(NoWarn);NU1903</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.9.0" />
+    <PackageReference Include="xunit" Version="2.7.0" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.IO.Compression.FileSystem" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.5.7" />
+    <ProjectReference Include="..\..\DiscordBridge\DiscordBridge.csproj" />
+    <!-- runs outside Playnite → needs its own copies of what the plugin leaves to Playnite -->
+    <PackageReference Include="Newtonsoft.Json" Version="10.0.3" />
+    <PackageReference Include="PlayniteSDK" Version="6.14.0" />
+    <Reference Include="SQLNado"><HintPath>..\..\DiscordBridge\lib\SQLNado.dll</HintPath><Private>true</Private></Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- captured by the dashboard (Fixtures tab, harness capture verbs); tests that need a missing fixture pass with a note -->
+    <None Include="..\..\fixtures\web\*.html" Link="fixtures\web\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\fixtures\desktop\*.json" Link="fixtures\desktop\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\fixtures\expected\*.json" Link="fixtures\expected\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <!-- Tenor's search page as fetched (scripts, styles and data removed): the GIF site's script replayed offline -->
+    <None Include="..\..\fixtures\gifsite\*.html" Link="fixtures\gifsite\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\DiscordBridge\lang\labels.*.json" Link="lang\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="media\*.gif" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="media\attachments\*.webp" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\DiscordBridge\selectors.json" Link="selectors.json" CopyToOutputDirectory="PreserveNewest" />
+    <!-- en_US.xaml feeds the test resource provider (no Playnite here); every file is checked for shape and known keys -->
+    <None Include="..\..\DiscordBridge\Localization\*.xaml" Link="Localization\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

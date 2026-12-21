@@ -1,0 +1,486 @@
+{
+  "dms": [],
+  "channels": [
+    {
+      "id": "category:Xxxx Xxxxxxxx",
+      "guild": "",
+      "name": "Xxxx Xxxxxxxx",
+      "label": "Xxxx Xxxxxxxx (xxxxxxxx)",
+      "kind": "category",
+      "users": [],
+      "IsCategory": true,
+      "OpenCommand": "category.toggle:/category:Xxxx Xxxxxxxx",
+      "SelectCommand": "select.channel:category:Xxxx Xxxxxxxx",
+      "MarkReadCommand": "ch.read:/category:Xxxx Xxxxxxxx",
+      "NotifyTarget": "/category:Xxxx Xxxxxxxx"
+    },
+    {
+      "id": "1567243729037693020",
+      "guild": "1567243728408678662",
+      "name": "xxxxxxx",
+      "label": "xxxxxxx (text channel)",
+      "kind": "text",
+      "category": "category:Xxxx Xxxxxxxx",
+      "categoryName": "Xxxx Xxxxxxxx",
+      "users": [],
+      "OpenCommand": "ch.open:1567243728408678662/1567243729037693020",
+      "SelectCommand": "select.channel:1567243729037693020",
+      "MarkReadCommand": "ch.read:1567243728408678662/1567243729037693020",
+      "NotifyTarget": "1567243728408678662/1567243729037693020"
+    },
+    {
+      "id": "1567243799158194417",
+      "guild": "1567243728408678662",
+      "name": "xxxxxxx2",
+      "label": "xxxxxxx2 (text channel)",
+      "kind": "text",
+      "category": "category:Xxxx Xxxxxxxx",
+      "categoryName": "Xxxx Xxxxxxxx",
+      "users": [],
+      "OpenCommand": "ch.open:1567243728408678662/1567243799158194417",
+      "SelectCommand": "select.channel:1567243799158194417",
+      "MarkReadCommand": "ch.read:1567243728408678662/1567243799158194417",
+      "NotifyTarget": "1567243728408678662/1567243799158194417"
+    },
+    {
+      "id": "1567243904959520779",
+      "guild": "1567243728408678662",
+      "name": "xxxxx1",
+      "label": "xxxxx1 (forum channel)",
+      "kind": "forum",
+      "category": "category:Xxxx Xxxxxxxx",
+      "categoryName": "Xxxx Xxxxxxxx",
+      "users": [],
+      "IsForum": true,
+      "OpenCommand": "ch.open:1567243728408678662/1567243904959520779",
+      "SelectCommand": "select.channel:1567243904959520779",
+      "MarkReadCommand": "ch.read:1567243728408678662/1567243904959520779",
+      "NotifyTarget": "1567243728408678662/1567243904959520779"
+    },
+    {
+      "id": "1567243936936886302",
+      "guild": "1567243728408678662",
+      "name": "xxxxx2",
+      "label": "xxxxx2 (forum channel)",
+      "kind": "forum",
+      "category": "category:Xxxx Xxxxxxxx",
+      "categoryName": "Xxxx Xxxxxxxx",
+      "users": [],
+      "IsForum": true,
+      "OpenCommand": "ch.open:1567243728408678662/1567243936936886302",
+      "SelectCommand": "select.channel:1567243936936886302",
+      "MarkReadCommand": "ch.read:1567243728408678662/1567243936936886302",
+      "NotifyTarget": "1567243728408678662/1567243936936886302"
+    },
+    {
+      "id": "category:Xxxxx Xxxxxxxx",
+      "guild": "1567243728408678662",
+      "name": "Xxxxx Xxxxxxxx",
+      "label": "Xxxxx Xxxxxxxx (xxxxxxxx)",
+      "kind": "category",
+      "users": [],
+      "IsCategory": true,
+      "OpenCommand": "category.toggle:1567243728408678662/category:Xxxxx Xxxxxxxx",
+      "SelectCommand": "select.channel:category:Xxxxx Xxxxxxxx",
+      "MarkReadCommand": "ch.read:1567243728408678662/category:Xxxxx Xxxxxxxx",
+      "NotifyTarget": "1567243728408678662/category:Xxxxx Xxxxxxxx"
+    },
+    {
+      "id": "label:Xxxxxxx",
+      "guild": "1567243728408678662",
+      "name": "Xxxxxxx",
+      "label": "Xxxxxxx (voice channel)",
+      "voice": true,
+      "kind": "voice",
+      "category": "category:Xxxxx Xxxxxxxx",
+      "categoryName": "Xxxxx Xxxxxxxx",
+      "users": [],
+      "OpenCommand": "voice.join:1567243728408678662/label:Xxxxxxx",
+      "SelectCommand": "select.voice:label:Xxxxxxx",
+      "MarkReadCommand": "ch.read:1567243728408678662/label:Xxxxxxx",
+      "NotifyTarget": "1567243728408678662/label:Xxxxxxx"
+    },
+    {
+      "id": "label:xxxxx2",
+      "guild": "1567243728408678662",
+      "name": "xxxxx2",
+      "label": "xxxxx2 (voice channel)",
+      "voice": true,
+      "kind": "voice",
+      "category": "category:Xxxxx Xxxxxxxx",
+      "categoryName": "Xxxxx Xxxxxxxx",
+      "users": [],
+      "OpenCommand": "voice.join:1567243728408678662/label:xxxxx2",
+      "SelectCommand": "select.voice:label:xxxxx2",
+      "MarkReadCommand": "ch.read:1567243728408678662/label:xxxxx2",
+      "NotifyTarget": "1567243728408678662/label:xxxxx2"
+    }
+  ],
+  "messages": [
+    {
+      "id": "1567323833592061982",
+      "channel": "1567323833592061982",
+      "author": "xxxxxxxx xxxx xxx",
+      "avatar": "",
+      "text": "xxxx xxxx xxxxx",
+      "header": true,
+      "op": true,
+      "links": [],
+      "attachments": [
+        {
+          "type": "image",
+          "url": "",
+          "name": "Xxxxx"
+        }
+      ],
+      "embeds": [],
+      "stickers": [],
+      "buttons": [],
+      "reactions": [],
+      "roles": [],
+      "SelectCommand": "select.message:1567323833592061982",
+      "ReplyCommand": "compose.reply:1567323833592061982",
+      "EditCommand": "compose.edit:1567323833592061982",
+      "ReactCommand": "compose.react:1567323833592061982",
+      "PinCommand": "msg.pin:1567323833592061982",
+      "UnpinCommand": "msg.unpin:1567323833592061982",
+      "MarkUnreadCommand": "msg.unread:1567323833592061982",
+      "ForwardCommand": "compose.forward:1567323833592061982",
+      "DeleteCommand": "msg.delete:1567323833592061982",
+      "CopyCommand": "clip.copy:xxxx xxxx xxxxx",
+      "ReactorsCommand": "msg.reactors:1567323833592061982"
+    }
+  ],
+  "servers": [
+    {
+      "id": "name:Xxxxx XxXxxx",
+      "name": "Xxxxx XxXxxx",
+      "label": "Xxxxx XxXxxx",
+      "icon": "",
+      "guilds": [],
+      "OpenCommand": "guild.open:name:Xxxxx XxXxxx",
+      "SelectCommand": "select.server:name:Xxxxx XxXxxx",
+      "MarkReadCommand": "guild.read:name:Xxxxx XxXxxx",
+      "NotifyTarget": "name:Xxxxx XxXxxx"
+    },
+    {
+      "id": "name:XxxxxxxXxxxxx Xxxxxxx",
+      "name": "XxxxxxxXxxxxx Xxxxxxx",
+      "label": "XxxxxxxXxxxxx Xxxxxxx",
+      "icon": "",
+      "selected": true,
+      "guilds": [],
+      "OpenCommand": "guild.open:name:XxxxxxxXxxxxx Xxxxxxx",
+      "SelectCommand": "select.server:name:XxxxxxxXxxxxx Xxxxxxx",
+      "MarkReadCommand": "guild.read:name:XxxxxxxXxxxxx Xxxxxxx",
+      "NotifyTarget": "name:XxxxxxxXxxxxx Xxxxxxx"
+    },
+    {
+      "id": "name:Xxxx xxx Xxxxxxx",
+      "name": "Xxxx xxx Xxxxxxx",
+      "label": "Xxxx xxx Xxxxxxx",
+      "icon": "",
+      "guilds": [],
+      "OpenCommand": "guild.open:name:Xxxx xxx Xxxxxxx",
+      "SelectCommand": "select.server:name:Xxxx xxx Xxxxxxx",
+      "MarkReadCommand": "guild.read:name:Xxxx xxx Xxxxxxx",
+      "NotifyTarget": "name:Xxxx xxx Xxxxxxx"
+    },
+    {
+      "id": "name:Xxxxxxx Xxxxxxxx",
+      "name": "Xxxxxxx Xxxxxxxx",
+      "label": "Xxxxxxx Xxxxxxxx",
+      "icon": "",
+      "guilds": [],
+      "OpenCommand": "guild.open:name:Xxxxxxx Xxxxxxxx",
+      "SelectCommand": "select.server:name:Xxxxxxx Xxxxxxxx",
+      "MarkReadCommand": "guild.read:name:Xxxxxxx Xxxxxxxx",
+      "NotifyTarget": "name:Xxxxxxx Xxxxxxxx"
+    },
+    {
+      "id": "name:Xxxxx Xxxxxxx",
+      "name": "Xxxxx Xxxxxxx",
+      "label": "Xxxxx Xxxxxxx",
+      "icon": "",
+      "guilds": [],
+      "OpenCommand": "guild.open:name:Xxxxx Xxxxxxx",
+      "SelectCommand": "select.server:name:Xxxxx Xxxxxxx",
+      "MarkReadCommand": "guild.read:name:Xxxxx Xxxxxxx",
+      "NotifyTarget": "name:Xxxxx Xxxxxxx"
+    },
+    {
+      "id": "name:Xxx Xxxxxxxxxx",
+      "name": "Xxx Xxxxxxxxxx",
+      "label": "Xxx Xxxxxxxxxx",
+      "icon": "",
+      "guilds": [],
+      "OpenCommand": "guild.open:name:Xxx Xxxxxxxxxx",
+      "SelectCommand": "select.server:name:Xxx Xxxxxxxxxx",
+      "MarkReadCommand": "guild.read:name:Xxx Xxxxxxxxxx",
+      "NotifyTarget": "name:Xxx Xxxxxxxxxx"
+    },
+    {
+      "id": "name:xxx xxxx",
+      "name": "xxx xxxx",
+      "label": "xxx xxxx",
+      "icon": "",
+      "guilds": [],
+      "OpenCommand": "guild.open:name:xxx xxxx",
+      "SelectCommand": "select.server:name:xxx xxxx",
+      "MarkReadCommand": "guild.read:name:xxx xxxx",
+      "NotifyTarget": "name:xxx xxxx"
+    },
+    {
+      "id": "name:XXX",
+      "name": "XXX",
+      "label": "XXX",
+      "icon": "",
+      "guilds": [],
+      "OpenCommand": "guild.open:name:XXX",
+      "SelectCommand": "select.server:name:XXX",
+      "MarkReadCommand": "guild.read:name:XXX",
+      "NotifyTarget": "name:XXX"
+    },
+    {
+      "id": "name:Xxxxxxxx",
+      "name": "Xxxxxxxx",
+      "label": "Xxxxxxxx",
+      "icon": "",
+      "guilds": [],
+      "OpenCommand": "guild.open:name:Xxxxxxxx",
+      "SelectCommand": "select.server:name:Xxxxxxxx",
+      "MarkReadCommand": "guild.read:name:Xxxxxxxx",
+      "NotifyTarget": "name:Xxxxxxxx"
+    },
+    {
+      "id": "name:Xxx 👋😊",
+      "name": "Xxx 👋😊",
+      "label": "Xxx 👋😊",
+      "icon": "",
+      "guilds": [],
+      "OpenCommand": "guild.open:name:Xxx 👋😊",
+      "SelectCommand": "select.server:name:Xxx 👋😊",
+      "MarkReadCommand": "guild.read:name:Xxx 👋😊",
+      "NotifyTarget": "name:Xxx 👋😊"
+    },
+    {
+      "id": "name:XX5 Xxxxxxxxxx - Xxxxxxxx Xxxxx",
+      "name": "XX5 Xxxxxxxxxx - Xxxxxxxx Xxxxx",
+      "label": "XX5 Xxxxxxxxxx - Xxxxxxxx Xxxxx",
+      "icon": "",
+      "guilds": [],
+      "OpenCommand": "guild.open:name:XX5 Xxxxxxxxxx - Xxxxxxxx Xxxxx",
+      "SelectCommand": "select.server:name:XX5 Xxxxxxxxxx - Xxxxxxxx Xxxxx",
+      "MarkReadCommand": "guild.read:name:XX5 Xxxxxxxxxx - Xxxxxxxx Xxxxx",
+      "NotifyTarget": "name:XX5 Xxxxxxxxxx - Xxxxxxxx Xxxxx"
+    },
+    {
+      "id": "name:Xxxxx Xxxxx",
+      "name": "Xxxxx Xxxxx",
+      "label": "Xxxxx Xxxxx",
+      "icon": "",
+      "guilds": [],
+      "OpenCommand": "guild.open:name:Xxxxx Xxxxx",
+      "SelectCommand": "select.server:name:Xxxxx Xxxxx",
+      "MarkReadCommand": "guild.read:name:Xxxxx Xxxxx",
+      "NotifyTarget": "name:Xxxxx Xxxxx"
+    },
+    {
+      "id": "name:Xxxxxxx Xxxxxxxxx Xxx",
+      "name": "Xxxxxxx Xxxxxxxxx Xxx",
+      "label": "Xxxxxxx Xxxxxxxxx Xxx",
+      "icon": "",
+      "guilds": [],
+      "OpenCommand": "guild.open:name:Xxxxxxx Xxxxxxxxx Xxx",
+      "SelectCommand": "select.server:name:Xxxxxxx Xxxxxxxxx Xxx",
+      "MarkReadCommand": "guild.read:name:Xxxxxxx Xxxxxxxxx Xxx",
+      "NotifyTarget": "name:Xxxxxxx Xxxxxxxxx Xxx"
+    },
+    {
+      "id": "name:XxxxXxxxxx",
+      "name": "XxxxXxxxxx",
+      "label": "XxxxXxxxxx",
+      "icon": "",
+      "guilds": [],
+      "OpenCommand": "guild.open:name:XxxxXxxxxx",
+      "SelectCommand": "select.server:name:XxxxXxxxxx",
+      "MarkReadCommand": "guild.read:name:XxxxXxxxxx",
+      "NotifyTarget": "name:XxxxXxxxxx"
+    },
+    {
+      "id": "name:Xxxxxxxxxxxx",
+      "name": "Xxxxxxxxxxxx",
+      "label": "Xxxxxxxxxxxx",
+      "icon": "",
+      "guilds": [],
+      "OpenCommand": "guild.open:name:Xxxxxxxxxxxx",
+      "SelectCommand": "select.server:name:Xxxxxxxxxxxx",
+      "MarkReadCommand": "guild.read:name:Xxxxxxxxxxxx",
+      "NotifyTarget": "name:Xxxxxxxxxxxx"
+    },
+    {
+      "id": "name:Xxxxx Xxx Xxxxxxxx",
+      "name": "Xxxxx Xxx Xxxxxxxx",
+      "label": "Xxxxx Xxx Xxxxxxxx",
+      "icon": "",
+      "guilds": [],
+      "OpenCommand": "guild.open:name:Xxxxx Xxx Xxxxxxxx",
+      "SelectCommand": "select.server:name:Xxxxx Xxx Xxxxxxxx",
+      "MarkReadCommand": "guild.read:name:Xxxxx Xxx Xxxxxxxx",
+      "NotifyTarget": "name:Xxxxx Xxx Xxxxxxxx"
+    },
+    {
+      "id": "name:Xxxxxx Xxxxxx",
+      "name": "Xxxxxx Xxxxxx",
+      "label": "Xxxxxx Xxxxxx",
+      "icon": "",
+      "guilds": [],
+      "OpenCommand": "guild.open:name:Xxxxxx Xxxxxx",
+      "SelectCommand": "select.server:name:Xxxxxx Xxxxxx",
+      "MarkReadCommand": "guild.read:name:Xxxxxx Xxxxxx",
+      "NotifyTarget": "name:Xxxxxx Xxxxxx"
+    },
+    {
+      "id": "name:XxxxXxx",
+      "name": "XxxxXxx",
+      "label": "XxxxXxx",
+      "icon": "",
+      "guilds": [],
+      "OpenCommand": "guild.open:name:XxxxXxx",
+      "SelectCommand": "select.server:name:XxxxXxx",
+      "MarkReadCommand": "guild.read:name:XxxxXxx",
+      "NotifyTarget": "name:XxxxXxx"
+    },
+    {
+      "id": "name:Xxxxx",
+      "name": "Xxxxx",
+      "label": "Xxxxx",
+      "icon": "",
+      "guilds": [],
+      "OpenCommand": "guild.open:name:Xxxxx",
+      "SelectCommand": "select.server:name:Xxxxx",
+      "MarkReadCommand": "guild.read:name:Xxxxx",
+      "NotifyTarget": "name:Xxxxx"
+    }
+  ],
+  "serverbadges": [
+    {
+      "id": "name:Xxxxx XxXxxx"
+    },
+    {
+      "id": "name:XxxxxxxXxxxxx Xxxxxxx"
+    },
+    {
+      "id": "name:Xxxx xxx Xxxxxxx"
+    },
+    {
+      "id": "name:Xxxxxxx Xxxxxxxx"
+    },
+    {
+      "id": "name:Xxxxx Xxxxxxx"
+    },
+    {
+      "id": "name:Xxx Xxxxxxxxxx"
+    },
+    {
+      "id": "name:xxx xxxx"
+    },
+    {
+      "id": "name:XXX"
+    },
+    {
+      "id": "name:Xxxxxxxx"
+    },
+    {
+      "id": "name:Xxx 👋😊"
+    },
+    {
+      "id": "name:XX5 Xxxxxxxxxx - Xxxxxxxx Xxxxx"
+    },
+    {
+      "id": "name:Xxxxx Xxxxx"
+    },
+    {
+      "id": "name:Xxxxxxx Xxxxxxxxx Xxx"
+    },
+    {
+      "id": "name:XxxxXxxxxx"
+    },
+    {
+      "id": "name:Xxxxxxxxxxxx"
+    },
+    {
+      "id": "name:Xxxxx Xxx Xxxxxxxx"
+    },
+    {
+      "id": "name:Xxxxxx Xxxxxx"
+    },
+    {
+      "id": "name:XxxxXxx"
+    },
+    {
+      "id": "name:Xxxxx"
+    }
+  ],
+  "dmpills": [],
+  "friends": [],
+  "members": [],
+  "composer": {
+    "present": true,
+    "editable": true,
+    "reason": "ok",
+    "placeholder": "Xxxx x message xx \"xxxx xxxx 2\"",
+    "lang": "en-US",
+    "typing": []
+  },
+  "path": "/channels/1567243728408678662/1567243904959520779/threads/1567323833592061982",
+  "posts": [
+    {
+      "id": "label:xxxx xxxx 2",
+      "title": "xxxx xxxx 2",
+      "label": "xxxx xxxx 2xxxxxxxx xxxx xxx:xxxx xxxx xxxxx0•6x xxxXxxxxx Xxxxxxx, Xxxxxxxx 3, 2026 6:45 XX",
+      "author": "xxxxxxxx xxxx xxx",
+      "preview": "xxxx xxxx xxxxx",
+      "age": "",
+      "tags": [],
+      "OpenCommand": "post.side:/label:xxxx xxxx 2",
+      "SelectCommand": "select.post:label:xxxx xxxx 2"
+    },
+    {
+      "id": "label:xxxx xxxx 1",
+      "title": "xxxx xxxx 1",
+      "label": "xxxx xxxx 1xxxxxxxx xxxx xxx:xxxx message 10•6x xxxXxxxxx Xxxxxxx, Xxxxxxxx 3, 2026 1:28 XX",
+      "author": "xxxxxxxx xxxx xxx",
+      "preview": "xxxx message 1",
+      "age": "",
+      "tags": [],
+      "OpenCommand": "post.side:/label:xxxx xxxx 1",
+      "SelectCommand": "select.post:label:xxxx xxxx 1"
+    }
+  ],
+  "threads": [],
+  "reactors": null,
+  "voters": null,
+  "pins": [],
+  "menu": [],
+  "quickreact": {
+    "Slots": [],
+    "Recent": []
+  },
+  "voice": {
+    "speaking": [],
+    "participants": [],
+    "effects": {},
+    "videos": []
+  },
+  "videos": [],
+  "audiomenu": null,
+  "sharesources": null,
+  "uservoice": null,
+  "emojigrid": null,
+  "stickergrid": null,
+  "switcher": null,
+  "newdm": null,
+  "forward": null,
+  "soundgrid": null
+}

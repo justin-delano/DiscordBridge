@@ -1,0 +1,180 @@
+{
+  "Locale": "th",
+  "NativeName": "ไทย",
+  "Actions": {
+    "more": [
+      "เพิ่มเติม"
+    ],
+    "mute": [
+      "ปิดเสียง"
+    ],
+    "deafen": [
+      "ปิดการได้ยิน"
+    ],
+    "settings": [
+      "ตั้งค่าผู้ใช้"
+    ],
+    "joinVoice": [
+      "เริ่มการโทรด้วยเสียง"
+    ],
+    "startCall": [
+      "เริ่มการโทรด้วยเสียง"
+    ],
+    "startVideoCall": [
+      "เริ่มวิดีโอคอล"
+    ],
+    "pins": [
+      "ข้อความที่ปักหมุด",
+      "ตรึงข้อความ"
+    ],
+    "addReaction": [
+      "เพิ่มรีแอคชั่น"
+    ],
+    "edit": [
+      "แก้ไข"
+    ],
+    "reply": [
+      "ตอบกลับ"
+    ],
+    "delete": [
+      "ลบ"
+    ],
+    "memberList": [
+      "แสดงรายชื่อสมาชิก",
+      "ซ่อนรายชื่อสมาชิก"
+    ],
+    "createDm": [
+      "กลุ่ม DM ใหม่"
+    ],
+    "camera": [
+      "เปิดกล้อง"
+    ],
+    "shareScreen": [
+      "แชร์หน้าจอของคุณ"
+    ],
+    "disconnect": [
+      "ตัดการเชื่อมต่อ"
+    ]
+  },
+  "ChannelKinds": {
+    "text": [
+      "(ช่องข้อความ)"
+    ],
+    "forum": [
+      "(ช่องฟอรั่ม)"
+    ],
+    "announcement": [
+      "(ช่องประกาศ)"
+    ],
+    "voice": [
+      "(ช่องสำหรับพูด)"
+    ]
+  },
+  "Statuses": {
+    "online": [
+      "ออนไลน์",
+      "ออนไลน์ผ่านโทรศัพท์มือถือ"
+    ],
+    "dnd": [
+      "ห้ามรบกวน"
+    ],
+    "idle": [
+      "ไม่อยู่"
+    ]
+  },
+  "Terms": {
+    "markAsRead": "ทำเครื่องหมายว่าอ่านแล้ว",
+    "friendsOnline": "ออนไลน์",
+    "friendsAll": "ทั้งหมด",
+    "addFriend": "เพิ่มเพื่อน",
+    "friends": "เพื่อนของฉัน",
+    "directMessages": "ข้อความส่วนตัว",
+    "message": "ข้อความ",
+    "call": "เริ่มการโทร"
+  },
+  "SettingsFields": {
+    "voice_category": "ไมโครโฟน",
+    "voice_input_output_device_split": "ไมโครโฟน",
+    "voice_microphone_input_select": "ไมโครโฟน",
+    "voice_speakers_output_select": "ผู้พูด",
+    "voice_input_output_volume_split": "ระดับเสียงไมโครโฟน",
+    "voice_input_volume_setting": "ระดับเสียงไมโครโฟน",
+    "voice_output_volume_setting": "ระดับเสียงลำโพง",
+    "voice_microphone_test_setting": "หยุดการทดสอบการทดสอบไมค์",
+    "voice_input_profile_category": "ป้อนข้อมูลโปรไฟล์",
+    "voice_input_profile_setting": "ป้อนข้อมูลโปรไฟล์",
+    "voice_input_sensitivity_field_set": "ความไวของไมค์",
+    "voice_noise_suppression_setting": "การลดเสียงรบกวน",
+    "voice_echo_cancellation_setting": "ลดเสียงสะท้อน",
+    "voice_push_to_talk_setting": "กดเพื่อพูดคุย (จำกัด)",
+    "input_profile_voice_advanced_accordion": "ปรับระดับเสียงที่รับอัตโนมัติ",
+    "voice_automatic_gain_control_setting": "ปรับระดับเสียงที่รับอัตโนมัติ",
+    "advanced_voice_activity_processing_setting": "การตรวจจับเสียงขั้นสูง",
+    "voice_switch_channel_alert_setting": "คำเตือนการเปลี่ยนช่องสำหรับแชทด้วยเสียง",
+    "camera_category": "แสดงตัวอย่างวิดีโอเสมอ",
+    "camera_video_preview": "ทดสอบวิดีโอ",
+    "camera_preview_preference": "แสดงตัวอย่างวิดีโอเสมอ",
+    "camera_selection_setting": "กล้อง",
+    "streaming_category": "แสดงตัวอย่างสตรีม",
+    "streaming_show_stream_previews": "แสดงตัวอย่างสตรีม",
+    "sounds_category": "ปิดการได้ยิน",
+    "voice_and_video_sounds_list": "ปิดการได้ยิน",
+    "sounds_list_item_deafen": "ปิดการได้ยิน",
+    "sounds_list_item_undeafen": "เปิดการได้ยิน",
+    "sounds_list_item_mute": "ปิดเสียง",
+    "sounds_list_item_unmute": "เปิดเสียง",
+    "sounds_list_item_camera_on": "เปิดกล้อง",
+    "sounds_list_item_camera_off": "ปิดกล้อง",
+    "sounds_list_item_disconnect": "ตัดการเชื่อมต่อเสียงพูดแล้ว",
+    "sounds_list_item_ptt_start": "เปิด กด-เพื่อ-พูด",
+    "sounds_list_item_ptt_stop": "ปิด กด-เพื่อ-พูด",
+    "sounds_list_item_user_join": "ผู้ใช้เข้าร่วม",
+    "sounds_list_item_user_leave": "ผู้ใช้ออก",
+    "sounds_list_item_user_moved": "ผู้ใช้ได้ถูกย้าย",
+    "sounds_list_item_call_calling": "เสียงเรียกเข้าขาออก",
+    "sounds_list_item_stream_started": "การถ่ายทอดสดเริ่มขึ้นแล้ว",
+    "sounds_list_item_stream_ended": "การถ่ายทอดสดสิ้นสุดลงแล้ว",
+    "sounds_list_item_stream_user_joined": "ผู้ชมเข้าร่วม",
+    "sounds_list_item_stream_user_left": "ผู้ชมออก",
+    "sounds_list_item_activity_launch": "เริ่มกิจกรรม",
+    "sounds_list_item_activity_end": "สิ้นสุดกิจกรรม",
+    "sounds_list_item_activity_user_join": "ผู้ใช้เข้าร่วมกิจกรรม",
+    "sounds_list_item_activity_user_left": "ผู้ใช้ออกจากกิจกรรม",
+    "sounds_list_item_reconnect": "เชิญให้พูดแล้ว",
+    "sounds_holiday_notice": "การแจ้งเตือน",
+    "voice_and_video_sounds_related_settings": "การตั้งค่าที่เกี่ยวข้อง",
+    "voice_and_video_to_notification_sounds_navigator": "การแจ้งเตือนเปิด/ปิดเสียงสำหรับข้อความใหม่และสายเรียกเข้า",
+    "soundboard_category": "ระดับเสียงของกระดานเสียง",
+    "soundboard_volume_setting": "ระดับเสียงของกระดานเสียง",
+    "entrance_sounds_setting": "เสียงเข้าร่วม",
+    "voice_and_video_diagnostics_category": "ขั้นสูง",
+    "voice_and_video_reset_all_settings": "รีเซ็ตการตั้งค่าเสียงและวิดีโอทั้งหมด",
+    "language_and_time_category": "เลือกภาษา",
+    "language_select_setting": "เลือกภาษา",
+    "time_format_setting": "รูปแบบเวลา"
+  },
+  "SettingsRows": {
+    "account_panel": "บัญชี",
+    "account_info_category": "ข้อมูลบัญชี",
+    "account_password_security_category": "รหัสผ่านและการรักษาความปลอดภัย",
+    "account_standing_category": "สถานะบัญชี",
+    "account_family_center_category": "ศูนย์ครอบครัว",
+    "data_and_privacy_panel": "ข้อมูลและความเป็นส่วนตัว",
+    "messaging_permissions_panel": "สิทธิ์การส่งข้อความ",
+    "notifications_panel": "การแจ้งเตือน",
+    "nitro_panel": "Nitroฟรี 2 สัปดาห์⏰ เหลือเวลาอีกเพียง 3",
+    "premium_guild_subscriptions_panel": "บูสต์เซิร์ฟเวอร์",
+    "subscriptions_panel": "การสมัครสมาชิก",
+    "gift_panel": "ห้องเก็บของขวัญ",
+    "billing_panel": "การชำระเงิน",
+    "voice_and_video_panel": "เสียงและวิดีโอ",
+    "appearance_panel": "หน้าตา",
+    "accessibility_panel": "การเข้าถึง",
+    "system_panel": "ระบบ",
+    "language_and_time_panel": "ภาษาและเวลา",
+    "activity_privacy_panel": "ความเป็นส่วนตัวของกิจกรรม",
+    "connected_apps_panel": "แอปที่เชื่อมต่อแล้ว",
+    "developer_panel": "นักพัฒนา",
+    "logout_sidebar_item": "ออกจากระบบ"
+  }
+}

@@ -1,0 +1,1083 @@
+{
+  "dms": [],
+  "channels": [
+    {
+      "id": "category:Xxxx Xxxxxxxx",
+      "guild": "",
+      "name": "Xxxx Xxxxxxxx",
+      "label": "Xxxx Xxxxxxxx (xxxxxxxx)",
+      "kind": "category",
+      "users": [],
+      "IsCategory": true,
+      "OpenCommand": "category.toggle:/category:Xxxx Xxxxxxxx",
+      "SelectCommand": "select.channel:category:Xxxx Xxxxxxxx",
+      "MarkReadCommand": "ch.read:/category:Xxxx Xxxxxxxx",
+      "NotifyTarget": "/category:Xxxx Xxxxxxxx"
+    },
+    {
+      "id": "1567243729037693020",
+      "guild": "1567243728408678662",
+      "name": "xxxxxxx",
+      "label": "xxxxxxx (text channel)",
+      "kind": "text",
+      "category": "category:Xxxx Xxxxxxxx",
+      "categoryName": "Xxxx Xxxxxxxx",
+      "users": [],
+      "OpenCommand": "ch.open:1567243728408678662/1567243729037693020",
+      "SelectCommand": "select.channel:1567243729037693020",
+      "MarkReadCommand": "ch.read:1567243728408678662/1567243729037693020",
+      "NotifyTarget": "1567243728408678662/1567243729037693020"
+    },
+    {
+      "id": "1567243799158194417",
+      "guild": "1567243728408678662",
+      "name": "xxxxxxx2",
+      "label": "xxxxxxx2 (text channel)",
+      "kind": "text",
+      "category": "category:Xxxx Xxxxxxxx",
+      "categoryName": "Xxxx Xxxxxxxx",
+      "users": [],
+      "OpenCommand": "ch.open:1567243728408678662/1567243799158194417",
+      "SelectCommand": "select.channel:1567243799158194417",
+      "MarkReadCommand": "ch.read:1567243728408678662/1567243799158194417",
+      "NotifyTarget": "1567243728408678662/1567243799158194417"
+    },
+    {
+      "id": "1567243904959520779",
+      "guild": "1567243728408678662",
+      "name": "xxxxx1",
+      "label": "xxxxx1 (forum channel)",
+      "kind": "forum",
+      "category": "category:Xxxx Xxxxxxxx",
+      "categoryName": "Xxxx Xxxxxxxx",
+      "users": [],
+      "IsForum": true,
+      "OpenCommand": "ch.open:1567243728408678662/1567243904959520779",
+      "SelectCommand": "select.channel:1567243904959520779",
+      "MarkReadCommand": "ch.read:1567243728408678662/1567243904959520779",
+      "NotifyTarget": "1567243728408678662/1567243904959520779"
+    },
+    {
+      "id": "label:xxxx xxxx 2",
+      "guild": "1567243728408678662",
+      "name": "xxxx xxxx 2",
+      "label": "xxxx xxxx 2 (thread)",
+      "kind": "thread",
+      "parent": "1567243904959520779",
+      "category": "category:Xxxx Xxxxxxxx",
+      "categoryName": "Xxxx Xxxxxxxx",
+      "users": [],
+      "IsThread": true,
+      "OpenCommand": "post.open:1567243728408678662/label:xxxx xxxx 2",
+      "SelectCommand": "select.channel:label:xxxx xxxx 2",
+      "MarkReadCommand": "ch.read:1567243728408678662/label:xxxx xxxx 2",
+      "NotifyTarget": "1567243728408678662/label:xxxx xxxx 2"
+    },
+    {
+      "id": "label:xxxx xxxx 1",
+      "guild": "1567243728408678662",
+      "name": "xxxx xxxx 1",
+      "label": "xxxx xxxx 1 (thread)",
+      "kind": "thread",
+      "parent": "1567243904959520779",
+      "category": "category:Xxxx Xxxxxxxx",
+      "categoryName": "Xxxx Xxxxxxxx",
+      "users": [],
+      "IsThread": true,
+      "OpenCommand": "post.open:1567243728408678662/label:xxxx xxxx 1",
+      "SelectCommand": "select.channel:label:xxxx xxxx 1",
+      "MarkReadCommand": "ch.read:1567243728408678662/label:xxxx xxxx 1",
+      "NotifyTarget": "1567243728408678662/label:xxxx xxxx 1"
+    },
+    {
+      "id": "1567243936936886302",
+      "guild": "1567243728408678662",
+      "name": "xxxxx2",
+      "label": "xxxxx2 (forum channel)",
+      "kind": "forum",
+      "category": "category:Xxxx Xxxxxxxx",
+      "categoryName": "Xxxx Xxxxxxxx",
+      "users": [],
+      "IsForum": true,
+      "OpenCommand": "ch.open:1567243728408678662/1567243936936886302",
+      "SelectCommand": "select.channel:1567243936936886302",
+      "MarkReadCommand": "ch.read:1567243728408678662/1567243936936886302",
+      "NotifyTarget": "1567243728408678662/1567243936936886302"
+    },
+    {
+      "id": "category:Xxxxx Xxxxxxxx",
+      "guild": "1567243728408678662",
+      "name": "Xxxxx Xxxxxxxx",
+      "label": "Xxxxx Xxxxxxxx (xxxxxxxx)",
+      "kind": "category",
+      "users": [],
+      "IsCategory": true,
+      "OpenCommand": "category.toggle:1567243728408678662/category:Xxxxx Xxxxxxxx",
+      "SelectCommand": "select.channel:category:Xxxxx Xxxxxxxx",
+      "MarkReadCommand": "ch.read:1567243728408678662/category:Xxxxx Xxxxxxxx",
+      "NotifyTarget": "1567243728408678662/category:Xxxxx Xxxxxxxx"
+    },
+    {
+      "id": "label:Xxxxxxx",
+      "guild": "1567243728408678662",
+      "name": "Xxxxxxx",
+      "label": "Xxxxxxx (voice channel)",
+      "voice": true,
+      "kind": "voice",
+      "category": "category:Xxxxx Xxxxxxxx",
+      "categoryName": "Xxxxx Xxxxxxxx",
+      "users": [],
+      "OpenCommand": "voice.join:1567243728408678662/label:Xxxxxxx",
+      "SelectCommand": "select.voice:label:Xxxxxxx",
+      "MarkReadCommand": "ch.read:1567243728408678662/label:Xxxxxxx",
+      "NotifyTarget": "1567243728408678662/label:Xxxxxxx"
+    },
+    {
+      "id": "label:xxxxx2",
+      "guild": "1567243728408678662",
+      "name": "xxxxx2",
+      "label": "xxxxx2 (voice channel)",
+      "voice": true,
+      "kind": "voice",
+      "category": "category:Xxxxx Xxxxxxxx",
+      "categoryName": "Xxxxx Xxxxxxxx",
+      "users": [],
+      "OpenCommand": "voice.join:1567243728408678662/label:xxxxx2",
+      "SelectCommand": "select.voice:label:xxxxx2",
+      "MarkReadCommand": "ch.read:1567243728408678662/label:xxxxx2",
+      "NotifyTarget": "1567243728408678662/label:xxxxx2"
+    }
+  ],
+  "messages": [
+    {
+      "id": "1567244202343932076",
+      "channel": "1567243729037693020",
+      "author": "",
+      "avatar": "",
+      "text": "Xxxx xxx'xx xxxx, xxx2.",
+      "system": true,
+      "systemInfo": {
+        "kind": "Other",
+        "people": [],
+        "participants": []
+      },
+      "links": [],
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "buttons": [],
+      "reactions": [],
+      "roles": [],
+      "SelectCommand": "select.message:1567244202343932076",
+      "ReplyCommand": "compose.reply:1567244202343932076",
+      "EditCommand": "compose.edit:1567244202343932076",
+      "ReactCommand": "compose.react:1567244202343932076",
+      "PinCommand": "msg.pin:1567244202343932076",
+      "UnpinCommand": "msg.unpin:1567244202343932076",
+      "MarkUnreadCommand": "msg.unread:1567244202343932076",
+      "ForwardCommand": "compose.forward:1567244202343932076",
+      "DeleteCommand": "msg.delete:1567244202343932076",
+      "CopyCommand": "clip.copy:Xxxx xxx'xx xxxx, xxx2.",
+      "ReactorsCommand": "msg.reactors:1567244202343932076"
+    },
+    {
+      "id": "1567244239933411510",
+      "channel": "1567243729037693020",
+      "author": "xxxxxxxx xxxx xxx",
+      "avatar": "",
+      "text": "",
+      "header": true,
+      "links": [],
+      "attachments": [],
+      "embeds": [],
+      "stickers": [
+        {
+          "name": "Xxx",
+          "usable": true
+        }
+      ],
+      "buttons": [],
+      "reactions": [],
+      "replyId": "1567244202343932076",
+      "roles": [],
+      "SelectCommand": "select.message:1567244239933411510",
+      "ReplyCommand": "compose.reply:1567244239933411510",
+      "EditCommand": "compose.edit:1567244239933411510",
+      "ReactCommand": "compose.react:1567244239933411510",
+      "PinCommand": "msg.pin:1567244239933411510",
+      "UnpinCommand": "msg.unpin:1567244239933411510",
+      "MarkUnreadCommand": "msg.unread:1567244239933411510",
+      "ForwardCommand": "compose.forward:1567244239933411510",
+      "DeleteCommand": "msg.delete:1567244239933411510",
+      "CopyCommand": "clip.copy:",
+      "ReactorsCommand": "msg.reactors:1567244239933411510",
+      "JumpCommand": "msgs.jump:1567244202343932076"
+    },
+    {
+      "id": "1567244634609033217",
+      "channel": "1567243729037693020",
+      "author": "xxxxxxxx xxxx xxx",
+      "avatar": "",
+      "text": "",
+      "header": true,
+      "links": [],
+      "attachments": [],
+      "embeds": [],
+      "stickers": [
+        {
+          "name": "Xxx",
+          "usable": true
+        }
+      ],
+      "buttons": [],
+      "reactions": [],
+      "replyId": "1567244202343932076",
+      "roles": [],
+      "SelectCommand": "select.message:1567244634609033217",
+      "ReplyCommand": "compose.reply:1567244634609033217",
+      "EditCommand": "compose.edit:1567244634609033217",
+      "ReactCommand": "compose.react:1567244634609033217",
+      "PinCommand": "msg.pin:1567244634609033217",
+      "UnpinCommand": "msg.unpin:1567244634609033217",
+      "MarkUnreadCommand": "msg.unread:1567244634609033217",
+      "ForwardCommand": "compose.forward:1567244634609033217",
+      "DeleteCommand": "msg.delete:1567244634609033217",
+      "CopyCommand": "clip.copy:",
+      "ReactorsCommand": "msg.reactors:1567244634609033217",
+      "JumpCommand": "msgs.jump:1567244202343932076"
+    },
+    {
+      "id": "1567246060252831876",
+      "channel": "1567243729037693020",
+      "author": "xxxxxxxx xxxx xxx",
+      "avatar": "",
+      "text": "xxxx",
+      "links": [],
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "buttons": [],
+      "reactions": [],
+      "roles": [],
+      "SelectCommand": "select.message:1567246060252831876",
+      "ReplyCommand": "compose.reply:1567246060252831876",
+      "EditCommand": "compose.edit:1567246060252831876",
+      "ReactCommand": "compose.react:1567246060252831876",
+      "PinCommand": "msg.pin:1567246060252831876",
+      "UnpinCommand": "msg.unpin:1567246060252831876",
+      "MarkUnreadCommand": "msg.unread:1567246060252831876",
+      "ForwardCommand": "compose.forward:1567246060252831876",
+      "DeleteCommand": "msg.delete:1567246060252831876",
+      "CopyCommand": "clip.copy:xxxx",
+      "ReactorsCommand": "msg.reactors:1567246060252831876"
+    },
+    {
+      "id": "1567259956770512907",
+      "channel": "1567243729037693020",
+      "author": "xxx2",
+      "avatar": "",
+      "text": "xxxx xxxxxx xxxxx xxxxxx xxxx  [xxxxxxx-xxxx x1] xxxxxxxxxx\nxxxxxxx\nxxxx xxx\nxxxx xxx\nxxxxx\nxxxxx",
+      "formats": [
+        {
+          "len": 4,
+          "kind": "b"
+        },
+        {
+          "at": 5,
+          "len": 6,
+          "kind": "i"
+        },
+        {
+          "at": 18,
+          "len": 6,
+          "kind": "s"
+        },
+        {
+          "at": 25,
+          "len": 4,
+          "kind": "code"
+        },
+        {
+          "at": 30,
+          "kind": "spoiler"
+        },
+        {
+          "at": 60,
+          "len": 7,
+          "kind": "h",
+          "n": 1
+        },
+        {
+          "at": 68,
+          "len": 8,
+          "kind": "li",
+          "depth": 1
+        },
+        {
+          "at": 77,
+          "len": 8,
+          "kind": "li",
+          "depth": 1
+        }
+      ],
+      "header": true,
+      "links": [],
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "buttons": [],
+      "reactions": [],
+      "roles": [],
+      "SelectCommand": "select.message:1567259956770512907",
+      "ReplyCommand": "compose.reply:1567259956770512907",
+      "EditCommand": "compose.edit:1567259956770512907",
+      "ReactCommand": "compose.react:1567259956770512907",
+      "PinCommand": "msg.pin:1567259956770512907",
+      "UnpinCommand": "msg.unpin:1567259956770512907",
+      "MarkUnreadCommand": "msg.unread:1567259956770512907",
+      "ForwardCommand": "compose.forward:1567259956770512907",
+      "DeleteCommand": "msg.delete:1567259956770512907",
+      "CopyCommand": "clip.copy:xxxx xxxxxx xxxxx xxxxxx xxxx  [xxxxxxx-xxxx x1] xxxxxxxxxx\nxxxxxxx\nxxxx xxx\nxxxx xxx\nxxxxx\nxxxxx",
+      "ReactorsCommand": "msg.reactors:1567259956770512907"
+    },
+    {
+      "id": "1567259958259613697",
+      "channel": "1567243729037693020",
+      "author": "xxx2",
+      "avatar": "",
+      "text": "xxx x = 1;\n[xxxxxxx-xxxx x1] xxxxxxxxx",
+      "formats": [
+        {
+          "len": 10,
+          "kind": "pre",
+          "lang": "language-c-sharp"
+        }
+      ],
+      "links": [],
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "buttons": [],
+      "reactions": [],
+      "roles": [],
+      "SelectCommand": "select.message:1567259958259613697",
+      "ReplyCommand": "compose.reply:1567259958259613697",
+      "EditCommand": "compose.edit:1567259958259613697",
+      "ReactCommand": "compose.react:1567259958259613697",
+      "PinCommand": "msg.pin:1567259958259613697",
+      "UnpinCommand": "msg.unpin:1567259958259613697",
+      "MarkUnreadCommand": "msg.unread:1567259958259613697",
+      "ForwardCommand": "compose.forward:1567259958259613697",
+      "DeleteCommand": "msg.delete:1567259958259613697",
+      "CopyCommand": "clip.copy:xxx x = 1;\n[xxxxxxx-xxxx x1] xxxxxxxxx",
+      "ReactorsCommand": "msg.reactors:1567259958259613697"
+    },
+    {
+      "id": "1567259961380311070",
+      "channel": "1567243729037693020",
+      "author": "xxx2",
+      "avatar": "",
+      "text": "[xxxxxxx-xxxx x1] xxxxx https://example.invalid/anon xxx #xxxxxxx2",
+      "links": [
+        {
+          "text": "https://example.invalid/anon",
+          "url": "https://example.invalid/anon"
+        },
+        {
+          "text": "#xxxxxxx2",
+          "mention": 0
+        }
+      ],
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "buttons": [],
+      "reactions": [],
+      "roles": [],
+      "SelectCommand": "select.message:1567259961380311070",
+      "ReplyCommand": "compose.reply:1567259961380311070",
+      "EditCommand": "compose.edit:1567259961380311070",
+      "ReactCommand": "compose.react:1567259961380311070",
+      "PinCommand": "msg.pin:1567259961380311070",
+      "UnpinCommand": "msg.unpin:1567259961380311070",
+      "MarkUnreadCommand": "msg.unread:1567259961380311070",
+      "ForwardCommand": "compose.forward:1567259961380311070",
+      "DeleteCommand": "msg.delete:1567259961380311070",
+      "CopyCommand": "clip.copy:[xxxxxxx-xxxx x1] xxxxx https://example.invalid/anon xxx #xxxxxxx2",
+      "ReactorsCommand": "msg.reactors:1567259961380311070"
+    },
+    {
+      "id": "1567259967856054426",
+      "channel": "1567243729037693020",
+      "author": "xxx2",
+      "avatar": "",
+      "text": "[xxxxxxx-xxxx x1] xxxxxxx @xxx2 #xxxxxxx2",
+      "links": [
+        {
+          "text": "#xxxxxxx2",
+          "mention": 0
+        }
+      ],
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "buttons": [],
+      "reactions": [],
+      "roles": [
+        {
+          "text": "@xxx2",
+          "color": "",
+          "user": true
+        }
+      ],
+      "SelectCommand": "select.message:1567259967856054426",
+      "ReplyCommand": "compose.reply:1567259967856054426",
+      "EditCommand": "compose.edit:1567259967856054426",
+      "ReactCommand": "compose.react:1567259967856054426",
+      "PinCommand": "msg.pin:1567259967856054426",
+      "UnpinCommand": "msg.unpin:1567259967856054426",
+      "MarkUnreadCommand": "msg.unread:1567259967856054426",
+      "ForwardCommand": "compose.forward:1567259967856054426",
+      "DeleteCommand": "msg.delete:1567259967856054426",
+      "CopyCommand": "clip.copy:[xxxxxxx-xxxx x1] xxxxxxx @xxx2 #xxxxxxx2",
+      "ReactorsCommand": "msg.reactors:1567259967856054426"
+    },
+    {
+      "id": "1567259969722519584",
+      "channel": "1567243729037693020",
+      "author": "xxx2",
+      "avatar": "",
+      "text": "[xxxxxxx-xxxx x1] xxxxxxx",
+      "links": [],
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "buttons": [],
+      "reactions": [
+        {
+          "emoji": "👍",
+          "count": 1
+        },
+        {
+          "emoji": "🎉",
+          "count": 1
+        }
+      ],
+      "roles": [],
+      "SelectCommand": "select.message:1567259969722519584",
+      "ReplyCommand": "compose.reply:1567259969722519584",
+      "EditCommand": "compose.edit:1567259969722519584",
+      "ReactCommand": "compose.react:1567259969722519584",
+      "PinCommand": "msg.pin:1567259969722519584",
+      "UnpinCommand": "msg.unpin:1567259969722519584",
+      "MarkUnreadCommand": "msg.unread:1567259969722519584",
+      "ForwardCommand": "compose.forward:1567259969722519584",
+      "DeleteCommand": "msg.delete:1567259969722519584",
+      "CopyCommand": "clip.copy:[xxxxxxx-xxxx x1] xxxxxxx",
+      "ReactorsCommand": "msg.reactors:1567259969722519584"
+    },
+    {
+      "id": "1567259994716508372",
+      "channel": "1567243729037693020",
+      "author": "xxx2",
+      "avatar": "",
+      "text": "[xxxxxxx-xxxx x1] xxxxxx",
+      "links": [],
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "buttons": [],
+      "reactions": [],
+      "roles": [],
+      "SelectCommand": "select.message:1567259994716508372",
+      "ReplyCommand": "compose.reply:1567259994716508372",
+      "EditCommand": "compose.edit:1567259994716508372",
+      "ReactCommand": "compose.react:1567259994716508372",
+      "PinCommand": "msg.pin:1567259994716508372",
+      "UnpinCommand": "msg.unpin:1567259994716508372",
+      "MarkUnreadCommand": "msg.unread:1567259994716508372",
+      "ForwardCommand": "compose.forward:1567259994716508372",
+      "DeleteCommand": "msg.delete:1567259994716508372",
+      "CopyCommand": "clip.copy:[xxxxxxx-xxxx x1] xxxxxx",
+      "ReactorsCommand": "msg.reactors:1567259994716508372"
+    },
+    {
+      "id": "1567260025397846026",
+      "channel": "1567243729037693020",
+      "author": "xxx2",
+      "avatar": "",
+      "text": "[xxxxxxx-xxxx x1] xxxx",
+      "edited": true,
+      "links": [],
+      "attachments": [
+        {
+          "type": "image",
+          "url": "",
+          "name": "Xxxxx"
+        }
+      ],
+      "embeds": [],
+      "stickers": [],
+      "buttons": [],
+      "reactions": [],
+      "roles": [],
+      "SelectCommand": "select.message:1567260025397846026",
+      "ReplyCommand": "compose.reply:1567260025397846026",
+      "EditCommand": "compose.edit:1567260025397846026",
+      "ReactCommand": "compose.react:1567260025397846026",
+      "PinCommand": "msg.pin:1567260025397846026",
+      "UnpinCommand": "msg.unpin:1567260025397846026",
+      "MarkUnreadCommand": "msg.unread:1567260025397846026",
+      "ForwardCommand": "compose.forward:1567260025397846026",
+      "DeleteCommand": "msg.delete:1567260025397846026",
+      "CopyCommand": "clip.copy:[xxxxxxx-xxxx x1] xxxx",
+      "ReactorsCommand": "msg.reactors:1567260025397846026"
+    },
+    {
+      "id": "1567260584532123763",
+      "channel": "1567243729037693020",
+      "author": "xxx2",
+      "avatar": "",
+      "text": "[xxxxxxx-xxxx x1] reply",
+      "header": true,
+      "links": [],
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "buttons": [],
+      "reactions": [],
+      "replyTo": "xxx2: xxxx xxxxxx xxxxx xxxxxx xxxx Xxxxxxx [xxxxxxx-xxxx x1] xxxxxxxxxx xxxxxxx ,•xxxx xxx ,•xxxx xxx ,> xxxxx > -# xxxxx",
+      "replyId": "1567259956770512907",
+      "roles": [],
+      "SelectCommand": "select.message:1567260584532123763",
+      "ReplyCommand": "compose.reply:1567260584532123763",
+      "EditCommand": "compose.edit:1567260584532123763",
+      "ReactCommand": "compose.react:1567260584532123763",
+      "PinCommand": "msg.pin:1567260584532123763",
+      "UnpinCommand": "msg.unpin:1567260584532123763",
+      "MarkUnreadCommand": "msg.unread:1567260584532123763",
+      "ForwardCommand": "compose.forward:1567260584532123763",
+      "DeleteCommand": "msg.delete:1567260584532123763",
+      "CopyCommand": "clip.copy:[xxxxxxx-xxxx x1] reply",
+      "ReactorsCommand": "msg.reactors:1567260584532123763",
+      "JumpCommand": "msgs.jump:1567259956770512907"
+    },
+    {
+      "id": "1567260594657300602",
+      "channel": "1567243729037693020",
+      "author": "xxx2",
+      "avatar": "",
+      "text": "xxxx xxxxxx xxxxx xxxxxx xxxx  [xxxxxxx-xxxx x1] xxxxxxxxxx\nxxxxxxx\nxxxx xxx\nxxxx xxx\nxxxxx\nxxxxx",
+      "formats": [
+        {
+          "len": 4,
+          "kind": "b"
+        },
+        {
+          "at": 5,
+          "len": 6,
+          "kind": "i"
+        },
+        {
+          "at": 18,
+          "len": 6,
+          "kind": "s"
+        },
+        {
+          "at": 25,
+          "len": 4,
+          "kind": "code"
+        },
+        {
+          "at": 30,
+          "kind": "spoiler"
+        },
+        {
+          "at": 60,
+          "len": 7,
+          "kind": "h",
+          "n": 1
+        },
+        {
+          "at": 68,
+          "len": 8,
+          "kind": "li",
+          "depth": 1
+        },
+        {
+          "at": 77,
+          "len": 8,
+          "kind": "li",
+          "depth": 1
+        }
+      ],
+      "links": [],
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "buttons": [],
+      "reactions": [],
+      "forwarded": true,
+      "roles": [],
+      "SelectCommand": "select.message:1567260594657300602",
+      "ReplyCommand": "compose.reply:1567260594657300602",
+      "EditCommand": "compose.edit:1567260594657300602",
+      "ReactCommand": "compose.react:1567260594657300602",
+      "PinCommand": "msg.pin:1567260594657300602",
+      "UnpinCommand": "msg.unpin:1567260594657300602",
+      "MarkUnreadCommand": "msg.unread:1567260594657300602",
+      "ForwardCommand": "compose.forward:1567260594657300602",
+      "DeleteCommand": "msg.delete:1567260594657300602",
+      "CopyCommand": "clip.copy:xxxx xxxxxx xxxxx xxxxxx xxxx  [xxxxxxx-xxxx x1] xxxxxxxxxx\nxxxxxxx\nxxxx xxx\nxxxx xxx\nxxxxx\nxxxxx",
+      "ReactorsCommand": "msg.reactors:1567260594657300602"
+    },
+    {
+      "id": "1567324072583499928",
+      "channel": "1567243729037693020",
+      "author": "xxxxxxxx xxxx xxx",
+      "avatar": "",
+      "text": "@xxxxxxx",
+      "header": true,
+      "links": [],
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "buttons": [],
+      "reactions": [],
+      "roles": [
+        {
+          "text": "@xxxxxxx",
+          "color": ""
+        }
+      ],
+      "SelectCommand": "select.message:1567324072583499928",
+      "ReplyCommand": "compose.reply:1567324072583499928",
+      "EditCommand": "compose.edit:1567324072583499928",
+      "ReactCommand": "compose.react:1567324072583499928",
+      "PinCommand": "msg.pin:1567324072583499928",
+      "UnpinCommand": "msg.unpin:1567324072583499928",
+      "MarkUnreadCommand": "msg.unread:1567324072583499928",
+      "ForwardCommand": "compose.forward:1567324072583499928",
+      "DeleteCommand": "msg.delete:1567324072583499928",
+      "CopyCommand": "clip.copy:@xxxxxxx",
+      "ReactorsCommand": "msg.reactors:1567324072583499928"
+    },
+    {
+      "id": "1567351045695209505",
+      "channel": "1567243729037693020",
+      "author": "xxx2",
+      "avatar": "",
+      "text": "[xxxxxxx-xxxx x1] xxxxx :XXX_9446: 😀",
+      "header": true,
+      "links": [],
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "buttons": [],
+      "reactions": [],
+      "roles": [],
+      "SelectCommand": "select.message:1567351045695209505",
+      "ReplyCommand": "compose.reply:1567351045695209505",
+      "EditCommand": "compose.edit:1567351045695209505",
+      "ReactCommand": "compose.react:1567351045695209505",
+      "PinCommand": "msg.pin:1567351045695209505",
+      "UnpinCommand": "msg.unpin:1567351045695209505",
+      "MarkUnreadCommand": "msg.unread:1567351045695209505",
+      "ForwardCommand": "compose.forward:1567351045695209505",
+      "DeleteCommand": "msg.delete:1567351045695209505",
+      "CopyCommand": "clip.copy:[xxxxxxx-xxxx x1] xxxxx :XXX_9446: 😀",
+      "ReactorsCommand": "msg.reactors:1567351045695209505"
+    },
+    {
+      "id": "1567355115281719327",
+      "channel": "1567243729037693020",
+      "author": "xxxxxxxx xxxx xxx",
+      "avatar": "",
+      "text": "",
+      "header": true,
+      "links": [],
+      "attachments": [],
+      "embeds": [],
+      "stickers": [
+        {
+          "name": "xxxxx",
+          "usable": true
+        }
+      ],
+      "buttons": [],
+      "reactions": [],
+      "roles": [],
+      "SelectCommand": "select.message:1567355115281719327",
+      "ReplyCommand": "compose.reply:1567355115281719327",
+      "EditCommand": "compose.edit:1567355115281719327",
+      "ReactCommand": "compose.react:1567355115281719327",
+      "PinCommand": "msg.pin:1567355115281719327",
+      "UnpinCommand": "msg.unpin:1567355115281719327",
+      "MarkUnreadCommand": "msg.unread:1567355115281719327",
+      "ForwardCommand": "compose.forward:1567355115281719327",
+      "DeleteCommand": "msg.delete:1567355115281719327",
+      "CopyCommand": "clip.copy:",
+      "ReactorsCommand": "msg.reactors:1567355115281719327"
+    }
+  ],
+  "servers": [
+    {
+      "id": "name:XxxxxxxXxxxxx Xxxxxxx",
+      "name": "XxxxxxxXxxxxx Xxxxxxx",
+      "label": "XxxxxxxXxxxxx Xxxxxxx",
+      "icon": "",
+      "selected": true,
+      "guilds": [],
+      "OpenCommand": "guild.open:name:XxxxxxxXxxxxx Xxxxxxx",
+      "SelectCommand": "select.server:name:XxxxxxxXxxxxx Xxxxxxx",
+      "MarkReadCommand": "guild.read:name:XxxxxxxXxxxxx Xxxxxxx",
+      "NotifyTarget": "name:XxxxxxxXxxxxx Xxxxxxx"
+    },
+    {
+      "id": "name:Xxxxxxx Xxxxxxxx",
+      "name": "Xxxxxxx Xxxxxxxx",
+      "label": "Xxxxxxx Xxxxxxxx",
+      "icon": "",
+      "guilds": [],
+      "OpenCommand": "guild.open:name:Xxxxxxx Xxxxxxxx",
+      "SelectCommand": "select.server:name:Xxxxxxx Xxxxxxxx",
+      "MarkReadCommand": "guild.read:name:Xxxxxxx Xxxxxxxx",
+      "NotifyTarget": "name:Xxxxxxx Xxxxxxxx"
+    },
+    {
+      "id": "name:Xxxxx Xxxxxxx",
+      "name": "Xxxxx Xxxxxxx",
+      "label": "Xxxxx Xxxxxxx",
+      "icon": "",
+      "guilds": [],
+      "OpenCommand": "guild.open:name:Xxxxx Xxxxxxx",
+      "SelectCommand": "select.server:name:Xxxxx Xxxxxxx",
+      "MarkReadCommand": "guild.read:name:Xxxxx Xxxxxxx",
+      "NotifyTarget": "name:Xxxxx Xxxxxxx"
+    },
+    {
+      "id": "name:Xxx Xxxxxxxxxx",
+      "name": "Xxx Xxxxxxxxxx",
+      "label": "Xxx Xxxxxxxxxx",
+      "icon": "",
+      "guilds": [],
+      "OpenCommand": "guild.open:name:Xxx Xxxxxxxxxx",
+      "SelectCommand": "select.server:name:Xxx Xxxxxxxxxx",
+      "MarkReadCommand": "guild.read:name:Xxx Xxxxxxxxxx",
+      "NotifyTarget": "name:Xxx Xxxxxxxxxx"
+    },
+    {
+      "id": "name:xxx xxxx",
+      "name": "xxx xxxx",
+      "label": "xxx xxxx",
+      "icon": "",
+      "guilds": [],
+      "OpenCommand": "guild.open:name:xxx xxxx",
+      "SelectCommand": "select.server:name:xxx xxxx",
+      "MarkReadCommand": "guild.read:name:xxx xxxx",
+      "NotifyTarget": "name:xxx xxxx"
+    },
+    {
+      "id": "name:XXX",
+      "name": "XXX",
+      "label": "XXX",
+      "icon": "",
+      "guilds": [],
+      "OpenCommand": "guild.open:name:XXX",
+      "SelectCommand": "select.server:name:XXX",
+      "MarkReadCommand": "guild.read:name:XXX",
+      "NotifyTarget": "name:XXX"
+    },
+    {
+      "id": "name:Xxxxxxxx",
+      "name": "Xxxxxxxx",
+      "label": "Xxxxxxxx",
+      "icon": "",
+      "guilds": [],
+      "OpenCommand": "guild.open:name:Xxxxxxxx",
+      "SelectCommand": "select.server:name:Xxxxxxxx",
+      "MarkReadCommand": "guild.read:name:Xxxxxxxx",
+      "NotifyTarget": "name:Xxxxxxxx"
+    },
+    {
+      "id": "name:Xxx 👋😊",
+      "name": "Xxx 👋😊",
+      "label": "Xxx 👋😊",
+      "icon": "",
+      "guilds": [],
+      "OpenCommand": "guild.open:name:Xxx 👋😊",
+      "SelectCommand": "select.server:name:Xxx 👋😊",
+      "MarkReadCommand": "guild.read:name:Xxx 👋😊",
+      "NotifyTarget": "name:Xxx 👋😊"
+    },
+    {
+      "id": "name:XX5 Xxxxxxxxxx - Xxxxxxxx Xxxxx",
+      "name": "XX5 Xxxxxxxxxx - Xxxxxxxx Xxxxx",
+      "label": "XX5 Xxxxxxxxxx - Xxxxxxxx Xxxxx",
+      "icon": "",
+      "guilds": [],
+      "OpenCommand": "guild.open:name:XX5 Xxxxxxxxxx - Xxxxxxxx Xxxxx",
+      "SelectCommand": "select.server:name:XX5 Xxxxxxxxxx - Xxxxxxxx Xxxxx",
+      "MarkReadCommand": "guild.read:name:XX5 Xxxxxxxxxx - Xxxxxxxx Xxxxx",
+      "NotifyTarget": "name:XX5 Xxxxxxxxxx - Xxxxxxxx Xxxxx"
+    },
+    {
+      "id": "name:Xxxxx Xxxxx",
+      "name": "Xxxxx Xxxxx",
+      "label": "Xxxxx Xxxxx",
+      "icon": "",
+      "guilds": [],
+      "OpenCommand": "guild.open:name:Xxxxx Xxxxx",
+      "SelectCommand": "select.server:name:Xxxxx Xxxxx",
+      "MarkReadCommand": "guild.read:name:Xxxxx Xxxxx",
+      "NotifyTarget": "name:Xxxxx Xxxxx"
+    },
+    {
+      "id": "name:Xxxxxxx Xxxxxxxxx Xxx",
+      "name": "Xxxxxxx Xxxxxxxxx Xxx",
+      "label": "Xxxxxxx Xxxxxxxxx Xxx",
+      "icon": "",
+      "guilds": [],
+      "OpenCommand": "guild.open:name:Xxxxxxx Xxxxxxxxx Xxx",
+      "SelectCommand": "select.server:name:Xxxxxxx Xxxxxxxxx Xxx",
+      "MarkReadCommand": "guild.read:name:Xxxxxxx Xxxxxxxxx Xxx",
+      "NotifyTarget": "name:Xxxxxxx Xxxxxxxxx Xxx"
+    },
+    {
+      "id": "name:XxxxXxxxxx",
+      "name": "XxxxXxxxxx",
+      "label": "XxxxXxxxxx",
+      "icon": "",
+      "guilds": [],
+      "OpenCommand": "guild.open:name:XxxxXxxxxx",
+      "SelectCommand": "select.server:name:XxxxXxxxxx",
+      "MarkReadCommand": "guild.read:name:XxxxXxxxxx",
+      "NotifyTarget": "name:XxxxXxxxxx"
+    },
+    {
+      "id": "name:Xxxxxxxxxxxx",
+      "name": "Xxxxxxxxxxxx",
+      "label": "Xxxxxxxxxxxx",
+      "icon": "",
+      "guilds": [],
+      "OpenCommand": "guild.open:name:Xxxxxxxxxxxx",
+      "SelectCommand": "select.server:name:Xxxxxxxxxxxx",
+      "MarkReadCommand": "guild.read:name:Xxxxxxxxxxxx",
+      "NotifyTarget": "name:Xxxxxxxxxxxx"
+    },
+    {
+      "id": "name:Xxxxx Xxx Xxxxxxxx",
+      "name": "Xxxxx Xxx Xxxxxxxx",
+      "label": "Xxxxx Xxx Xxxxxxxx",
+      "icon": "",
+      "guilds": [],
+      "OpenCommand": "guild.open:name:Xxxxx Xxx Xxxxxxxx",
+      "SelectCommand": "select.server:name:Xxxxx Xxx Xxxxxxxx",
+      "MarkReadCommand": "guild.read:name:Xxxxx Xxx Xxxxxxxx",
+      "NotifyTarget": "name:Xxxxx Xxx Xxxxxxxx"
+    },
+    {
+      "id": "name:Xxxxxx Xxxxxx",
+      "name": "Xxxxxx Xxxxxx",
+      "label": "Xxxxxx Xxxxxx",
+      "icon": "",
+      "guilds": [],
+      "OpenCommand": "guild.open:name:Xxxxxx Xxxxxx",
+      "SelectCommand": "select.server:name:Xxxxxx Xxxxxx",
+      "MarkReadCommand": "guild.read:name:Xxxxxx Xxxxxx",
+      "NotifyTarget": "name:Xxxxxx Xxxxxx"
+    },
+    {
+      "id": "name:XxxxXxx",
+      "name": "XxxxXxx",
+      "label": "XxxxXxx",
+      "icon": "",
+      "guilds": [],
+      "OpenCommand": "guild.open:name:XxxxXxx",
+      "SelectCommand": "select.server:name:XxxxXxx",
+      "MarkReadCommand": "guild.read:name:XxxxXxx",
+      "NotifyTarget": "name:XxxxXxx"
+    },
+    {
+      "id": "name:All'x Xxxx Xx Xxxx xxx Xxxxxxxxx",
+      "name": "All'x Xxxx Xx Xxxx xxx Xxxxxxxxx",
+      "label": "All'x Xxxx Xx Xxxx xxx Xxxxxxxxx",
+      "icon": "",
+      "guilds": [],
+      "OpenCommand": "guild.open:name:All'x Xxxx Xx Xxxx xxx Xxxxxxxxx",
+      "SelectCommand": "select.server:name:All'x Xxxx Xx Xxxx xxx Xxxxxxxxx",
+      "MarkReadCommand": "guild.read:name:All'x Xxxx Xx Xxxx xxx Xxxxxxxxx",
+      "NotifyTarget": "name:All'x Xxxx Xx Xxxx xxx Xxxxxxxxx"
+    },
+    {
+      "id": "name:Xxxx Xxxxx",
+      "name": "Xxxx Xxxxx",
+      "label": "Xxxx Xxxxx",
+      "icon": "",
+      "guilds": [],
+      "OpenCommand": "guild.open:name:Xxxx Xxxxx",
+      "SelectCommand": "select.server:name:Xxxx Xxxxx",
+      "MarkReadCommand": "guild.read:name:Xxxx Xxxxx",
+      "NotifyTarget": "name:Xxxx Xxxxx"
+    },
+    {
+      "id": "name:Xxx Xxx Xxxx",
+      "name": "Xxx Xxx Xxxx",
+      "label": "Xxx Xxx Xxxx",
+      "icon": "",
+      "guilds": [],
+      "OpenCommand": "guild.open:name:Xxx Xxx Xxxx",
+      "SelectCommand": "select.server:name:Xxx Xxx Xxxx",
+      "MarkReadCommand": "guild.read:name:Xxx Xxx Xxxx",
+      "NotifyTarget": "name:Xxx Xxx Xxxx"
+    },
+    {
+      "id": "name:Xxxxx",
+      "name": "Xxxxx",
+      "label": "Xxxxx",
+      "icon": "",
+      "guilds": [],
+      "OpenCommand": "guild.open:name:Xxxxx",
+      "SelectCommand": "select.server:name:Xxxxx",
+      "MarkReadCommand": "guild.read:name:Xxxxx",
+      "NotifyTarget": "name:Xxxxx"
+    }
+  ],
+  "serverbadges": [
+    {
+      "id": "name:XxxxxxxXxxxxx Xxxxxxx"
+    },
+    {
+      "id": "name:Xxxxxxx Xxxxxxxx"
+    },
+    {
+      "id": "name:Xxxxx Xxxxxxx"
+    },
+    {
+      "id": "name:Xxx Xxxxxxxxxx"
+    },
+    {
+      "id": "name:xxx xxxx"
+    },
+    {
+      "id": "name:XXX"
+    },
+    {
+      "id": "name:Xxxxxxxx"
+    },
+    {
+      "id": "name:Xxx 👋😊"
+    },
+    {
+      "id": "name:XX5 Xxxxxxxxxx - Xxxxxxxx Xxxxx"
+    },
+    {
+      "id": "name:Xxxxx Xxxxx"
+    },
+    {
+      "id": "name:Xxxxxxx Xxxxxxxxx Xxx"
+    },
+    {
+      "id": "name:XxxxXxxxxx"
+    },
+    {
+      "id": "name:Xxxxxxxxxxxx"
+    },
+    {
+      "id": "name:Xxxxx Xxx Xxxxxxxx"
+    },
+    {
+      "id": "name:Xxxxxx Xxxxxx"
+    },
+    {
+      "id": "name:XxxxXxx"
+    },
+    {
+      "id": "name:All'x Xxxx Xx Xxxx xxx Xxxxxxxxx"
+    },
+    {
+      "id": "name:Xxxx Xxxxx"
+    },
+    {
+      "id": "name:Xxx Xxx Xxxx"
+    },
+    {
+      "id": "name:Xxxxx"
+    }
+  ],
+  "dmpills": [],
+  "friends": [],
+  "members": [
+    {
+      "id": "category:Online",
+      "name": "Online",
+      "label": "Online, 2 xxxxxxx",
+      "status": "unknown",
+      "kind": "category",
+      "count": 2,
+      "IsCategory": true,
+      "Username": "Online"
+    },
+    {
+      "id": "user:xxx2_42011",
+      "name": "xxx2",
+      "label": "xxx2",
+      "avatar": "",
+      "status": "online",
+      "categoryName": "Online",
+      "Username": "xxx2_42011",
+      "username": "xxx2_42011",
+      "OpenCommand": "dm.start:xxx2_42011",
+      "SelectCommand": "select.member:user:xxx2_42011",
+      "CallCommand": "user.call:xxx2_42011"
+    },
+    {
+      "id": "user:xxx056",
+      "name": "xxxxxxxx xxxx xxx",
+      "label": "xxxxxxxx xxxx xxxXxxxxx Xxxxx",
+      "avatar": "",
+      "status": "online",
+      "categoryName": "Online",
+      "Username": "xxx056",
+      "username": "xxx056",
+      "OpenCommand": "dm.start:xxx056",
+      "SelectCommand": "select.member:user:xxx056",
+      "CallCommand": "user.call:xxx056"
+    }
+  ],
+  "composer": {
+    "present": true,
+    "editable": true,
+    "reason": "ok",
+    "placeholder": "Message #xxxxxxx",
+    "lang": "en-US",
+    "typing": []
+  },
+  "path": "/channels/1567243728408678662/1567243729037693020",
+  "posts": [],
+  "threads": [],
+  "reactors": null,
+  "voters": null,
+  "pins": [],
+  "menu": [],
+  "quickreact": {
+    "Slots": [],
+    "Recent": []
+  },
+  "voice": {
+    "speaking": [],
+    "participants": [],
+    "effects": {},
+    "videos": []
+  },
+  "videos": [],
+  "audiomenu": null,
+  "sharesources": null,
+  "uservoice": null,
+  "emojigrid": null,
+  "stickergrid": null,
+  "switcher": null,
+  "newdm": null,
+  "forward": null,
+  "soundgrid": null
+}

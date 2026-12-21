@@ -1,0 +1,345 @@
+{
+  "LoginMarker": "a[href^=\"/channels/@me/\"], [data-list-item-id=\"guildsnav___home\"]",
+  "GuildItems": "[data-list-item-id^=\"guildsnav___\"]",
+  "DmLinks": "a[href^=\"/channels/@me/\"]",
+  "ChannelRows": "[data-list-item-id^=\"channels___\"]",
+  "RowName": "[class^=\"name_\"], [class*=\" name_\"], [class^=\"name-\"], [class*=\" name-\"]",
+  "NameNode": "[class*=\"username\"]",
+  "NameNoise": "[class*=\"guildTag\"], [class*=\"chiplet\"], [class*=\"botTag\"], [class*=\"discriminator\"], [class*=\"hiddenVisually\"], [class*=\"copyOnlyText\"]",
+  "UnreadBadge": "[class*=\"unread\"], [class*=\"mentionsBadge\"], [class*=\"numberBadge\"]",
+  "NumberBadge": "[class*=\"numberBadge\"], [class*=\"mentionsBadge\"]",
+  "HomeButton": "[data-list-item-id=\"guildsnav___home\"]",
+  "MainArea": "main, [class*=\"chatContent\"], [class*=\"content_\"]",
+  "PostItems": "[data-list-id^=\"forum\"] [role=\"listitem\"], [data-list-id^=\"forum\"] [data-list-item-id], [class*=\"forum\"] [class*=\"card\"], [class*=\"threadsPopout\"] [role=\"listitem\"]",
+  "PostTitle": "h3, [class^=\"title_\"], [class*=\" title_\"], [class*=\"postTitle\"], [class^=\"name_\"]",
+  "JumpToPresent": "[class*=\"jumpToPresent\"]",
+  "ChannelIcons": {
+    "text": [
+      "tnojp0#1",
+      "nn2gl#1"
+    ],
+    "voice": [],
+    "forum": [
+      "1utpfbx#2"
+    ],
+    "announcement": [],
+    "stage": [],
+    "thread": [],
+    "media": []
+  },
+  "LearnChannelKinds": {
+    "voice": [
+      "(voice channel)"
+    ],
+    "stage": [
+      "(stage channel)"
+    ],
+    "forum": [
+      "(forum channel)",
+      "(forum)"
+    ],
+    "announcement": [
+      "(announcement channel)",
+      "(news channel)"
+    ],
+    "media": [
+      "(media channel)"
+    ],
+    "thread": [
+      "(thread)",
+      "thread"
+    ],
+    "text": [
+      "(text channel)",
+      "(rules channel)"
+    ]
+  },
+  "FriendsLink": "a[href=\"/channels/@me\"]",
+  "FriendsList": "[data-list-id=\"people-list\"], [data-list-id^=\"people\"]",
+  "FriendItems": "[data-list-item-id^=\"people-list___\"], [data-list-item-id^=\"people\"]",
+  "FriendsTabs": "[role=\"tablist\"] [role=\"tab\"]",
+  "StatusMask": "[mask*=\"status-\"], rect[mask]",
+  "FriendSubtext": "[class*=\"subtext\"], [class*=\"activity\"], [class*=\"status\"]",
+  "MessageAvatar": "img[class*=\"avatar\"]",
+  "EditedMarker": "[class*=\"edited\"]",
+  "Sticker": "[class*=\"sticker\"]",
+  "ReactionItems": "[class*=\"reaction_\"] [role=\"button\"], [class*=\"reaction_\"] button, [class*=\"reactionInner\"]",
+  "ReplyPreview": "[class*=\"repliedMessage\"], [class*=\"repliedText\"]",
+  "Autocomplete": "[class*=\"autocomplete\"]",
+  "ReplyBar": "[class*=\"replyBar\"]",
+  "PinsPopout": "[class*=\"messagesPopout_\"]",
+  "EmojiPicker": "[class*=\"emojiPicker\"]",
+  "QuickSwitcher": "[class*=\"quickswitcher\"], [class*=\"quickSwitcher\"]",
+  "MessageItems": "li[id^=\"chat-messages-\"]",
+  "MessageAuthor": "[id^=\"message-username-\"]",
+  "MessageContent": "[id^=\"message-content-\"]",
+  "PendingMessage": "[class*=\"isSending\"], [class*=\"isFailed\"]",
+  "MessageTime": "time[datetime]",
+  "MessageList": "ol[data-list-id=\"chat-messages\"], [data-list-id=\"chat-messages\"]",
+  "Composer": "div[role=\"textbox\"][data-slate-editor=\"true\"], [class*=\"channelTextArea\"] div[data-slate-editor=\"true\"]",
+  "MembersRoot": "[data-list-id^=\"members\"], [class*=\"members\"][role=\"list\"], [class*=\"membersWrap\"] [role=\"list\"], aside [role=\"list\"], [class*=\"membersWrap\"]",
+  "MemberItems": "[data-list-item-id^=\"members\"], [role=\"listitem\"], [class*=\"member_\"], [class*=\"member-\"]",
+  "MemberName": "[class^=\"name_\"], [class*=\" name_\"], [class*=\"nickname\"], [class*=\"username\"]",
+  "VoiceUserRows": "[class*=\"voiceUser\"]",
+  "SpeakingItems": "[class*=\"usernameSpeaking_\"]",
+  "ThreadRow": "[class*=\"typeThread_\"]",
+  "UserPanel": "[class*=\"panels\"]",
+  "VoicePanel": "[class*=\"rtcConnection\"], [class*=\"voiceConnection\"]",
+  "CallJoinButton": "[class*=\"callContainer\"] [class*=\"centerButton\"]",
+  "CallParticipants": "[class*=\"callContainer\"] [class*=\"focusTarget\"][aria-label]",
+  "TileIcons": {
+    "muted": [
+      "g2e1pw#1"
+    ],
+    "deafened": [
+      "1eyxev8#1"
+    ]
+  },
+  "HeaderToolbar": "[class*=\"toolbar\"]",
+  "Clickables": "button, [role=\"button\"]",
+  "Icons": {
+    "mute": [
+      "tu0z5h#11",
+      "efwy31#11"
+    ],
+    "deafen": [
+      "ca1and#7"
+    ],
+    "disconnect": [
+      "1osw312#1"
+    ],
+    "joinVoice": [
+      "122gtm9#2"
+    ],
+    "shareScreen": [
+      "10zaqir#6",
+      "13fx16v#6"
+    ],
+    "stopStreaming": [
+      "siux6w#2"
+    ],
+    "startCall": [
+      "122gtm9#2"
+    ],
+    "startVideoCall": [
+      "ghav39#1"
+    ],
+    "memberList": [
+      "1anndok#1"
+    ],
+    "reply": [
+      "13d8od1#1"
+    ],
+    "addReaction": [
+      "vwpqfy#1"
+    ],
+    "pins": [
+      "naqlaw#1"
+    ],
+    "edit": [
+      "1mh0tgl#1"
+    ],
+    "delete": [
+      "1vboq18#2"
+    ],
+    "more": [
+      "16s31oj#1"
+    ],
+    "camera": [
+      "d3mpj#7"
+    ],
+    "createDm": [
+      "ah2j3x#2"
+    ],
+    "settings": [
+      "1h6b9u8#1"
+    ],
+    "addServer": [
+      "1kxrwpp#2"
+    ],
+    "discover": [
+      "tm76em#2"
+    ],
+    "addToDm": [
+      "1ksn0gd#2"
+    ]
+  },
+  "IconStates": {
+    "mute": {
+      "On": [
+        "tu0z5h#11",
+        "efwy31#11"
+      ],
+      "Off": [
+        "efwy31#11"
+      ]
+    },
+    "deafen": {
+      "On": [],
+      "Off": [
+        "ca1and#7"
+      ]
+    }
+  },
+  "IconColors": {
+    "mute": [
+      "rgb(0, 0, 0)/oklab(0.745443 0.00131971 -0.00849813)",
+      "rgb(218, 62, 68)/oklab(0.745443 0.00131971 -0.00849813)",
+      "oklab(0.745443 0.00131971 -0.00849813)/oklab(0.745443 0.00131971 -0.00849813)"
+    ],
+    "deafen": [
+      "oklab(0.745443 0.00131971 -0.00849813)/oklab(0.745443 0.00131971 -0.00849813)"
+    ],
+    "memberList": [
+      "oklab(0.677774 0.00174385 -0.0101101)/oklab(0.677774 0.00174385 -0.0101101)",
+      "oklab(0.988078 0.0000451207 0.0000197291)/oklab(0.988078 0.0000451207 0.0000197291)"
+    ],
+    "pins": [
+      "oklab(0.677774 0.00174385 -0.0101101)/oklab(0.952693 0.000792831 -0.00253612)",
+      "oklab(0.608375 0.00218922 -0.0118429)/oklab(0.608375 0.00218922 -0.0118429)",
+      "oklab(0.677774 0.00174385 -0.0101101)/oklab(0.677774 0.00174385 -0.0101101)"
+    ],
+    "more": [
+      "oklab(0.745443 0.00131971 -0.00849813)/oklab(0.745443 0.00131971 -0.00849813)",
+      "oklab(0.677774 0.00174385 -0.0101101)/oklab(0.677774 0.00174385 -0.0101101)"
+    ],
+    "joinVoice": [
+      "rgb(255, 255, 255)/rgb(255, 255, 255)"
+    ],
+    "disconnect": [
+      "oklab(0.745443 0.00131971 -0.00849813)/oklab(0.745443 0.00131971 -0.00849813)"
+    ],
+    "addReaction": [
+      "oklab(0.745443 0.00131971 -0.00849813)/oklab(0.745443 0.00131971 -0.00849813)"
+    ],
+    "shareScreen": [
+      "rgb(255, 255, 255)/rgb(255, 255, 255)"
+    ],
+    "camera": [
+      "rgb(255, 255, 255)/rgb(255, 255, 255)"
+    ],
+    "stopStreaming": [
+      "oklab(0.745443 0.00131971 -0.00849813)/oklab(0.745443 0.00131971 -0.00849813)"
+    ],
+    "reply": [
+      "oklab(0.745443 0.00131971 -0.00849813)/oklab(0.745443 0.00131971 -0.00849813)"
+    ],
+    "startCall": [
+      "oklab(0.677774 0.00174385 -0.0101101)/oklab(0.677774 0.00174385 -0.0101101)"
+    ],
+    "startVideoCall": [
+      "oklab(0.677774 0.00174385 -0.0101101)/oklab(0.677774 0.00174385 -0.0101101)"
+    ],
+    "edit": [
+      "oklab(0.745443 0.00131971 -0.00849813)/oklab(0.745443 0.00131971 -0.00849813)"
+    ],
+    "delete": [
+      "rgb(248, 126, 122)/rgb(248, 126, 122)"
+    ],
+    "settings": [
+      "oklab(0.745443 0.00131971 -0.00849813)/oklab(0.745443 0.00131971 -0.00849813)"
+    ],
+    "createDm": [
+      "oklab(0.677774 0.00174385 -0.0101101)/oklab(0.677774 0.00174385 -0.0101101)"
+    ],
+    "addServer": [
+      "rgba(0, 0, 0, 0)/oklab(0.952693 0.000792831 -0.00253612)"
+    ],
+    "discover": [
+      "oklab(0.952693 0.000792831 -0.00253612)/oklab(0.952693 0.000792831 -0.00253612)"
+    ]
+  },
+  "Aliases": {
+    "call": [
+      "startCall",
+      "joinVoice"
+    ]
+  },
+  "Ambiguous": [],
+  "LearnLabels": {
+    "mute": [
+      "Mute",
+      "Unmute"
+    ],
+    "deafen": [
+      "Deafen",
+      "Undeafen"
+    ],
+    "disconnect": [
+      "Disconnect"
+    ],
+    "joinVoice": [
+      "Join Voice",
+      "Join Call",
+      "Join Voice Channel"
+    ],
+    "shareScreen": [
+      "Share Your Screen",
+      "Share Screen"
+    ],
+    "stopStreaming": [
+      "Stop Streaming",
+      "Stop Sharing"
+    ],
+    "startCall": [
+      "Start Voice Call",
+      "Start Call"
+    ],
+    "startVideoCall": [
+      "Start Video Call"
+    ],
+    "memberList": [
+      "Show Member List",
+      "Hide Member List",
+      "Member List",
+      "Toggle Member List"
+    ],
+    "reply": [
+      "Reply"
+    ],
+    "addReaction": [
+      "Add Reaction",
+      "Add reaction"
+    ],
+    "pins": [
+      "Pinned Messages",
+      "Pins"
+    ],
+    "edit": [
+      "Edit"
+    ],
+    "delete": [
+      "Delete"
+    ],
+    "more": [
+      "More"
+    ],
+    "camera": [
+      "Turn On Camera",
+      "Turn Off Camera"
+    ],
+    "createDm": [
+      "Create DM",
+      "New Group DM",
+      "Create Group DM"
+    ],
+    "settings": [
+      "User Settings"
+    ],
+    "addServer": [
+      "Add a Server",
+      "Create a Server"
+    ],
+    "discover": [
+      "Discover",
+      "Explore Discoverable Servers",
+      "Explore Public Servers"
+    ],
+    "addToDm": [
+      "Invite to Group DM",
+      "Add to DM",
+      "Add Friends to DM"
+    ]
+  },
+  "SignatureVersion": 4
+}

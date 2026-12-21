@@ -1,0 +1,182 @@
+{
+  "Locale": "hi",
+  "NativeName": "हिंदी",
+  "Actions": {
+    "more": [
+      "ज़्यादा"
+    ],
+    "mute": [
+      "म्यूट करें"
+    ],
+    "deafen": [
+      "आवाज़ बंद करना"
+    ],
+    "settings": [
+      "यूज़र सेटिंग"
+    ],
+    "joinVoice": [
+      "वॉयस कॉल को जॉइन करें",
+      "वॉयस कॉल को स्टार्ट करें"
+    ],
+    "startCall": [
+      "वॉयस कॉल को जॉइन करें",
+      "वॉयस कॉल को स्टार्ट करें"
+    ],
+    "startVideoCall": [
+      "वीडियो कॉल स्टार्ट करें"
+    ],
+    "pins": [
+      "पिन किए गए मैसेज",
+      "मैसेज को पिन करें"
+    ],
+    "addReaction": [
+      "रिएक्शन जोड़ें"
+    ],
+    "edit": [
+      "एडिट करें"
+    ],
+    "reply": [
+      "जवाब दें"
+    ],
+    "delete": [
+      "डिलीट करें"
+    ],
+    "memberList": [
+      "मेम्बर लिस्ट को दिखाएं",
+      "मेम्बर लिस्ट को छिपाएं"
+    ],
+    "createDm": [
+      "नए ग्रुप DM"
+    ],
+    "camera": [
+      "और ज़्यादा माइक्रोफ़ोन ऑप्शन"
+    ],
+    "shareScreen": [
+      "और ज़्यादा कैमरा ऑप्शन"
+    ],
+    "disconnect": [
+      "ज्यादा ऑप्शन"
+    ]
+  },
+  "ChannelKinds": {
+    "text": [
+      "(टेक्स्ट चैनल)"
+    ],
+    "forum": [
+      "(फ़ोरम चैनल)"
+    ],
+    "announcement": [
+      "(अनाउंसमेंट चैनल)"
+    ],
+    "voice": [
+      "(वॉयस चैनल)"
+    ]
+  },
+  "Statuses": {
+    "online": [
+      "ऑनलाइन",
+      "मोबाइल से ऑनलाइन आएं"
+    ],
+    "dnd": [
+      "डिस्टर्ब न करें"
+    ],
+    "idle": [
+      "एक्टिव नहीं"
+    ]
+  },
+  "Terms": {
+    "markAsRead": "रीड किए गए के तौर मार्क करें",
+    "friendsOnline": "ऑनलाइन",
+    "friendsAll": "सभी",
+    "addFriend": "फ्रेंड ऐड करें",
+    "friends": "फ्रेंड्स",
+    "directMessages": "डायरेक्ट मैसेज",
+    "message": "मैसेज",
+    "call": "कॉल स्टार्ट करें"
+  },
+  "SettingsFields": {
+    "voice_category": "माइक्रोफ़ोन",
+    "voice_input_output_device_split": "माइक्रोफ़ोन",
+    "voice_microphone_input_select": "माइक्रोफ़ोन",
+    "voice_speakers_output_select": "स्पीकर",
+    "voice_input_output_volume_split": "माइक्रोफ़ोन वॉल्यूम",
+    "voice_input_volume_setting": "माइक्रोफ़ोन वॉल्यूम",
+    "voice_output_volume_setting": "स्पीकर वॉल्यूम",
+    "voice_microphone_test_setting": "टेस्ट करना बंद करेंमाइक टेस्ट",
+    "voice_input_profile_category": "इनपुट प्रोफ़ाइल",
+    "voice_input_profile_setting": "इनपुट प्रोफ़ाइल",
+    "voice_input_sensitivity_field_set": "इनपुट सेन्सिटिविटी",
+    "voice_noise_suppression_setting": "नॉइज़ सप्रेस करना",
+    "voice_echo_cancellation_setting": "इको कैंसलेशन",
+    "voice_push_to_talk_setting": "पुश टू टॉक (लिमिटेड)",
+    "input_profile_voice_advanced_accordion": "ऑटोमेटिक गेन कंट्रोल",
+    "voice_automatic_gain_control_setting": "ऑटोमेटिक गेन कंट्रोल",
+    "advanced_voice_activity_processing_setting": "एडवांस वॉयस एक्टिविटी",
+    "voice_switch_channel_alert_setting": "वॉयस चैनल स्विच करने पर वॉर्निंग",
+    "camera_category": "हमेशा वीडियो प्रीव्यू करें",
+    "camera_video_preview": "टेस्ट की वीडियो",
+    "camera_preview_preference": "हमेशा वीडियो प्रीव्यू करें",
+    "camera_selection_setting": "कैमरा",
+    "streaming_category": "स्ट्रीम प्रीव्यू दिखाएं",
+    "streaming_show_stream_previews": "स्ट्रीम प्रीव्यू दिखाएं",
+    "sounds_category": "आवाज़ बंद करना",
+    "voice_and_video_sounds_list": "आवाज़ बंद करना",
+    "sounds_list_item_deafen": "आवाज़ बंद करना",
+    "sounds_list_item_undeafen": "आवाज़ ऑन करना",
+    "sounds_list_item_mute": "म्यूट करें",
+    "sounds_list_item_unmute": "अनम्यूट करें",
+    "sounds_list_item_camera_on": "कैमरा ऑन",
+    "sounds_list_item_camera_off": "कैमरा ऑफ़",
+    "sounds_list_item_disconnect": "वॉयस डिस्कनेक्ट हो गई है",
+    "sounds_list_item_ptt_start": "PTT एक्टिवेट",
+    "sounds_list_item_ptt_stop": "PTT डीएक्टीवेट",
+    "sounds_list_item_user_join": "यूज़र ने जॉइन किया",
+    "sounds_list_item_user_leave": "यूज़र ने छोड़ दिया",
+    "sounds_list_item_user_moved": "यूज़र चला गया",
+    "sounds_list_item_call_calling": "आउटगोइंग रिंग",
+    "sounds_list_item_stream_started": "स्ट्रीम शूरू हो गई",
+    "sounds_list_item_stream_ended": "स्ट्रीम रोकी गई",
+    "sounds_list_item_stream_user_joined": "व्यूअर ने जॉइन किया",
+    "sounds_list_item_stream_user_left": "व्यूअर ने छोड़ दिया",
+    "sounds_list_item_activity_launch": "एक्टिविटी शुरू",
+    "sounds_list_item_activity_end": "एक्टिविटी खत्म",
+    "sounds_list_item_activity_user_join": "यूज़र ने एक्टिविटी जॉइन किया",
+    "sounds_list_item_activity_user_left": "यूज़र ने एक्टिविटी छोड़ दिया",
+    "sounds_list_item_reconnect": "बोलने के लिए इनवाइट किया गया",
+    "sounds_holiday_notice": "नोटिफ़िकेशन्स",
+    "voice_and_video_sounds_related_settings": "संबंधित सेटिंग्स",
+    "voice_and_video_to_notification_sounds_navigator": "नोटिफिकेशन",
+    "soundboard_category": "साउंडबोर्ड वॉल्यूम",
+    "soundboard_volume_setting": "साउंडबोर्ड वॉल्यूम",
+    "entrance_sounds_setting": "शुरुआती साउंड",
+    "voice_and_video_diagnostics_category": "एडवांस्ड",
+    "voice_and_video_reset_all_settings": "सभी वॉइस और वीडियो सेटिंग्स को रीसेट करें",
+    "language_and_time_category": "लैंग्वेज को सलेक्ट करें",
+    "language_select_setting": "लैंग्वेज को सलेक्ट करें",
+    "time_format_setting": "टाइम फ़ॉर्मेट"
+  },
+  "SettingsRows": {
+    "account_panel": "अकाउंट",
+    "account_info_category": "अकाउंट की जानकारी",
+    "account_password_security_category": "पासवर्ड और सुरक्षा",
+    "account_standing_category": "अकाउंट स्टेटस",
+    "account_family_center_category": "फ़ैमिली सेंटर",
+    "data_and_privacy_panel": "डेटा और प्राइवेसी",
+    "messaging_permissions_panel": "मैसेजिंग परमिशन्स",
+    "notifications_panel": "नोटिफिकेशन",
+    "nitro_panel": "Nitro2 हफ़्ते फ़्री⏰ आपके 0$ पर 2 हफ़्ते",
+    "premium_guild_subscriptions_panel": "सर्वर बूस्ट",
+    "subscriptions_panel": "सब्सक्रिप्शन",
+    "gift_panel": "गिफ्ट सूची",
+    "billing_panel": "बिलिंग",
+    "voice_and_video_panel": "वॉयस और वीडियो",
+    "appearance_panel": "अपीरंस",
+    "accessibility_panel": "एक्सेसिबिलिटी",
+    "system_panel": "सिस्टम",
+    "language_and_time_panel": "भाषा और टाइम",
+    "activity_privacy_panel": "एक्टिविटी प्राइवेसी",
+    "connected_apps_panel": "कनेक्ट किए गए ऐप",
+    "developer_panel": "डेवलपर",
+    "logout_sidebar_item": "लॉग आउट करें"
+  }
+}

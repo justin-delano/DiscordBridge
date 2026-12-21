@@ -1,0 +1,170 @@
+{
+  "Locale": "en-GB",
+  "NativeName": "English, UK",
+  "Actions": {
+    "more": [
+      "More"
+    ],
+    "mute": [
+      "Mute"
+    ],
+    "deafen": [
+      "Deafen"
+    ],
+    "settings": [
+      "User Settings"
+    ],
+    "joinVoice": [
+      "Start Voice Call"
+    ],
+    "startCall": [
+      "Start Voice Call"
+    ],
+    "startVideoCall": [
+      "Start Video Call"
+    ],
+    "pins": [
+      "Pinned Messages"
+    ],
+    "memberList": [
+      "Show Member List",
+      "Hide Member List"
+    ],
+    "createDm": [
+      "New Group DM"
+    ],
+    "addReaction": [
+      "Add Reaction"
+    ],
+    "camera": [
+      "Turn On Camera"
+    ],
+    "shareScreen": [
+      "Share Your Screen"
+    ],
+    "disconnect": [
+      "Disconnect"
+    ]
+  },
+  "ChannelKinds": {
+    "text": [
+      "(text channel)"
+    ],
+    "forum": [
+      "(forum channel)"
+    ],
+    "announcement": [
+      "(announcement channel)"
+    ],
+    "voice": [
+      "(voice channel)"
+    ]
+  },
+  "Statuses": {
+    "online": [
+      "Online",
+      "Online via Mobile"
+    ],
+    "dnd": [
+      "Do Not Disturb"
+    ],
+    "idle": [
+      "Idle"
+    ]
+  },
+  "Terms": {
+    "markAsRead": "Mark as Read",
+    "friendsOnline": "Online",
+    "friendsAll": "All",
+    "addFriend": "Add Friend",
+    "friends": "Friends",
+    "directMessages": "Direct Messages",
+    "message": "Message",
+    "call": "Start a Call"
+  },
+  "SettingsFields": {
+    "voice_category": "Microphone",
+    "voice_input_output_device_split": "Microphone",
+    "voice_microphone_input_select": "Microphone",
+    "voice_speakers_output_select": "Speaker",
+    "voice_input_output_volume_split": "Microphone Volume",
+    "voice_input_volume_setting": "Microphone Volume",
+    "voice_output_volume_setting": "Speaker Volume",
+    "voice_microphone_test_setting": "Stop TestingMic Test",
+    "voice_input_profile_category": "Input Profile",
+    "voice_input_profile_setting": "Input Profile",
+    "voice_input_sensitivity_field_set": "Input Sensitivity",
+    "voice_noise_suppression_setting": "Noise Suppression",
+    "voice_echo_cancellation_setting": "Echo Cancellation",
+    "voice_push_to_talk_setting": "Push-to-talk (Limited)",
+    "input_profile_voice_advanced_accordion": "Automatic Gain Control",
+    "voice_automatic_gain_control_setting": "Automatic Gain Control",
+    "advanced_voice_activity_processing_setting": "Advanced Voice Activity",
+    "voice_switch_channel_alert_setting": "Switch Voice Channel Warning",
+    "camera_category": "Always preview video",
+    "camera_video_preview": "Test Video",
+    "camera_preview_preference": "Always preview video",
+    "camera_selection_setting": "Camera",
+    "streaming_category": "Show Stream Previews",
+    "streaming_show_stream_previews": "Show Stream Previews",
+    "sounds_category": "Deafen",
+    "voice_and_video_sounds_list": "Deafen",
+    "sounds_list_item_deafen": "Deafen",
+    "sounds_list_item_undeafen": "Undeafen",
+    "sounds_list_item_mute": "Mute",
+    "sounds_list_item_unmute": "Unmute",
+    "sounds_list_item_camera_on": "Camera On",
+    "sounds_list_item_camera_off": "Camera Off",
+    "sounds_list_item_disconnect": "Voice Disconnected",
+    "sounds_list_item_ptt_start": "PTT Activate",
+    "sounds_list_item_ptt_stop": "PTT Deactivate",
+    "sounds_list_item_user_join": "User Join",
+    "sounds_list_item_user_leave": "User Leave",
+    "sounds_list_item_user_moved": "User Moved",
+    "sounds_list_item_call_calling": "Outgoing Ring",
+    "sounds_list_item_stream_started": "Stream Started",
+    "sounds_list_item_stream_ended": "Stream Stopped",
+    "sounds_list_item_stream_user_joined": "Viewer Join",
+    "sounds_list_item_stream_user_left": "Viewer Leave",
+    "sounds_list_item_activity_launch": "Activity Start",
+    "sounds_list_item_activity_end": "Activity End",
+    "sounds_list_item_activity_user_join": "Activity User Join",
+    "sounds_list_item_activity_user_left": "Activity User Leave",
+    "sounds_list_item_reconnect": "Invited to Speak",
+    "sounds_holiday_notice": "Notifications",
+    "voice_and_video_sounds_related_settings": "Related Settings",
+    "voice_and_video_to_notification_sounds_navigator": "Notifications",
+    "soundboard_category": "Soundboard Volume",
+    "soundboard_volume_setting": "Soundboard Volume",
+    "entrance_sounds_setting": "Entrance Sounds",
+    "voice_and_video_diagnostics_category": "Advanced",
+    "voice_and_video_reset_all_settings": "Reset all Voice & Video settings",
+    "language_and_time_category": "Select a Language",
+    "language_select_setting": "Select a Language",
+    "time_format_setting": "Time format"
+  },
+  "SettingsRows": {
+    "account_panel": "Account",
+    "account_info_category": "Account Info",
+    "account_password_security_category": "Password & Security",
+    "account_standing_category": "Account Status",
+    "account_family_center_category": "Family Centre",
+    "data_and_privacy_panel": "Data & Privacy",
+    "messaging_permissions_panel": "Messaging Permissions",
+    "notifications_panel": "Notifications",
+    "nitro_panel": "Nitro2 weeks free⏰ Only 3 days left to c",
+    "premium_guild_subscriptions_panel": "Server Boost",
+    "subscriptions_panel": "Subscriptions",
+    "gift_panel": "Gift Inventory",
+    "billing_panel": "Billing",
+    "voice_and_video_panel": "Voice & Video",
+    "appearance_panel": "Appearance",
+    "accessibility_panel": "Accessibility",
+    "system_panel": "System",
+    "language_and_time_panel": "Language & Time",
+    "activity_privacy_panel": "Activity Privacy",
+    "connected_apps_panel": "Connected Apps",
+    "developer_panel": "Developer",
+    "logout_sidebar_item": "Log Out"
+  }
+}

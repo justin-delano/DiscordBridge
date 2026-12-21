@@ -1,0 +1,182 @@
+{
+  "Locale": "ro",
+  "NativeName": "Română",
+  "Actions": {
+    "more": [
+      "Mai multe"
+    ],
+    "mute": [
+      "Oprește sunetul"
+    ],
+    "deafen": [
+      "Dezactivează sunetul"
+    ],
+    "settings": [
+      "Setări utilizator"
+    ],
+    "joinVoice": [
+      "Alătură-te apelului",
+      "Începe un apel vocal"
+    ],
+    "startCall": [
+      "Alătură-te apelului",
+      "Începe un apel vocal"
+    ],
+    "startVideoCall": [
+      "Începe un apel video"
+    ],
+    "pins": [
+      "Mesaje fixate",
+      "Fixează mesajul"
+    ],
+    "addReaction": [
+      "Adaugă o reacție"
+    ],
+    "edit": [
+      "Editează"
+    ],
+    "reply": [
+      "Răspunde"
+    ],
+    "delete": [
+      "Șterge"
+    ],
+    "memberList": [
+      "Arată lista membrilor",
+      "Ascunde lista membrilor"
+    ],
+    "createDm": [
+      "Grup de mesaje directe nou"
+    ],
+    "camera": [
+      "Mai multe opțiuni pentru microfon"
+    ],
+    "shareScreen": [
+      "Mai multe opțiuni pentru cameră"
+    ],
+    "disconnect": [
+      "Mai multe opțiuni"
+    ]
+  },
+  "ChannelKinds": {
+    "text": [
+      "(canal de text)"
+    ],
+    "forum": [
+      "(canal forum)"
+    ],
+    "announcement": [
+      "(canal pentru anunțuri)"
+    ],
+    "voice": [
+      "(canal de voce)"
+    ]
+  },
+  "Statuses": {
+    "online": [
+      "Online",
+      "Online prin mobil"
+    ],
+    "dnd": [
+      "Nu deranja"
+    ],
+    "idle": [
+      "Inactiv"
+    ]
+  },
+  "Terms": {
+    "markAsRead": "Marchează ca citit",
+    "friendsOnline": "Online",
+    "friendsAll": "Toate",
+    "addFriend": "Adaugă prieten",
+    "friends": "Prieteni",
+    "directMessages": "Mesaje directe",
+    "message": "Trimite mesaj",
+    "call": "Începe un apel"
+  },
+  "SettingsFields": {
+    "voice_category": "Microfon",
+    "voice_input_output_device_split": "Microfon",
+    "voice_microphone_input_select": "Microfon",
+    "voice_speakers_output_select": "Vorbitor",
+    "voice_input_output_volume_split": "Volum microfon",
+    "voice_input_volume_setting": "Volum microfon",
+    "voice_output_volume_setting": "Volum difuzor",
+    "voice_microphone_test_setting": "Oprește testareaTest microfon",
+    "voice_input_profile_category": "Profil de intrare",
+    "voice_input_profile_setting": "Profil de intrare",
+    "voice_input_sensitivity_field_set": "Sensibilitatea de intrare",
+    "voice_noise_suppression_setting": "Suprimarea zgomotului",
+    "voice_echo_cancellation_setting": "Anularea ecoului",
+    "voice_push_to_talk_setting": "Push to Talk (Limitat)",
+    "input_profile_voice_advanced_accordion": "Automatic Gain Control",
+    "voice_automatic_gain_control_setting": "Automatic Gain Control",
+    "advanced_voice_activity_processing_setting": "Activitate vocală avansată",
+    "voice_switch_channel_alert_setting": "Avertisment de trecere pe alt canal de voce",
+    "camera_category": "Previzualizează întotdeauna video",
+    "camera_video_preview": "Testează video",
+    "camera_preview_preference": "Previzualizează întotdeauna video",
+    "camera_selection_setting": "Cameră",
+    "streaming_category": "Afișează previzualizările stream-ului",
+    "streaming_show_stream_previews": "Afișează previzualizările stream-ului",
+    "sounds_category": "Dezactivează sunetul",
+    "voice_and_video_sounds_list": "Dezactivează sunetul",
+    "sounds_list_item_deafen": "Dezactivează sunetul",
+    "sounds_list_item_undeafen": "Reactivează sunetul",
+    "sounds_list_item_mute": "Oprește sunetul",
+    "sounds_list_item_unmute": "Pornește sunetul",
+    "sounds_list_item_camera_on": "Camera pornită",
+    "sounds_list_item_camera_off": "Camera oprită",
+    "sounds_list_item_disconnect": "Conexiune vocală deconectată",
+    "sounds_list_item_ptt_start": "Activare Push to Talk",
+    "sounds_list_item_ptt_stop": "Dezactivează Push to Talk",
+    "sounds_list_item_user_join": "Un utilizator se alătură",
+    "sounds_list_item_user_leave": "Un utilizator pleacă",
+    "sounds_list_item_user_moved": "Utilizatorul s-a mutat",
+    "sounds_list_item_call_calling": "Sunet pentru apel trimis",
+    "sounds_list_item_stream_started": "Stream pornit",
+    "sounds_list_item_stream_ended": "Stream oprit",
+    "sounds_list_item_stream_user_joined": "Un spectator se alătură",
+    "sounds_list_item_stream_user_left": "Un spectator pleacă",
+    "sounds_list_item_activity_launch": "Începutul activității",
+    "sounds_list_item_activity_end": "Încheierea activității",
+    "sounds_list_item_activity_user_join": "Activitate – Utilizatorul se alătură",
+    "sounds_list_item_activity_user_left": "Activitate – Utilizatorul pleacă",
+    "sounds_list_item_reconnect": "Invitat/ă să vorbească",
+    "sounds_holiday_notice": "Notificări",
+    "voice_and_video_sounds_related_settings": "Setări asociate",
+    "voice_and_video_to_notification_sounds_navigator": "Notificări",
+    "soundboard_category": "Volum Soundboard",
+    "soundboard_volume_setting": "Volum Soundboard",
+    "entrance_sounds_setting": "Sunete de intrare",
+    "voice_and_video_diagnostics_category": "Funcții avansate",
+    "voice_and_video_reset_all_settings": "Resetează toate setările de voce și video",
+    "language_and_time_category": "Alege o limbă",
+    "language_select_setting": "Alege o limbă",
+    "time_format_setting": "Formatul orei"
+  },
+  "SettingsRows": {
+    "account_panel": "Cont",
+    "account_info_category": "Informații despre cont",
+    "account_password_security_category": "Parolă și securitate",
+    "account_standing_category": "Stare cont",
+    "account_family_center_category": "Centrul pentru familii",
+    "data_and_privacy_panel": "Date și confidențialitate",
+    "messaging_permissions_panel": "Permisiuni legate de mesaje",
+    "notifications_panel": "Notificări",
+    "nitro_panel": "Nitro2 săptămâni gratuite⏰ Mai ai doar 3",
+    "premium_guild_subscriptions_panel": "Boost pentru server",
+    "subscriptions_panel": "Abonamente",
+    "gift_panel": "Inventar cadouri",
+    "billing_panel": "Facturare",
+    "voice_and_video_panel": "Voce și video",
+    "appearance_panel": "Aspect",
+    "accessibility_panel": "Accesibilitate",
+    "system_panel": "Sistem",
+    "language_and_time_panel": "Limbă și oră",
+    "activity_privacy_panel": "Confidențialitate activitate",
+    "connected_apps_panel": "Aplicații conectate",
+    "developer_panel": "Dezvoltator",
+    "logout_sidebar_item": "Deconectează-te"
+  }
+}

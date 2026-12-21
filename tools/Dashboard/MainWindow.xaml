@@ -1,0 +1,286 @@
+<Window x:Class="DiscordBridge.Dashboard.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="DiscordBridge test dashboard" Width="1600" Height="950"
+        Loaded="OnLoaded" Closing="OnClosing">
+    <Window.Resources>
+        <Style TargetType="Button"><Setter Property="Margin" Value="2"/><Setter Property="Padding" Value="8,3"/></Style>
+        <Style TargetType="CheckBox"><Setter Property="Margin" Value="6,4"/></Style>
+        <Style TargetType="ListBox"><Setter Property="Margin" Value="2"/></Style>
+        <Style TargetType="TextBlock"><Setter Property="Margin" Value="4,2"/></Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="560"/>
+            <ColumnDefinition Width="4"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- ================= DASHBOARD ================= -->
+        <DockPanel Grid.Column="0">
+            <Border DockPanel.Dock="Top" Background="#222" Padding="6">
+                <StackPanel>
+                    <TextBlock x:Name="StatusText" Foreground="White" FontWeight="Bold" Text="starting…"/>
+                    <TextBlock x:Name="UrlText" Foreground="#aaa" FontSize="11" TextTrimming="CharacterEllipsis"/>
+                </StackPanel>
+            </Border>
+
+            <TabControl x:Name="Tabs">
+
+                <!-- SESSION -->
+                <TabItem Header="Session">
+                    <StackPanel Margin="6">
+                        <TextBlock TextWrapping="Wrap" Text="1) Log in inside the webview on the right (normal browser login, captcha/2FA included). 2) The session persists in the user-data folder, so next launch is already logged in."/>
+                        <WrapPanel>
+                            <Button Content="Home (/channels/@me)" Click="Home_Click"/>
+                            <Button Content="Reload" Click="Reload_Click"/>
+                            <Button Content="DevTools" Click="DevTools_Click"/>
+                            <Button Content="Check login" Click="CheckLogin_Click"/>
+                        </WrapPanel>
+                        <CheckBox x:Name="HideView" Content="Hidden mode (parks the webview off-screen; the page stays live — Visibility=Hidden would freeze Discord's lists)" Checked="HideView_Changed" Unchecked="HideView_Changed"/>
+                        <CheckBox x:Name="ParkOffscreen" Content="(same as above — kept for the plugin's code path) Park in off-screen window" Checked="Park_Changed" Unchecked="Park_Changed"/>
+                        <CheckBox x:Name="AutoPoll" Content="Auto-poll every 2 s: voice, in-view DM unread, new messages in open conversation (no scrolling)" Checked="AutoPoll_Changed" Unchecked="AutoPoll_Changed"/>
+                        <TextBlock x:Name="PollText" Foreground="Gray"/>
+                    </StackPanel>
+                </TabItem>
+
+                <!-- DATA -->
+                <TabItem Header="Data">
+                    <Grid Margin="4">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition/><ColumnDefinition/><ColumnDefinition/>
+                        </Grid.ColumnDefinitions>
+
+                        <Button Grid.Row="0" Grid.Column="0" Content="Servers ⟳ (dbl-click = open)" Click="Servers_Click"/>
+                        <WrapPanel Grid.Row="0" Grid.Column="1">
+                            <Button Content="Channels ⟳ (page 1)" Click="Channels_Click"/>
+                            <Button Content="more" Click="ChannelsMoreBtn_Click"/>
+                        </WrapPanel>
+                        <WrapPanel Grid.Row="0" Grid.Column="2">
+                            <Button Content="DMs ⟳ (page 1, dbl-click = open)" Click="Dms_Click"/>
+                            <Button Content="more" Click="DmsMoreBtn_Click"/>
+                        </WrapPanel>
+                        <ListBox Grid.Row="1" Grid.Column="0" x:Name="ServersList" MouseDoubleClick="Servers_Open"/>
+                        <ListBox Grid.Row="1" Grid.Column="1" x:Name="ChannelsList" MouseDoubleClick="Channels_Open"/>
+                        <ListBox Grid.Row="1" Grid.Column="2" x:Name="DmsList" MouseDoubleClick="Dms_Open"/>
+
+                        <WrapPanel Grid.Row="2" Grid.Column="0">
+                            <Button Content="Messages ⟳" Click="Messages_Click"/>
+                            <Button Content="Older (≈50)" Click="Older_Click"/>
+                        </WrapPanel>
+                        <WrapPanel Grid.Row="2" Grid.Column="1">
+                            <Button Content="Forum posts (dbl-click ▤ channel)" Click="PostsMoreBtn_Click"/>
+                            <Button Content="more" Click="PostsMoreBtn_Click"/>
+                        </WrapPanel>
+                        <WrapPanel Grid.Row="2" Grid.Column="2">
+                            <Button Content="Members ⟳ (page 1)" Click="Members_Click"/>
+                            <Button Content="more" Click="MembersMoreBtn_Click"/>
+                        </WrapPanel>
+                        <ListBox Grid.Row="3" Grid.Column="0" x:Name="MessagesList"/>
+                        <ListBox Grid.Row="3" Grid.Column="1" x:Name="PostsList" MouseDoubleClick="Posts_Open"/>
+                        <ListBox Grid.Row="3" Grid.Column="2" x:Name="MembersList"/>
+                    </Grid>
+                </TabItem>
+
+                <!-- DESKTOP (tier 0, no login) -->
+                <TabItem Header="Desktop">
+                    <DockPanel Margin="6">
+                        <TextBlock DockPanel.Dock="Top" TextWrapping="Wrap" Text="Tier 0: reads + controls the Discord Desktop app via UI Automation. No login. Words come from lang\labels.&lt;locale&gt;.json (generate below). No typing here by design (it would steal focus)."/>
+                        <WrapPanel DockPanel.Dock="Top">
+                            <Button Content="Attach" Click="DeskAttach_Click"/>
+                            <Button Content="Servers" Click="DeskServers_Click"/>
+                            <Button Content="Channels (open server)" Click="DeskChannels_Click"/>
+                            <Button Content="DMs" Click="DeskDms_Click"/>
+                            <Button Content="Messages (open conv.)" Click="DeskMessages_Click"/>
+                            <Button Content="Composer" Click="DeskComposer_Click"/>
+                        </WrapPanel>
+                        <WrapPanel DockPanel.Dock="Top">
+                            <Button Content="Voice state" Click="DeskVoice_Click"/>
+                            <Button Content="Toggle mute" Click="DeskMute_Click"/>
+                            <Button Content="Toggle deafen" Click="DeskDeafen_Click"/>
+                            <Button Content="Leave" Click="DeskLeave_Click"/>
+                            <Button Content="Open selected (dbl-click list)" Click="DeskOpen_Click"/>
+                        </WrapPanel>
+                        <WrapPanel DockPanel.Dock="Top">
+                            <Button Content="Friends (All)" Click="DeskFriends_Click"/>
+                            <Button Content="Voice occupants" Click="DeskOccupants_Click"/>
+                            <Button Content="Pinned" Click="DeskPins_Click"/>
+                        </WrapPanel>
+                        <WrapPanel DockPanel.Dock="Top">
+                            <Button Content="GENERATE LANGUAGE PACKS (web session; ~3 min; flips account language — test account!)" Click="GenPacks_Click" FontWeight="Bold"/>
+                            <Button Content="Generate current language only" Click="GenPackOne_Click"/>
+                        </WrapPanel>
+                        <TextBlock DockPanel.Dock="Top" x:Name="DeskText" Foreground="Gray"/>
+                        <ListBox x:Name="DeskList" MouseDoubleClick="DeskOpen_Click"/>
+                    </DockPanel>
+                </TabItem>
+
+                <!-- FRIENDS -->
+                <TabItem Header="Friends">
+                    <DockPanel Margin="6">
+                        <WrapPanel DockPanel.Dock="Top">
+                            <Button Content="Online ⟳" Click="FriendsOnline_Click"/>
+                            <Button Content="All ⟳" Click="FriendsAll_Click"/>
+                            <Button Content="Pending ⟳" Click="FriendsPending_Click"/>
+                            <Button Content="more" Click="FriendsMore_Click"/>
+                            <TextBlock x:Name="FriendsText" VerticalAlignment="Center"/>
+                        </WrapPanel>
+                        <TextBlock DockPanel.Dock="Top" TextWrapping="Wrap" Foreground="Gray" Text="Home → Friends link (a[href='/channels/@me']) → tab by index. Status comes from the avatar's SVG mask id (online/idle/dnd/offline) — no text. Double-click a friend to open the DM."/>
+                        <ListBox x:Name="FriendsList" MouseDoubleClick="Friends_Open"/>
+                    </DockPanel>
+                </TabItem>
+
+                <!-- VOICE -->
+                <TabItem Header="Voice">
+                    <StackPanel Margin="6">
+                        <TextBlock x:Name="VoiceText" FontWeight="Bold" Text="voice: ?"/>
+                        <WrapPanel>
+                            <Button Content="Read state" Click="Voice_Click"/>
+                            <Button Content="Join selected voice channel" Click="JoinVoice_Click"/>
+                            <Button Content="Start/Join call in open DM" Click="DmCall_Click"/>
+                            <Button Content="Leave" Click="Leave_Click"/>
+                        </WrapPanel>
+                        <WrapPanel>
+                            <Button Content="Toggle mute" Click="Mute_Click"/>
+                            <Button Content="Toggle deafen" Click="Deafen_Click"/>
+                            <Button Content="Share screen…" Click="Share_Click"/>
+                            <Button Content="Stop sharing" Click="StopShare_Click"/>
+                            <CheckBox x:Name="ShareAudioBox" Content="Share audio" IsChecked="True" VerticalAlignment="Center" Margin="6,0" Checked="ShareAudio_Changed" Unchecked="ShareAudio_Changed"/>
+                        </WrapPanel>
+                        <TextBlock TextWrapping="Wrap" Foreground="Gray" Text="Share screen opens Chromium's picker inside the hidden view (the harness / DSL voice.share lists and picks it: SharePicker). Share audio = the picker's system-audio switch per share; no browser restart."/>
+                        <ListBox x:Name="SpeakingList" Height="100"/>
+                        <TextBlock FontWeight="Bold" Text="Audio devices / volume (mic + headphone context menus; camera via settings)" Margin="0,8,0,2"/>
+                        <WrapPanel>
+                            <Button Content="List devices" Click="Devices_Click"/>
+                            <Button Content="Use selected" Click="UseDevice_Click"/>
+                            <Button Content="Read volumes" Click="Volumes_Click"/>
+                            <Button Content="Out +10" Click="OutUp_Click"/><Button Content="Out −10" Click="OutDown_Click"/>
+                            <Button Content="In +10" Click="InUp_Click"/><Button Content="In −10" Click="InDown_Click"/>
+                            <TextBlock x:Name="VolumeText" VerticalAlignment="Center" Margin="8,0"/>
+                        </WrapPanel>
+                        <ListBox x:Name="DevicesList" Height="110"/>
+                    </StackPanel>
+                </TabItem>
+
+                <!-- COMPOSER -->
+                <TabItem Header="Composer">
+                    <StackPanel Margin="6">
+                        <TextBlock Text="Sends into whichever conversation is open in the webview."/>
+                        <WrapPanel>
+                            <Button Content="Composer state" Click="ComposerState_Click"/>
+                            <TextBlock x:Name="ComposerStateText" FontWeight="Bold" Text="(unknown — press Composer state; auto-poll also updates it)"/>
+                        </WrapPanel>
+                        <TextBox x:Name="ComposeText" Height="80" AcceptsReturn="True" TextWrapping="Wrap"/>
+                        <WrapPanel>
+                            <Button Content="Send" Click="SendTrusted_Click" FontWeight="Bold"/>
+                        </WrapPanel>
+                        <TextBlock x:Name="SendResult" Foreground="Gray"/>
+                        <Separator Margin="0,8"/>
+                        <TextBlock Text="Message actions (select a message in Data → Messages first):" FontWeight="Bold"/>
+                        <WrapPanel>
+                            <Button Content="Reply to selected with text above" Click="Reply_Click"/>
+                            <TextBox x:Name="ReactText" Width="120" Text="thumbsup" ToolTip="emoji name or character"/>
+                            <Button Content="React to selected" Click="React_Click"/>
+                            <Button Content="Pinned messages" Click="Pins_Click"/>
+                        </WrapPanel>
+                        <WrapPanel>
+                            <Button Content="Edit selected (own) with text above" Click="Edit_Click"/>
+                            <Button Content="Delete selected (own)" Click="Delete_Click"/>
+                            <Button Content="Mark channel read (Esc)" Click="MarkRead_Click"/>
+                            <Button Content="Health check" Click="Health_Click"/>
+                        </WrapPanel>
+                        <WrapPanel>
+                            <TextBox x:Name="DmUser" Width="200" ToolTip="username (quick switcher @name)"/>
+                            <Button Content="Start / open DM" Click="StartDm_Click"/>
+                        </WrapPanel>
+                        <TextBlock TextWrapping="Wrap" Foreground="Gray" Text="Markdown is plain text (**bold**, ||spoiler||, `code`, > quote, &lt;@userId&gt;). Multi-line = Shift+Enter automatically. Reply/React need the 'reply'/'addReaction' icons learned: the LEARN button hovers the newest message first so they are on screen; 'pins' needs a channel header."/>
+                        <ListBox x:Name="PinsList" Height="120"/>
+                    </StackPanel>
+                </TabItem>
+
+                <!-- SELECTORS -->
+                <TabItem Header="Selectors">
+                    <Grid Margin="4">
+                        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                        <StackPanel Grid.Row="0">
+                        <WrapPanel>
+                            <Button Content="Probe (match counts)" Click="Probe_Click"/>
+                            <Button Content="Apply JSON" Click="ApplySelectors_Click"/>
+                            <Button Content="Reset defaults" Click="ResetSelectors_Click"/>
+                            <Button Content="Save selectors.json" Click="SaveSelectors_Click"/>
+                            <TextBlock x:Name="LangText" Text="page lang: ?" VerticalAlignment="Center"/>
+                        </WrapPanel>
+                        <WrapPanel>
+                            <Button Content="LEARN icons (Discord in English)" Click="Learn_Click" FontWeight="Bold"/>
+                            <Button Content="LEARN channel kinds (server open)" Click="LearnKinds_Click" FontWeight="Bold"/>
+                            <Button Content="Dump controls (user/voice panel, header)" Click="DumpControls_Click"/>
+                            <Button Content="Dump aria-labels" Click="DumpLabels_Click"/>
+                            <TextBlock x:Name="LearnText" Text="icons learned: ?" VerticalAlignment="Center"/>
+                        </WrapPanel>
+                        <TextBlock TextWrapping="Wrap" Foreground="Gray"
+                                   Text="Runtime is language-agnostic: rows by data-*/href, names from the row's name element, buttons by SVG icon signature. LEARN maps English labels → button icon signatures once; mute/deafen/share are single toggle buttons whose state is read from aria-checked. Press LEARN (1) unmuted, (2) muted, (3) deafened, (4) inside a voice channel, (5) while screen sharing, (6) with a DM open, (7) with a server channel open so the Member List button is on screen. Then Save selectors.json and ship it — it works for every language."/>
+                        </StackPanel>
+                        <TextBox Grid.Row="1" x:Name="SelectorsJson" FontFamily="Consolas" FontSize="11" AcceptsReturn="True" VerticalScrollBarVisibility="Auto"/>
+                        <ListBox Grid.Row="2" x:Name="ProbeList" FontFamily="Consolas" FontSize="11"/>
+                    </Grid>
+                </TabItem>
+
+                <!-- CONSOLE -->
+                <TabItem Header="Console">
+                    <Grid Margin="4">
+                        <Grid.RowDefinitions><RowDefinition Height="*"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                        <TextBox x:Name="ConsoleIn" FontFamily="Consolas" FontSize="11" AcceptsReturn="True"
+                                 Text="document.querySelectorAll('[aria-label]').length"/>
+                        <Button Grid.Row="1" Content="Run (read-only snippets only — this is for finding selectors)" Click="Console_Click"/>
+                        <TextBox Grid.Row="2" x:Name="ConsoleOut" FontFamily="Consolas" FontSize="11" IsReadOnly="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"/>
+                    </Grid>
+                </TabItem>
+
+                <!-- CHECKS -->
+                <TabItem Header="Checks">
+                    <DockPanel Margin="4">
+                        <WrapPanel DockPanel.Dock="Top">
+                            <Button Content="Run all read-only checks" Click="RunChecks_Click"/>
+                            <Button Content="Run hidden-mode check" Click="HiddenCheck_Click"/>
+                        </WrapPanel>
+                        <ListBox x:Name="ChecksList" FontFamily="Consolas" FontSize="11"/>
+                    </DockPanel>
+                </TabItem>
+
+                <!-- FIXTURES -->
+                <TabItem Header="Fixtures">
+                    <DockPanel Margin="4">
+                        <StackPanel DockPanel.Dock="Top">
+                            <TextBlock TextWrapping="Wrap" Opacity="0.8" Margin="0,0,0,6" Text="DOM snapshots for DiscordBridge.Tests. 'Capture set' only navigates and hovers (home, friends, a DM + hover/pins, a group DM, a server, a text channel + members, a forum; voice only if already connected) — nothing is sent or joined. Anonymized: text, labels and avatars replaced; ids and structure kept."/>
+                            <WrapPanel>
+                                <Button Content="Capture set" Click="CaptureSet_Click" FontWeight="Bold"/>
+                                <Button Content="Capture current page as…" Click="CaptureOne_Click"/>
+                                <TextBox x:Name="FixtureName" Width="120" Text="custom"/>
+                                <CheckBox x:Name="FixtureAnon" Content="anonymize" IsChecked="True" VerticalAlignment="Center" Margin="8,0"/>
+                                <Button Content="Open folder" Click="OpenFixtures_Click"/>
+                            </WrapPanel>
+                        </StackPanel>
+                        <ListBox x:Name="FixturesList" FontFamily="Consolas" FontSize="11"/>
+                    </DockPanel>
+                </TabItem>
+
+                <!-- LOG -->
+                <TabItem Header="Log">
+                    <TextBox x:Name="LogBox" FontFamily="Consolas" FontSize="11" IsReadOnly="True" VerticalScrollBarVisibility="Auto"/>
+                </TabItem>
+            </TabControl>
+        </DockPanel>
+
+        <GridSplitter Grid.Column="1" HorizontalAlignment="Stretch"/>
+
+        <!-- ================= LIVE WEBVIEW ================= -->
+        <ContentControl Grid.Column="2" x:Name="WebHost"/>
+    </Grid>
+</Window>

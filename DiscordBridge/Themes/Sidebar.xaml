@@ -1,0 +1,954 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--
+  DiscordBridge's built-in view: Discord's layout made only of catalog elements, as the composites DiscordBridge_Composite_<Name>.
+  Each ContentControl named DiscordBridge_<Element> is filled with that element, exactly as Playnite fills it in a theme; <Element>Icon is
+  its icon-only face. To reuse a block in a theme view, paste it and change the bindings from {Binding X} to
+  {PluginSettings Plugin=DiscordBridge, Path=X} (here the DataContext is the plugin's view-model); a trigger's {Binding X} becomes a
+  Visibility binding with your theme's BooleanToVisibilityConverter. Or place a whole piece: <ContentControl x:Name="DiscordBridge_UserPanel"/>.
+  Flags (AtHome, InVoice, PinsShown…): ELEMENTS.md. The keyed pieces used here: Pieces.xaml; the list rows: Rows.xaml; the message row: Messages.xaml.
+-->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:db="clr-namespace:DiscordBridge;assembly=DiscordBridge">
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="Pieces.xaml"/>
+        <ResourceDictionary Source="Rows.xaml"/>
+        <ResourceDictionary Source="Messages.xaml"/>
+    </ResourceDictionary.MergedDictionaries>
+
+    <!-- small upper-case caption over a group, as Discord's "DIRECT MESSAGES" -->
+    <Style x:Key="DiscordBridge_CaptionStyle" TargetType="TextBlock">
+        <Setter Property="Foreground" Value="{DynamicResource TextBrushDarker}"/>
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+    </Style>
+    <!-- popout panel: the theme's popup colors, rounded. The shadow is a layer of its own behind the content: an Effect on the content's
+         own Border renders its text through a bitmap (blurry, "low res") -->
+    <Style x:Key="DiscordBridge_PopoutStyle" TargetType="ContentControl">
+        <!-- Tag = the panel it shows (pins, search, emoji, stickers, reactors, notifications, settings): a click outside it or Esc closes it, as Discord's popouts -->
+        <Setter Property="db:BridgeElements.Popout" Value="{Binding Tag, RelativeSource={RelativeSource Self}}"/>
+        <Setter Property="Focusable" Value="False"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ContentControl">
+                    <Grid>
+                        <Border Background="{DynamicResource PopupBackgroundBrush}" CornerRadius="8">
+                            <Border.Effect><DropShadowEffect BlurRadius="16" ShadowDepth="4" Opacity="0.4"/></Border.Effect>
+                        </Border>
+                        <Border Background="{DynamicResource PopupBackgroundBrush}" BorderBrush="{DynamicResource PopupBorderBrush}" BorderThickness="1" CornerRadius="8"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter/>
+                        </Border>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <!-- a bar along the top of a column (48 px, like Discord's headers) -->
+    <Style x:Key="DiscordBridge_HeaderBarStyle" TargetType="Border">
+        <Setter Property="Height" Value="48"/>
+        <Setter Property="BorderThickness" Value="0,0,0,1"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource PanelSeparatorBrush}"/>
+    </Style>
+
+    <!-- ===== The whole view: rail | channels or DMs | chat or friends | members ===== -->
+    <DataTemplate x:Key="DiscordBridge_Composite_Sidebar">
+        <Grid Margin="0,30,0,0">   <!-- Playnite's window chrome takes clicks in its top 25 px as window drags -->
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/><ColumnDefinition Width="240"/><ColumnDefinition Width="*" MinWidth="360"/><ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <ContentControl x:Name="DiscordBridge_ServerColumn"/>
+            <ContentControl x:Name="DiscordBridge_ChannelColumn" Grid.Column="1"/>
+            <ContentControl x:Name="DiscordBridge_Chat" Grid.Column="2"/>
+            <ContentControl x:Name="DiscordBridge_FriendsView" Grid.Column="2" Visibility="Collapsed"/>
+            <ContentControl x:Name="DiscordBridge_MembersColumn" Grid.Column="3"/>
+            <ContentControl x:Name="DiscordBridge_SettingsPopout" Grid.Column="1" Grid.ColumnSpan="2" Width="360" Margin="8,0,0,60"
+                            HorizontalAlignment="Left" VerticalAlignment="Bottom"/>
+            <ContentControl x:Name="DiscordBridge_NewDmPopout" Grid.Column="1" Grid.ColumnSpan="2" Width="440" Margin="8,96,0,0"
+                            HorizontalAlignment="Left" VerticalAlignment="Top"/>
+            <ContentControl x:Name="DiscordBridge_SharePopout" Grid.Column="1" Grid.ColumnSpan="2" Width="644" Margin="8,0,0,0"
+                            HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            <ContentControl x:Name="DiscordBridge_SoundboardPopout" Grid.Column="1" Grid.ColumnSpan="2" Width="440" Height="420" Margin="8,0,0,60"
+                            HorizontalAlignment="Left" VerticalAlignment="Bottom"/>
+            <ContentControl x:Name="DiscordBridge_ForwardPopout" Grid.Column="1" Grid.ColumnSpan="2" Width="480" Margin="8,24"
+                            HorizontalAlignment="Center" VerticalAlignment="Center"/>
+        </Grid>
+        <DataTemplate.Triggers>
+            <DataTrigger Binding="{Binding FriendsShown}" Value="True">
+                <Setter TargetName="DiscordBridge_Chat" Property="Visibility" Value="Collapsed"/><Setter TargetName="DiscordBridge_FriendsView" Property="Visibility" Value="Visible"/>
+            </DataTrigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+
+    <!-- ===== Rail: Home (its mention badge and unread pill), then the servers ===== -->
+    <DataTemplate x:Key="DiscordBridge_Composite_ServerColumn">
+        <DockPanel Width="72" Background="{DynamicResource DiscordBridge_RailBrush}">
+            <StackPanel DockPanel.Dock="Top" Margin="0,12,0,0">
+                <Grid x:Name="homeRow" Width="72" Height="48" Background="Transparent">
+                    <Border x:Name="pill" Width="4" Height="8" CornerRadius="0,4,4,0" HorizontalAlignment="Left" VerticalAlignment="Center" Background="{DynamicResource TextBrush}"/>
+                    <Border x:Name="home" Width="48" Height="48" CornerRadius="24" Background="{DynamicResource DiscordBridge_RowHoverBrush}">
+                        <ContentControl x:Name="DiscordBridge_HomeIcon" FontSize="22"/>
+                    </Border>
+                    <ContentControl Content="{Binding TotalMentions}" Style="{DynamicResource DiscordBridge_BadgeStyle}" IsHitTestVisible="False"
+                                    HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,8,-2"/>
+                </Grid>
+                <Border Width="32" Height="2" Margin="0,8" CornerRadius="1" Background="{DynamicResource PanelSeparatorBrush}"/>
+            </StackPanel>
+            <ContentControl x:Name="DiscordBridge_ServerRail"/>
+        </DockPanel>
+        <DataTemplate.Triggers>
+            <!-- Discord's pill: a dot while a DM is unread, taller on hover, full while Home is open -->
+            <DataTrigger Binding="{Binding UnreadDms}" Value="0"><Setter TargetName="pill" Property="Height" Value="0"/></DataTrigger>
+            <Trigger SourceName="homeRow" Property="IsMouseOver" Value="True">
+                <Setter TargetName="pill" Property="Height" Value="20"/>
+                <Setter TargetName="home" Property="CornerRadius" Value="16"/>
+                <Setter TargetName="home" Property="Background" Value="{DynamicResource DiscordBridge_RowSelectedBrush}"/>
+            </Trigger>
+            <DataTrigger Binding="{Binding AtHome}" Value="True">
+                <Setter TargetName="pill" Property="Height" Value="40"/>
+                <Setter TargetName="home" Property="CornerRadius" Value="16"/>
+                <Setter TargetName="home" Property="Background" Value="{DynamicResource DiscordBridge_RowSelectedBrush}"/>
+            </DataTrigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+
+    <!-- ===== Second column: Home (find, Friends, DMs) or the open server's channels; call, voice and user panels at the bottom ===== -->
+    <DataTemplate x:Key="DiscordBridge_Composite_ChannelColumn">
+        <DockPanel Background="{DynamicResource DiscordBridge_ColumnBrush}">
+            <Border DockPanel.Dock="Top" Style="{DynamicResource DiscordBridge_HeaderBarStyle}">
+                <Grid>
+                    <ContentControl x:Name="DiscordBridge_FindDm" Margin="10,0" VerticalAlignment="Center" Visibility="Collapsed"/>
+                    <ContentControl x:Name="DiscordBridge_OpenServerName" Margin="16,0" VerticalAlignment="Center" FontWeight="SemiBold"/>
+                </Grid>
+            </Border>
+            <StackPanel DockPanel.Dock="Bottom">
+                <ContentControl x:Name="DiscordBridge_WebBlockedBanner"/>
+                <ContentControl x:Name="DiscordBridge_CallBanner"/>
+                <ContentControl x:Name="DiscordBridge_ElsewhereBanner"/>
+                <ContentControl x:Name="DiscordBridge_VoicePanel"/>
+                <ContentControl x:Name="DiscordBridge_UserPanel"/>
+            </StackPanel>
+            <Grid>
+                <DockPanel x:Name="home" Visibility="Collapsed">
+                    <ContentControl x:Name="DiscordBridge_FriendsPageRow" DockPanel.Dock="Top" Margin="8,8,8,0"/>
+                    <DockPanel DockPanel.Dock="Top" Margin="18,16,8,4">   <!-- Discord's "Direct Messages  +": the + opens Select Friends -->
+                        <ContentControl x:Name="DiscordBridge_NewDmIcon" DockPanel.Dock="Right" VerticalAlignment="Center"/>
+                        <TextBlock Text="{DynamicResource LOCDiscordBridge_Dms}" Style="{DynamicResource DiscordBridge_CaptionStyle}" VerticalAlignment="Center"/>
+                    </DockPanel>
+                    <ContentControl x:Name="DiscordBridge_Dms" Margin="0,0,0,8"/>
+                </DockPanel>
+                <DockPanel x:Name="server">
+                    <ContentControl x:Name="DiscordBridge_Channels" Margin="0,8,0,8"/>
+                </DockPanel>
+            </Grid>
+        </DockPanel>
+        <DataTemplate.Triggers>
+            <DataTrigger Binding="{Binding AtHome}" Value="True">
+                <Setter TargetName="DiscordBridge_FindDm" Property="Visibility" Value="Visible"/><Setter TargetName="DiscordBridge_OpenServerName" Property="Visibility" Value="Collapsed"/>
+                <Setter TargetName="home" Property="Visibility" Value="Visible"/><Setter TargetName="server" Property="Visibility" Value="Collapsed"/>
+            </DataTrigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+
+    <!-- someone is calling: who, voice or video, Answer, Dismiss; a call that only goes on (you left it, it no longer rings) says so quietly, Join -->
+    <DataTemplate x:Key="DiscordBridge_Composite_CallBanner">
+        <Grid x:Name="banner" Margin="8" Visibility="Collapsed">
+        <!-- while it rings: a green edge that breathes -->
+        <Border x:Name="glow" CornerRadius="8" BorderThickness="2" BorderBrush="{DynamicResource DiscordBridge_StatusBrush_online}" Opacity="0" IsHitTestVisible="False" Panel.ZIndex="1"/>
+        <Border x:Name="bannerBack" Padding="8" CornerRadius="8" Background="{DynamicResource DiscordBridge_RowSelectedBrush}">
+            <DockPanel>
+                <ContentControl x:Name="DiscordBridge_IncomingCallAvatar" DockPanel.Dock="Left" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                <ContentControl x:Name="DiscordBridge_DismissIcon" DockPanel.Dock="Right" VerticalAlignment="Center"/>
+                <ContentControl x:Name="DiscordBridge_AnswerIcon" DockPanel.Dock="Right" VerticalAlignment="Center"/>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock x:Name="caption" Text="{DynamicResource LOCDiscordBridge_IncomingCall}" Style="{DynamicResource DiscordBridge_CaptionStyle}"/>
+                    <ContentControl x:Name="DiscordBridge_IncomingCall" FontWeight="SemiBold"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+        </Grid>
+        <DataTemplate.Triggers>
+            <DataTrigger Binding="{Binding HasIncomingCall}" Value="True"><Setter TargetName="banner" Property="Visibility" Value="Visible"/></DataTrigger>
+            <!-- the open DM shows the waiting call itself (CallView) -->
+            <DataTrigger Binding="{Binding IncomingHere}" Value="True"><Setter TargetName="banner" Property="Visibility" Value="Collapsed"/></DataTrigger>
+            <DataTrigger Binding="{Binding HasIncomingVideoCall}" Value="True"><Setter TargetName="caption" Property="Text" Value="{DynamicResource LOCDiscordBridge_Note_VideoCall}"/></DataTrigger>
+            <DataTrigger Binding="{Binding Ringing}" Value="False">
+                <Setter TargetName="caption" Property="Text" Value="{DynamicResource LOCDiscordBridge_OngoingCall}"/>
+                <Setter TargetName="bannerBack" Property="Background" Value="{DynamicResource DiscordBridge_RowHoverBrush}"/>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Ringing}" Value="True">
+                <DataTrigger.EnterActions>
+                    <BeginStoryboard x:Name="ring">
+                        <Storyboard RepeatBehavior="Forever" AutoReverse="True">
+                            <DoubleAnimation Storyboard.TargetName="glow" Storyboard.TargetProperty="Opacity" From="0.15" To="1" Duration="0:0:0.8"/>
+                        </Storyboard>
+                    </BeginStoryboard>
+                </DataTrigger.EnterActions>
+                <DataTrigger.ExitActions><StopStoryboard BeginStoryboardName="ring"/></DataTrigger.ExitActions>
+            </DataTrigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+
+    <!-- a popup of Discord's over the web session's page (off-screen: nobody sees it) takes what the plugin presses there: open the page, close it -->
+    <DataTemplate x:Key="DiscordBridge_Composite_WebBlockedBanner">
+        <Border x:Name="banner" Margin="8" Padding="8" CornerRadius="8" Background="{DynamicResource DiscordBridge_RowHoverBrush}"
+                BorderThickness="2,0,0,0" BorderBrush="{DynamicResource DiscordBridge_StatusBrush_dnd}" Visibility="Collapsed">
+            <DockPanel>
+                <ContentControl x:Name="DiscordBridge_DiscordWindowIcon" DockPanel.Dock="Right" VerticalAlignment="Center"/>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="{DynamicResource LOCDiscordBridge_WebBlocked}" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                    <TextBlock Text="{DynamicResource LOCDiscordBridge_WebBlocked_Hint}" Style="{DynamicResource DiscordBridge_CaptionStyle}" TextWrapping="Wrap"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+        <DataTemplate.Triggers>
+            <DataTrigger Binding="{Binding WebBlocked}" Value="True"><Setter TargetName="banner" Property="Visibility" Value="Visible"/></DataTrigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+
+    <!-- in voice on another device: the room, your row there (its mute / deafen marks are that device's), Join here moves the call to this session -->
+    <DataTemplate x:Key="DiscordBridge_Composite_ElsewhereBanner">
+        <Border x:Name="banner" Margin="8" Padding="8" CornerRadius="8" Background="{DynamicResource DiscordBridge_RowHoverBrush}" Visibility="Collapsed">
+            <DockPanel>
+                <ContentControl x:Name="DiscordBridge_JoinHereIcon" DockPanel.Dock="Right" VerticalAlignment="Center"/>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="{DynamicResource LOCDiscordBridge_VoiceElsewhere}" Style="{DynamicResource DiscordBridge_CaptionStyle}"/>
+                    <ContentControl x:Name="DiscordBridge_VoiceElsewhere" FontWeight="SemiBold"/>
+                    <ContentControl Content="{Binding VoiceElsewhereMe}" ContentTemplate="{DynamicResource DiscordBridge_DefaultTemplate_VoiceUsers}" Margin="0,4,0,0"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+        <DataTemplate.Triggers>
+            <DataTrigger Binding="{Binding InVoiceElsewhere}" Value="True"><Setter TargetName="banner" Property="Visibility" Value="Visible"/></DataTrigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+
+    <!-- connected voice: where, leave, camera / share (its picker is the SharePopout) / soundboard (SoundboardPopout), who is there -->
+    <DataTemplate x:Key="DiscordBridge_Composite_VoicePanel">
+        <Border x:Name="panel" Padding="8" BorderThickness="0,1,0,0" BorderBrush="{DynamicResource PanelSeparatorBrush}" Background="{DynamicResource DiscordBridge_RailBrush}" Visibility="Collapsed">
+            <StackPanel>
+                <DockPanel>
+                    <ContentControl x:Name="DiscordBridge_LeaveIcon" DockPanel.Dock="Right" VerticalAlignment="Center"/>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="{DynamicResource LOCDiscordBridge_VoiceConnected}" Foreground="{DynamicResource DiscordBridge_StatusBrush_online}" FontWeight="SemiBold"/>
+                        <ContentControl x:Name="DiscordBridge_VoiceChannel" Opacity="0.75"/>
+                    </StackPanel>
+                </DockPanel>
+                <UniformGrid Rows="1" Margin="0,6,0,0">
+                    <ContentControl x:Name="DiscordBridge_CameraIcon"/>
+                    <ContentControl x:Name="DiscordBridge_ShareIcon"/>
+                    <ContentControl x:Name="DiscordBridge_SoundboardPanelIcon"/>
+                </UniformGrid>
+                <ContentControl x:Name="DiscordBridge_VoiceUsers" MaxHeight="140" Margin="0,6,0,0"/>
+            </StackPanel>
+        </Border>
+        <DataTemplate.Triggers>
+            <DataTrigger Binding="{Binding InVoice}" Value="True"><Setter TargetName="panel" Property="Visibility" Value="Visible"/></DataTrigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+
+    <!-- ===== Screen Share (Discord's dialog): Applications / Screens tabs, share audio when the web session shares, the tiles ===== -->
+    <DataTemplate x:Key="DiscordBridge_Composite_SharePopout">
+        <ContentControl x:Name="popout" Style="{DynamicResource DiscordBridge_PopoutStyle}" Tag="share" MaxHeight="560" Visibility="Collapsed">
+            <DockPanel>
+                <ContentControl DockPanel.Dock="Top" Style="{DynamicResource DiscordBridge_PopoutHeaderStyle}" Content="{DynamicResource LOCDiscordBridge_SharePopoutTitle}"/>
+                <DockPanel DockPanel.Dock="Top" Margin="12,8,12,8">
+                    <ContentControl x:Name="DiscordBridge_ShareAudio" DockPanel.Dock="Right" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <ContentControl x:Name="DiscordBridge_ShareWindowsTab" Margin="0,0,4,0"/>
+                        <ContentControl x:Name="DiscordBridge_ShareScreensTab"/>
+                    </StackPanel>
+                </DockPanel>
+                <ContentControl x:Name="DiscordBridge_FindShare" DockPanel.Dock="Top" Margin="12,0,12,8"/>
+                <ContentControl x:Name="DiscordBridge_ShareSources" Margin="12,0,4,4"/>
+            </DockPanel>
+        </ContentControl>
+        <DataTemplate.Triggers>
+            <DataTrigger Binding="{Binding ShareShown}" Value="True"><Setter TargetName="popout" Property="Visibility" Value="Visible"/></DataTrigger>
+            <DataTrigger Binding="{Binding ShareAudioApplies}" Value="False"><Setter TargetName="DiscordBridge_ShareAudio" Property="Visibility" Value="Collapsed"/></DataTrigger>
+            <DataTrigger Binding="{Binding ShareTabScreens}" Value="True"><Setter TargetName="DiscordBridge_FindShare" Property="Visibility" Value="Collapsed"/></DataTrigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+
+    <!-- you: avatar with your status dot, name, custom status (else which source the lists come from); mute, deafen, settings -->
+    <DataTemplate x:Key="DiscordBridge_Composite_UserPanel">
+        <Border Height="52" Padding="8,0" Background="{DynamicResource DiscordBridge_RailBrush}">
+            <DockPanel>
+                <Grid DockPanel.Dock="Left" Margin="0,0,8,0" VerticalAlignment="Center" ToolTip="{Binding MyStatusLabel}">
+                    <ContentControl x:Name="DiscordBridge_MyAvatar"/>
+                    <Ellipse Style="{DynamicResource DiscordBridge_StatusDotStyle}" Tag="{Binding MyStatus}" Width="12" Height="12" Stroke="{DynamicResource DiscordBridge_RailBrush}" StrokeThickness="2"/>
+                </Grid>
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                    <ContentControl x:Name="DiscordBridge_MuteIcon"/>
+                    <ContentControl x:Name="DiscordBridge_DeafenIcon"/>
+                    <ContentControl x:Name="DiscordBridge_SettingsPanelIcon"/>
+                </StackPanel>
+                <StackPanel VerticalAlignment="Center">
+                    <ContentControl x:Name="DiscordBridge_MyName" FontWeight="SemiBold"/>
+                    <ContentControl x:Name="DiscordBridge_CustomStatus" Opacity="0.7" Visibility="Collapsed"/>
+                    <ContentControl x:Name="DiscordBridge_DataSource" Opacity="0.6"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+        <DataTemplate.Triggers>
+            <DataTrigger Binding="{Binding HasCustomStatus}" Value="True">
+                <Setter TargetName="DiscordBridge_CustomStatus" Property="Visibility" Value="Visible"/><Setter TargetName="DiscordBridge_DataSource" Property="Visibility" Value="Collapsed"/>
+            </DataTrigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+
+    <!-- ===== Chat: header, messages (posts while a forum is open), composer; popouts float over it ===== -->
+    <!-- what is open, as Discord's header names it: a DM = the person's avatar with presence (a group DM: its icon, or two members stacked);
+         a channel = its kind's icon (OpenChannelRow); a thread = its parent's icon and name (a press opens it) › the thread's icon; then OpenTitle -->
+    <DataTemplate x:Key="DiscordBridge_Composite_ChatTitle">
+        <DockPanel VerticalAlignment="Center">
+            <Grid x:Name="dm" DockPanel.Dock="Left" Width="24" Height="24" Margin="0,0,8,0" DataContext="{Binding OpenDm}">
+                <ContentControl x:Name="avatar" Style="{DynamicResource DiscordBridge_AvatarInitialStyle}" FontSize="11" Content="{Binding Name}" Tag="{Binding AvatarUrl}"/>
+                <Ellipse x:Name="first" Width="16" Height="16" HorizontalAlignment="Left" VerticalAlignment="Top" Style="{DynamicResource DiscordBridge_AvatarStyle}" Tag="{Binding AvatarUrls[0], FallbackValue={x:Null}}" Visibility="Collapsed"/>
+                <Ellipse x:Name="second" Width="16" Height="16" HorizontalAlignment="Right" VerticalAlignment="Bottom" Style="{DynamicResource DiscordBridge_AvatarStyle}" Tag="{Binding AvatarUrls[1], FallbackValue={x:Null}}" Visibility="Collapsed"/>
+                <Ellipse Style="{DynamicResource DiscordBridge_StatusDotStyle}" Width="9" Height="9" Tag="{Binding Status}"/>
+            </Grid>
+            <StackPanel x:Name="parent" DockPanel.Dock="Left" Orientation="Horizontal" DataContext="{Binding OpenParent}">
+                <Button Style="{DynamicResource DiscordBridge_FlatButtonStyle}" CommandParameter="{Binding OpenCommand}" ToolTip="{Binding Name}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Style="{DynamicResource DiscordBridge_ChannelIconStyle}" Margin="0,0,6,0"/>
+                        <TextBlock x:Name="parentName" Style="{DynamicResource DiscordBridge_RichTextStyle}" Tag="{Binding Name}" Foreground="{DynamicResource TextBrushDarker}" FontWeight="SemiBold" MaxWidth="240"
+                                   TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+                <TextBlock Text="&#xE76C;" FontFamily="{DynamicResource DiscordBridge_IconFont}" FontSize="10" Foreground="{DynamicResource TextBrushDarker}" Margin="8,0" VerticalAlignment="Center"/>
+            </StackPanel>
+            <TextBlock x:Name="icon" DockPanel.Dock="Left" Style="{DynamicResource DiscordBridge_ChannelIconStyle}" DataContext="{Binding OpenChannelRow}" Margin="0,0,6,0"/>
+            <TextBlock Style="{DynamicResource DiscordBridge_RichTextStyle}" Tag="{Binding OpenTitle}" Foreground="{DynamicResource TextBrush}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+        </DockPanel>
+        <DataTemplate.Triggers>
+            <DataTrigger Binding="{Binding OpenDm}" Value="{x:Null}"><Setter TargetName="dm" Property="Visibility" Value="Collapsed"/></DataTrigger>
+            <DataTrigger Binding="{Binding OpenDm.HasStackedAvatars}" Value="True">
+                <Setter TargetName="avatar" Property="Tag" Value="{x:Null}"/><Setter TargetName="first" Property="Visibility" Value="Visible"/><Setter TargetName="second" Property="Visibility" Value="Visible"/>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding OpenParent}" Value="{x:Null}"><Setter TargetName="parent" Property="Visibility" Value="Collapsed"/></DataTrigger>
+            <DataTrigger Binding="{Binding OpenChannelRow}" Value="{x:Null}"><Setter TargetName="icon" Property="Visibility" Value="Collapsed"/></DataTrigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+    <DataTemplate x:Key="DiscordBridge_Composite_ChatHeader">
+        <Border Style="{DynamicResource DiscordBridge_HeaderBarStyle}" Padding="8,0">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                    <ContentControl x:Name="DiscordBridge_CallIcon"/>
+                    <ContentControl x:Name="DiscordBridge_VideoCallIcon"/>
+                    <ContentControl x:Name="DiscordBridge_ThreadsPanelIcon"/>
+                    <ContentControl x:Name="DiscordBridge_PinsPanelIcon"/>
+                    <ContentControl x:Name="DiscordBridge_MemberListIcon"/>
+                    <ContentControl x:Name="DiscordBridge_SearchPanelIcon"/>
+                    <Grid>
+                        <ContentControl x:Name="DiscordBridge_NotificationsPanelIcon"/>
+                        <ContentControl Content="{Binding UnseenNotifications}" Style="{DynamicResource DiscordBridge_BadgeStyle}" IsHitTestVisible="False"
+                                        HorizontalAlignment="Right" VerticalAlignment="Bottom" RenderTransform="0.8,0,0,0.8,4,2"/>
+                    </Grid>
+                </StackPanel>
+                <ContentControl x:Name="DiscordBridge_BackIcon" DockPanel.Dock="Left" VerticalAlignment="Center"/>
+                <ContentControl x:Name="DiscordBridge_NewMessages" DockPanel.Dock="Right" Margin="8,0" VerticalAlignment="Center" Opacity="0.6"/>
+                <ContentControl x:Name="DiscordBridge_ChatTitle" VerticalAlignment="Center" Margin="8,0,0,0"/>
+            </DockPanel>
+        </Border>
+        <DataTemplate.Triggers>
+            <DataTrigger Binding="{Binding NewMessageCount}" Value="0"><Setter TargetName="DiscordBridge_NewMessages" Property="Visibility" Value="Collapsed"/></DataTrigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+
+    <DataTemplate x:Key="DiscordBridge_Composite_Chat">
+        <Grid>
+            <DockPanel>
+                <ContentControl x:Name="DiscordBridge_ChatHeader" DockPanel.Dock="Top"/>
+                <!-- a forum's cards (left) and the conversation (right): one or the other, or both while a post is open beside its forum (PostBeside,
+                     Discord's card press; its side panel header carries the post's title, Open in full view and Close) -->
+                <Grid>
+                    <Grid.ColumnDefinitions><ColumnDefinition x:Name="forumCol" Width="*"/><ColumnDefinition x:Name="postCol" Width="0"/></Grid.ColumnDefinitions>
+                    <DockPanel x:Name="forum" Margin="16,8">
+                        <ContentControl x:Name="DiscordBridge_FindPost" DockPanel.Dock="Top" Margin="0,0,0,8"/>
+                        <ContentControl x:Name="DiscordBridge_Posts"/>
+                    </DockPanel>
+                    <Border x:Name="post" Grid.Column="1" BorderThickness="0" BorderBrush="{DynamicResource PanelSeparatorBrush}" Visibility="Collapsed">
+                        <DockPanel>
+                            <Border x:Name="panelHead" DockPanel.Dock="Top" Style="{DynamicResource DiscordBridge_HeaderBarStyle}" Padding="16,0,8,0" Visibility="Collapsed">
+                                <DockPanel>
+                                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                                        <ContentControl x:Name="DiscordBridge_PostFullIcon"/>
+                                        <ContentControl x:Name="DiscordBridge_PostCloseIcon"/>
+                                    </StackPanel>
+                                    <TextBlock Style="{DynamicResource DiscordBridge_RichTextStyle}" Tag="{Binding OpenPostCard.Title}" Foreground="{DynamicResource TextBrush}" FontWeight="SemiBold"
+                                               TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+                                </DockPanel>
+                            </Border>
+                            <ContentControl x:Name="DiscordBridge_Composer" DockPanel.Dock="Bottom"/>
+                            <!-- a forum post's original post (OpenPostCard), however the thread was opened: your DiscordBridge_Template_Posts, else the built-in card -->
+                            <Border x:Name="postCard" DockPanel.Dock="Top" Margin="16,8,16,0" Padding="16,12" CornerRadius="8" Background="{DynamicResource DiscordBridge_RowHoverBrush}">
+                                <ContentControl Style="{DynamicResource DiscordBridge_RowStyle}" Tag="Posts" Content="{Binding OpenPostCard}"/>
+                            </Border>
+                            <Grid>
+                                <!-- the call's videos above the conversation, as Discord's call view; Full view (CallExpanded) gives it the whole column -->
+                                <Grid.RowDefinitions><RowDefinition x:Name="callRow" Height="Auto"/><RowDefinition x:Name="chatRow" Height="*"/></Grid.RowDefinitions>
+                                <ContentControl x:Name="DiscordBridge_CallView" MinHeight="240" Visibility="Collapsed"/>
+                                <ContentControl x:Name="DiscordBridge_Messages" Grid.Row="1" Margin="0,0,0,12"/>
+                                <!-- another conversation open during a call with video: Discord's picture-in-picture, small in the corner; a click opens the call view -->
+                                <Button x:Name="pip" Grid.Row="1" Width="320" Height="180" Margin="0,0,24,20" HorizontalAlignment="Right" VerticalAlignment="Bottom"
+                                        Style="{DynamicResource DiscordBridge_FlatButtonStyle}" Padding="0" Cursor="Hand" Visibility="Collapsed"
+                                        ToolTip="{Binding PipVideo.Name}" CommandParameter="{Binding PipVideo.FocusCommand}" Command="{DynamicResource DiscordBridge_RunCommand}">
+                                    <Grid>
+                                        <Border CornerRadius="8" Background="Black"/>
+                                        <Image Style="{DynamicResource DiscordBridge_LiveImageStyle}" Tag="{Binding PipVideo.Live}" Margin="1"/>
+                                        <Border Margin="8" Padding="8,2" CornerRadius="10" Background="#B0000000" HorizontalAlignment="Left" VerticalAlignment="Bottom">
+                                            <TextBlock Style="{DynamicResource DiscordBridge_RichTextStyle}" Tag="{Binding PipVideo.Name}" Foreground="White" FontWeight="SemiBold"/>
+                                        </Border>
+                                    </Grid>
+                                </Button>
+                                <!-- inside the chat area: its bottom is the composer's top, banner or not -->
+                                <ContentControl x:Name="DiscordBridge_EmojiPopout" Grid.Row="1" Width="440" Height="420" Margin="0,0,16,8" HorizontalAlignment="Right" VerticalAlignment="Bottom"/>
+                                <ContentControl x:Name="DiscordBridge_GifPopout" Grid.Row="1" Width="440" Height="420" Margin="0,0,16,8" HorizontalAlignment="Right" VerticalAlignment="Bottom"/>
+                                <ContentControl x:Name="DiscordBridge_StickerPopout" Grid.Row="1" Width="440" Height="420" Margin="0,0,16,8" HorizontalAlignment="Right" VerticalAlignment="Bottom"/>
+                            </Grid>
+                        </DockPanel>
+                    </Border>
+                </Grid>
+            </DockPanel>
+            <ContentControl x:Name="DiscordBridge_PinsPopout" Width="440" Margin="0,52,16,0" HorizontalAlignment="Right" VerticalAlignment="Top"/>
+            <ContentControl x:Name="DiscordBridge_ThreadsPopout" Width="440" Margin="0,52,16,0" HorizontalAlignment="Right" VerticalAlignment="Top"/>
+            <ContentControl x:Name="DiscordBridge_SearchPopout" Width="440" Margin="0,52,16,0" HorizontalAlignment="Right" VerticalAlignment="Top"/>
+            <ContentControl x:Name="DiscordBridge_NotificationsPopout" Width="380" Margin="0,52,16,0" HorizontalAlignment="Right" VerticalAlignment="Top"/>
+            <ContentControl x:Name="DiscordBridge_ReactorsPopout" Width="320" Margin="0,52,16,0" HorizontalAlignment="Right" VerticalAlignment="Top"/>
+        </Grid>
+        <DataTemplate.Triggers>
+            <!-- no forum open: the conversation and its message box (a forum alone has none: Discord shows "Search or create a post" instead) -->
+            <DataTrigger Binding="{Binding OpenForum}" Value="{x:Null}">
+                <Setter TargetName="forum" Property="Visibility" Value="Collapsed"/><Setter TargetName="forumCol" Property="Width" Value="0"/>
+                <Setter TargetName="post" Property="Visibility" Value="Visible"/><Setter TargetName="postCol" Property="Width" Value="*"/>
+            </DataTrigger>
+            <!-- a post beside its forum: the cards keep the left, the post its side panel -->
+            <DataTrigger Binding="{Binding PostBeside}" Value="True">
+                <Setter TargetName="forumCol" Property="Width" Value="2*"/><Setter TargetName="postCol" Property="Width" Value="3*"/>
+                <Setter TargetName="post" Property="Visibility" Value="Visible"/><Setter TargetName="post" Property="BorderThickness" Value="1,0,0,0"/>
+                <Setter TargetName="panelHead" Property="Visibility" Value="Visible"/>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding OpenPostCard}" Value="{x:Null}"><Setter TargetName="postCard" Property="Visibility" Value="Collapsed"/></DataTrigger>
+            <!-- with video the call takes 3/5 of the column, the conversation the rest (Discord's call view over its chat) -->
+            <!-- no video: the call area at its own height (avatars / the waiting call), the chat under it -->
+            <DataTrigger Binding="{Binding CallShown}" Value="True"><Setter TargetName="DiscordBridge_CallView" Property="Visibility" Value="Visible"/></DataTrigger>
+            <DataTrigger Binding="{Binding HasCallVideo}" Value="True">
+                <Setter TargetName="DiscordBridge_CallView" Property="Visibility" Value="Visible"/><Setter TargetName="callRow" Property="Height" Value="3*"/><Setter TargetName="chatRow" Property="Height" Value="2*"/>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding HasPip}" Value="True"><Setter TargetName="pip" Property="Visibility" Value="Visible"/></DataTrigger>
+            <!-- an emoji / GIF / sticker popout covers the corner: the small video steps aside -->
+            <DataTrigger Binding="{Binding EmojiShown}" Value="True"><Setter TargetName="pip" Property="Visibility" Value="Collapsed"/></DataTrigger>
+            <DataTrigger Binding="{Binding GifsShown}" Value="True"><Setter TargetName="pip" Property="Visibility" Value="Collapsed"/></DataTrigger>
+            <DataTrigger Binding="{Binding StickersShown}" Value="True"><Setter TargetName="pip" Property="Visibility" Value="Collapsed"/></DataTrigger>
+            <!-- Full view: the call takes the column, the conversation and its box step aside (listed after the forum rule: it wins) -->
+            <MultiDataTrigger>
+                <MultiDataTrigger.Conditions><Condition Binding="{Binding HasCallVideo}" Value="True"/><Condition Binding="{Binding CallExpanded}" Value="True"/></MultiDataTrigger.Conditions>
+                <Setter TargetName="callRow" Property="Height" Value="*"/><Setter TargetName="chatRow" Property="Height" Value="0"/>
+                <Setter TargetName="DiscordBridge_Composer" Property="Visibility" Value="Collapsed"/>
+                <Setter TargetName="DiscordBridge_Messages" Property="Visibility" Value="Collapsed"/><Setter TargetName="forum" Property="Visibility" Value="Collapsed"/>
+                <Setter TargetName="postCard" Property="Visibility" Value="Collapsed"/>
+            </MultiDataTrigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+
+    <!-- ===== Call view (Discord's): the videos as a grid, or one focused large with the others in a strip; without video the people in the call
+         as large avatars; a call waiting in the open DM = the caller with Join Call / Join Video Call / Dismiss; the call bar while you are in it ===== -->
+    <DataTemplate x:Key="DiscordBridge_Composite_CallView">
+        <Border Background="{DynamicResource DiscordBridge_RailBrush}" BorderThickness="0,0,0,1" BorderBrush="{DynamicResource PanelSeparatorBrush}">
+            <DockPanel Margin="12,12,12,8">
+                <!-- the call bar: what Discord's has, centered; Full view at the right -->
+                <Grid x:Name="bar" DockPanel.Dock="Bottom" Margin="0,8,0,0" Visibility="Collapsed">
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                        <ContentControl x:Name="DiscordBridge_CameraIcon" Margin="4,0" FontSize="18"/>
+                        <ContentControl x:Name="DiscordBridge_ShareIcon" Margin="4,0" FontSize="18"/>
+                        <ContentControl x:Name="DiscordBridge_MuteIcon" Margin="4,0" FontSize="18"/>
+                        <ContentControl x:Name="DiscordBridge_DeafenIcon" Margin="4,0" FontSize="18"/>
+                        <ContentControl x:Name="DiscordBridge_LeaveIcon" Margin="12,0,4,0" FontSize="18"/>
+                    </StackPanel>
+                    <ContentControl x:Name="DiscordBridge_CallExpandIcon" HorizontalAlignment="Right" FontSize="16"/>
+                </Grid>
+                <!-- with videos: the people without a camera (you, watching a stream), as Discord keeps their tiles -->
+                <ContentControl x:Name="avatars" DockPanel.Dock="Bottom" Margin="0,6,0,0" HorizontalAlignment="Center" Visibility="Collapsed">
+                    <ContentControl x:Name="DiscordBridge_CallAvatars" MaxHeight="72"/>
+                </ContentControl>
+                <!-- focused: the others under it -->
+                <ContentControl x:Name="strip" DockPanel.Dock="Bottom" Margin="0,8,0,0" Visibility="Collapsed">
+                    <ContentControl x:Name="DiscordBridge_VideoStrip" MaxHeight="104" HorizontalAlignment="Center"/>
+                </ContentControl>
+                <Grid>
+                    <ContentControl x:Name="DiscordBridge_VideoFeeds" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch"/>
+                    <!-- no video: who is in the call -->
+                    <ContentControl x:Name="DiscordBridge_CallUsers" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,16" Visibility="Collapsed"/>
+                    <!-- a call waits in this DM: the caller, Discord's words, Join Call / Join Video Call / Dismiss -->
+                    <StackPanel x:Name="incoming" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,16" Visibility="Collapsed">
+                        <!-- while it rings: two rings swell out of the avatar and fade, one after the other (Discord's ringing pulse) -->
+                        <Grid Width="88" Height="88" HorizontalAlignment="Center">
+                            <Ellipse x:Name="pulse1" Stroke="{DynamicResource DiscordBridge_StatusBrush_online}" StrokeThickness="3" Opacity="0" RenderTransformOrigin="0.5,0.5">
+                                <Ellipse.RenderTransform><ScaleTransform/></Ellipse.RenderTransform>
+                            </Ellipse>
+                            <Ellipse x:Name="pulse2" Stroke="{DynamicResource DiscordBridge_StatusBrush_online}" StrokeThickness="3" Opacity="0" RenderTransformOrigin="0.5,0.5">
+                                <Ellipse.RenderTransform><ScaleTransform/></Ellipse.RenderTransform>
+                            </Ellipse>
+                            <ContentControl Style="{DynamicResource DiscordBridge_AvatarInitialStyle}" FontSize="32" Content="{Binding IncomingCallName}" Tag="{Binding IncomingCallAvatar}"/>
+                        </Grid>
+                        <ContentControl x:Name="DiscordBridge_IncomingCall" HorizontalAlignment="Center" Margin="0,10,0,0" FontSize="16" FontWeight="SemiBold"/>
+                        <TextBlock x:Name="caption" Text="{DynamicResource LOCDiscordBridge_IncomingCall}" Style="{DynamicResource DiscordBridge_CaptionStyle}" HorizontalAlignment="Center" Margin="0,2,0,12"/>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                            <ContentControl x:Name="DiscordBridge_AnswerIcon" Margin="6,0" FontSize="20"/>
+                            <ContentControl x:Name="DiscordBridge_AnswerVideoIcon" Margin="6,0" FontSize="20"/>
+                            <ContentControl x:Name="DiscordBridge_DismissIcon" Margin="6,0" FontSize="20"/>
+                        </StackPanel>
+                    </StackPanel>
+                    <!-- one video large: the picture fills the area keeping its shape; a click goes back to the grid -->
+                    <Button x:Name="focus" Style="{DynamicResource DiscordBridge_FlatButtonStyle}" Visibility="Collapsed" Cursor="Hand" Padding="0"
+                            HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
+                            CommandParameter="{Binding FocusedVideo.FocusCommand}" Command="{DynamicResource DiscordBridge_RunCommand}">
+                        <Grid>
+                            <Border CornerRadius="8" Background="Black"/>
+                            <Image Style="{DynamicResource DiscordBridge_LiveImageStyle}" Tag="{Binding FocusedVideo.Live}" Margin="1"/>
+                            <Border Margin="10" Padding="10,4" CornerRadius="14" Background="#B0000000" HorizontalAlignment="Left" VerticalAlignment="Bottom">
+                                <TextBlock Style="{DynamicResource DiscordBridge_RichTextStyle}" Tag="{Binding FocusedVideo.Name}" Foreground="White" FontWeight="SemiBold"/>
+                            </Border>
+                        </Grid>
+                    </Button>
+                </Grid>
+            </DockPanel>
+        </Border>
+        <DataTemplate.Triggers>
+            <DataTrigger Binding="{Binding CallHere}" Value="True"><Setter TargetName="bar" Property="Visibility" Value="Visible"/></DataTrigger>
+            <DataTrigger Binding="{Binding HasCallVideo}" Value="True"><Setter TargetName="bar" Property="Visibility" Value="Visible"/></DataTrigger>
+            <DataTrigger Binding="{Binding HasCallAvatars}" Value="True"><Setter TargetName="avatars" Property="Visibility" Value="Visible"/></DataTrigger>
+            <!-- a picture-in-picture video is the chat's corner video (Chat composite), never drawn here -->
+            <DataTrigger Binding="{Binding HasCallVideo}" Value="False"><Setter TargetName="DiscordBridge_VideoFeeds" Property="Visibility" Value="Collapsed"/></DataTrigger>
+            <MultiDataTrigger>
+                <MultiDataTrigger.Conditions><Condition Binding="{Binding HasCallVideo}" Value="False"/><Condition Binding="{Binding CallHere}" Value="True"/></MultiDataTrigger.Conditions>
+                <Setter TargetName="DiscordBridge_CallUsers" Property="Visibility" Value="Visible"/>
+            </MultiDataTrigger>
+            <MultiDataTrigger>
+                <MultiDataTrigger.Conditions><Condition Binding="{Binding CallHere}" Value="False"/><Condition Binding="{Binding IncomingHere}" Value="True"/></MultiDataTrigger.Conditions>
+                <Setter TargetName="incoming" Property="Visibility" Value="Visible"/>
+            </MultiDataTrigger>
+            <DataTrigger Binding="{Binding HasIncomingVideoCall}" Value="True"><Setter TargetName="caption" Property="Text" Value="{DynamicResource LOCDiscordBridge_Note_VideoCall}"/></DataTrigger>
+            <DataTrigger Binding="{Binding Ringing}" Value="False"><Setter TargetName="caption" Property="Text" Value="{DynamicResource LOCDiscordBridge_OngoingCall}"/></DataTrigger>
+            <DataTrigger Binding="{Binding Ringing}" Value="True">
+                <DataTrigger.EnterActions>
+                    <BeginStoryboard x:Name="ring">
+                        <Storyboard RepeatBehavior="Forever" Duration="0:0:1.6">
+                            <DoubleAnimation Storyboard.TargetName="pulse1" Storyboard.TargetProperty="RenderTransform.ScaleX" From="1" To="1.6" Duration="0:0:1.2"/>
+                            <DoubleAnimation Storyboard.TargetName="pulse1" Storyboard.TargetProperty="RenderTransform.ScaleY" From="1" To="1.6" Duration="0:0:1.2"/>
+                            <DoubleAnimation Storyboard.TargetName="pulse1" Storyboard.TargetProperty="Opacity" From="0.9" To="0" Duration="0:0:1.2"/>
+                            <DoubleAnimation Storyboard.TargetName="pulse2" Storyboard.TargetProperty="RenderTransform.ScaleX" From="1" To="1.6" BeginTime="0:0:0.4" Duration="0:0:1.2"/>
+                            <DoubleAnimation Storyboard.TargetName="pulse2" Storyboard.TargetProperty="RenderTransform.ScaleY" From="1" To="1.6" BeginTime="0:0:0.4" Duration="0:0:1.2"/>
+                            <DoubleAnimation Storyboard.TargetName="pulse2" Storyboard.TargetProperty="Opacity" From="0.9" To="0" BeginTime="0:0:0.4" Duration="0:0:1.2"/>
+                        </Storyboard>
+                    </BeginStoryboard>
+                </DataTrigger.EnterActions>
+                <DataTrigger.ExitActions><StopStoryboard BeginStoryboardName="ring"/></DataTrigger.ExitActions>
+            </DataTrigger>
+            <MultiDataTrigger>
+                <MultiDataTrigger.Conditions><Condition Binding="{Binding VideoFocused}" Value="True"/><Condition Binding="{Binding HasCallVideo}" Value="True"/></MultiDataTrigger.Conditions>
+                <Setter TargetName="DiscordBridge_VideoFeeds" Property="Visibility" Value="Collapsed"/>
+                <Setter TargetName="focus" Property="Visibility" Value="Visible"/><Setter TargetName="strip" Property="Visibility" Value="Visible"/>
+            </MultiDataTrigger>
+            <DataTrigger Binding="{Binding VideoStrip.Count}" Value="0"><Setter TargetName="strip" Property="Visibility" Value="Collapsed"/></DataTrigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+
+    <!-- the message box: @ / # / : suggestions above it, the older-messages bar, "Replying to …" bar (with the mention switch) while composing; in the box the
+         staged files (upload tray), then + | the text | the buttons. The side buttons sit in a 44 px band on the first line (Discord keeps them there
+         while the text grows); the text's 10 px margins center its first line in that band -->
+    <DataTemplate x:Key="DiscordBridge_Composite_Composer">
+        <StackPanel Margin="16,0,16,0">
+            <Border x:Name="suggestions" Padding="0,4" Margin="0,0,0,4" CornerRadius="8" Background="{DynamicResource PopupBackgroundBrush}" Visibility="Collapsed">
+                <ContentControl x:Name="DiscordBridge_ComposeSuggestions" MaxHeight="280"/>
+            </Border>
+            <!-- scrolled up: Discord's "You're viewing older messages" bar -->
+            <Border x:Name="older" Padding="12,2,4,2" Margin="0,0,0,4" CornerRadius="8" Background="{DynamicResource PopupBackgroundBrush}" Visibility="Collapsed">
+                <DockPanel>
+                    <ContentControl x:Name="DiscordBridge_JumpToPresent" DockPanel.Dock="Right"/>
+                    <TextBlock Text="{DynamicResource LOCDiscordBridge_ViewingOlder}" Foreground="{DynamicResource TextBrushDarker}" FontSize="{DynamicResource FontSizeSmall}" VerticalAlignment="Center"/>
+                </DockPanel>
+            </Border>
+            <!-- text selected in the box: Discord's formatting toolbar -->
+            <Border x:Name="format" Margin="0,0,0,4" HorizontalAlignment="Left" Visibility="Collapsed">
+                <ContentControl x:Name="DiscordBridge_FormatBar"/>
+            </Border>
+            <Border x:Name="composing" Padding="12,4" CornerRadius="8,8,0,0" Background="{DynamicResource DiscordBridge_ColumnBrush}" Visibility="Collapsed">
+                <DockPanel>
+                    <ContentControl x:Name="DiscordBridge_ComposeCancelIcon" DockPanel.Dock="Right"/>
+                    <ContentControl x:Name="DiscordBridge_ReplyPing" DockPanel.Dock="Right" Margin="8,0" VerticalAlignment="Center"/>
+                    <ContentControl x:Name="DiscordBridge_ComposeBanner" VerticalAlignment="Center"/>
+                </DockPanel>
+            </Border>
+            <Border Padding="8,0" CornerRadius="8" Background="{DynamicResource DiscordBridge_RowHoverBrush}">
+                <DockPanel>
+                    <StackPanel x:Name="tray" DockPanel.Dock="Top" Visibility="Collapsed">
+                        <ContentControl x:Name="DiscordBridge_ComposeAttachments" Margin="0,12,0,8"/>
+                        <Border Height="1" Margin="-8,0" Background="{DynamicResource DiscordBridge_ColumnBrush}"/>
+                    </StackPanel>
+                    <Grid DockPanel.Dock="Left" Height="44" VerticalAlignment="Top" Margin="0,0,4,0">
+                        <ContentControl x:Name="DiscordBridge_AttachIcon" VerticalAlignment="Center"/>
+                    </Grid>
+                    <StackPanel x:Name="sideButtons" DockPanel.Dock="Right" Orientation="Horizontal" Height="44" VerticalAlignment="Top" Margin="4,0,0,0">
+                        <ContentControl x:Name="DiscordBridge_GifPanelIcon" VerticalAlignment="Center"/>
+                        <ContentControl x:Name="DiscordBridge_StickerPanelIcon" VerticalAlignment="Center"/>
+                        <ContentControl x:Name="DiscordBridge_EmojiPanelIcon" VerticalAlignment="Center"/>
+                        <ContentControl x:Name="DiscordBridge_VoiceRecordIcon" VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <!-- recording a voice message: discard | the microphone's level | the time | send, in place of the text -->
+                    <StackPanel x:Name="sendVoice" DockPanel.Dock="Right" Orientation="Horizontal" Height="44" VerticalAlignment="Top" Margin="4,0,0,0" Visibility="Collapsed">
+                        <ContentControl x:Name="DiscordBridge_RecordingTime" VerticalAlignment="Center" Margin="0,0,8,0" FontSize="{DynamicResource FontSizeSmall}"/>
+                        <ContentControl x:Name="DiscordBridge_VoiceRecordDoneIcon" VerticalAlignment="Center" Margin="0,0,4,0"/>
+                        <ContentControl x:Name="DiscordBridge_VoiceRecordSendIcon" VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <DockPanel x:Name="recording" Height="44" Visibility="Collapsed">
+                        <ContentControl x:Name="DiscordBridge_VoiceRecordCancelIcon" DockPanel.Dock="Left" VerticalAlignment="Center"/>
+                        <ContentControl Style="{DynamicResource DiscordBridge_RecordingBarsStyle}" Margin="8,0" VerticalAlignment="Center"/>
+                    </DockPanel>
+                    <ContentControl x:Name="DiscordBridge_ComposeBox" Margin="0,10" MaxHeight="320" VerticalAlignment="Center"/>
+                </DockPanel>
+            </Border>
+            <!-- Discord's typing line: its own 24 px strip under the box, empty while nobody types; its character counter at the right once within 200 of the limit, red past it -->
+            <Grid Height="24">
+                <ContentControl x:Name="DiscordBridge_Typing" Margin="4,0" VerticalAlignment="Center" FontSize="{DynamicResource FontSizeSmall}"/>
+                <ContentControl x:Name="DiscordBridge_ComposeCount" Margin="4,0" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="{DynamicResource FontSizeSmall}"/>
+            </Grid>
+        </StackPanel>
+        <DataTemplate.Triggers>
+            <DataTrigger Binding="{Binding FindCompose.HasSuggestions}" Value="True"><Setter TargetName="suggestions" Property="Visibility" Value="Visible"/></DataTrigger>
+            <DataTrigger Binding="{Binding ViewingOlder}" Value="True"><Setter TargetName="older" Property="Visibility" Value="Visible"/></DataTrigger>
+            <DataTrigger Binding="{Binding Composing}" Value="True"><Setter TargetName="composing" Property="Visibility" Value="Visible"/></DataTrigger>
+            <!-- an edit is written in its row (Discord's inline editor): no bar over the message box -->
+            <DataTrigger Binding="{Binding EditingInRow}" Value="True"><Setter TargetName="composing" Property="Visibility" Value="Collapsed"/></DataTrigger>
+            <!-- a reaction: the emoji popout is the whole of it (owner: no bar); closing the popout ends it -->
+            <DataTrigger Binding="{Binding Reacting}" Value="True"><Setter TargetName="composing" Property="Visibility" Value="Collapsed"/></DataTrigger>
+            <!-- a forward: the Forward popout is the whole of it -->
+            <DataTrigger Binding="{Binding Forwarding}" Value="True"><Setter TargetName="composing" Property="Visibility" Value="Collapsed"/></DataTrigger>
+            <DataTrigger Binding="{Binding HasComposeSelection}" Value="True"><Setter TargetName="format" Property="Visibility" Value="Visible"/></DataTrigger>
+            <DataTrigger Binding="{Binding HasComposeAttachments}" Value="True"><Setter TargetName="tray" Property="Visibility" Value="Visible"/></DataTrigger>
+            <DataTrigger Binding="{Binding ComposeOverLimit}" Value="True"><Setter TargetName="DiscordBridge_ComposeCount" Property="Foreground" Value="{DynamicResource DiscordBridge_SendFailedBrush}"/></DataTrigger>
+            <DataTrigger Binding="{Binding RecordingVoice}" Value="True">
+                <Setter TargetName="recording" Property="Visibility" Value="Visible"/><Setter TargetName="sendVoice" Property="Visibility" Value="Visible"/>
+                <Setter TargetName="sideButtons" Property="Visibility" Value="Collapsed"/><Setter TargetName="DiscordBridge_ComposeBox" Property="Visibility" Value="Collapsed"/>
+            </DataTrigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+
+    <!-- ===== Formatting toolbar (Discord's, over a selection in the message box): bold, italic, strike | quote, code, spoiler; Ctrl+U underlines ===== -->
+    <DataTemplate x:Key="DiscordBridge_Composite_FormatBar">
+        <Border Padding="4,2" CornerRadius="8" Background="{DynamicResource PopupBackgroundBrush}">
+            <StackPanel Orientation="Horizontal">
+                <ContentControl x:Name="DiscordBridge_FormatBoldIcon"/>
+                <ContentControl x:Name="DiscordBridge_FormatItalicIcon"/>
+                <ContentControl x:Name="DiscordBridge_FormatStrikeIcon"/>
+                <Border Width="1" Margin="4,6" Background="{DynamicResource TextBrushDarker}" Opacity="0.4"/>
+                <ContentControl x:Name="DiscordBridge_FormatQuoteIcon"/>
+                <ContentControl x:Name="DiscordBridge_FormatCodeIcon"/>
+                <ContentControl x:Name="DiscordBridge_FormatSpoilerIcon"/>
+            </StackPanel>
+        </Border>
+    </DataTemplate>
+
+    <!-- ===== Members (while Discord's member list is shown) ===== -->
+    <DataTemplate x:Key="DiscordBridge_Composite_MembersColumn">
+        <DockPanel x:Name="column" Width="240" Background="{DynamicResource DiscordBridge_ColumnBrush}" Visibility="Collapsed">
+            <ContentControl x:Name="DiscordBridge_FindMember" DockPanel.Dock="Top" Margin="8"/>
+            <ContentControl x:Name="DiscordBridge_Members" Margin="0,0,0,8"/>
+        </DockPanel>
+        <DataTemplate.Triggers>
+            <DataTrigger Binding="{Binding MembersShown}" Value="True"><Setter TargetName="column" Property="Visibility" Value="Visible"/></DataTrigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+
+    <!-- ===== Friends page (in place of the chat while FriendsShown) ===== -->
+    <DataTemplate x:Key="DiscordBridge_Composite_FriendsView">
+        <DockPanel>
+            <Border DockPanel.Dock="Top" Style="{DynamicResource DiscordBridge_HeaderBarStyle}" Padding="8,0">
+                <DockPanel>
+                    <ContentControl x:Name="DiscordBridge_FriendsPageIcon" DockPanel.Dock="Left" VerticalAlignment="Center"/>
+                    <TextBlock DockPanel.Dock="Left" Text="{DynamicResource LOCDiscordBridge_Friends}" Foreground="{DynamicResource TextBrush}" FontWeight="SemiBold"
+                               VerticalAlignment="Center" Margin="8,0,16,0"/>
+                    <ContentControl x:Name="DiscordBridge_NewDmIcon" DockPanel.Dock="Right" VerticalAlignment="Center"/>   <!-- Discord's New Group DM -->
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <ContentControl x:Name="DiscordBridge_FriendsOnline" Margin="0,0,4,0"/>
+                        <ContentControl x:Name="DiscordBridge_FriendsAll" Margin="0,0,4,0"/>
+                        <ContentControl x:Name="DiscordBridge_FriendsPending" Margin="0,0,4,0"/>
+                        <ContentControl x:Name="DiscordBridge_FriendsBlocked" Margin="0,0,4,0"/>
+                        <ContentControl x:Name="DiscordBridge_FriendsAddFriend" Margin="4,0,0,0"/>
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+            <Grid>
+                <DockPanel x:Name="list">
+                    <ContentControl x:Name="DiscordBridge_FindFriend" DockPanel.Dock="Top" Margin="16,12,16,8"/>
+                    <ContentControl x:Name="DiscordBridge_FriendsCaption" DockPanel.Dock="Top" Margin="18,8,16,8" TextElement.FontSize="12" TextElement.FontWeight="SemiBold"/>
+                    <ContentControl x:Name="DiscordBridge_Friends" Margin="8,0,8,8"/>
+                </DockPanel>
+                <StackPanel x:Name="add" Margin="24,16" Visibility="Collapsed">   <!-- Discord's Add Friend: heading, one line, the box with its button, the outcome -->
+                    <TextBlock Text="{DynamicResource LOCDiscordBridge_AddFriendHeading}" Foreground="{DynamicResource TextBrush}" FontSize="18" FontWeight="SemiBold"/>
+                    <TextBlock Text="{DynamicResource LOCDiscordBridge_AddFriendExplain}" Foreground="{DynamicResource TextBrushDarker}" Margin="0,6,0,14" TextWrapping="Wrap"/>
+                    <DockPanel>
+                        <ContentControl x:Name="DiscordBridge_AddFriendSend" DockPanel.Dock="Right" Margin="8,0,0,0"/>
+                        <ContentControl x:Name="DiscordBridge_AddFriendBox"/>
+                    </DockPanel>
+                    <ContentControl x:Name="DiscordBridge_AddFriendResult" Margin="0,8,0,0"/>
+                </StackPanel>
+            </Grid>
+        </DockPanel>
+        <DataTemplate.Triggers>
+            <DataTrigger Binding="{Binding FriendsTabAdd}" Value="True">
+                <Setter TargetName="list" Property="Visibility" Value="Collapsed"/><Setter TargetName="add" Property="Visibility" Value="Visible"/>
+            </DataTrigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+
+    <!-- ===== Select Friends (Discord's New DM / New Group DM popout) ===== -->
+    <DataTemplate x:Key="DiscordBridge_Composite_NewDmPopout">
+        <ContentControl x:Name="popout" Style="{DynamicResource DiscordBridge_PopoutStyle}" Tag="newdm" MaxHeight="520" Visibility="Collapsed">
+            <DockPanel>
+                <ContentControl DockPanel.Dock="Top" Style="{DynamicResource DiscordBridge_PopoutHeaderStyle}" Content="{DynamicResource LOCDiscordBridge_NewDmTitle}"/>
+                <ContentControl x:Name="DiscordBridge_NewDmSearch" DockPanel.Dock="Top" Margin="12,8,12,8"/>
+                <ContentControl x:Name="DiscordBridge_NewDmCreate" DockPanel.Dock="Bottom" Margin="12,8,12,12"/>
+                <ContentControl x:Name="DiscordBridge_NewDmFriends" Margin="4,0"/>
+            </DockPanel>
+        </ContentControl>
+        <DataTemplate.Triggers>
+            <DataTrigger Binding="{Binding NewdmShown}" Value="True"><Setter TargetName="popout" Property="Visibility" Value="Visible"/></DataTrigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+
+    <!-- ===== Forward To (Discord's Forward modal): search, where to (a tick each, one chosen), the message forwarded, the optional message, Send ===== -->
+    <DataTemplate x:Key="DiscordBridge_Composite_ForwardPopout">
+        <ContentControl x:Name="popout" Style="{DynamicResource DiscordBridge_PopoutStyle}" Tag="forward" MaxHeight="600" Visibility="Collapsed">
+            <DockPanel>
+                <ContentControl DockPanel.Dock="Top" Style="{DynamicResource DiscordBridge_PopoutHeaderStyle}">
+                    <StackPanel>
+                        <TextBlock Text="{DynamicResource LOCDiscordBridge_ForwardTitle}" FontSize="16"/>
+                        <TextBlock Text="{DynamicResource LOCDiscordBridge_ForwardSubtitle}" Foreground="{DynamicResource TextBrushDarker}" FontWeight="Normal"
+                                   FontSize="{DynamicResource FontSizeSmall}" Margin="0,2,0,0" TextWrapping="Wrap"/>
+                    </StackPanel>
+                </ContentControl>
+                <ContentControl x:Name="DiscordBridge_ForwardSearchBox" DockPanel.Dock="Top" Margin="12,8,12,8"/>
+                <StackPanel DockPanel.Dock="Bottom" Margin="12,8,12,12">
+                    <!-- the message being forwarded: Discord's quote bar beside its author and text -->
+                    <Border BorderThickness="4,0,0,0" BorderBrush="{DynamicResource PanelSeparatorBrush}" CornerRadius="2" Padding="8,2" Margin="0,0,0,8">
+                        <StackPanel>
+                            <TextBlock Style="{DynamicResource DiscordBridge_RichTextStyle}" Tag="{Binding ForwardMessage.Author}" Foreground="{DynamicResource TextBrush}"
+                                       FontWeight="SemiBold" FontSize="{DynamicResource FontSizeSmall}" TextTrimming="CharacterEllipsis"/>
+                            <TextBlock x:Name="preview" Style="{DynamicResource DiscordBridge_RichTextStyle}" Tag="{Binding ForwardMessage.Parts}" Foreground="{DynamicResource TextBrushDarker}"
+                                       TextWrapping="Wrap" MaxHeight="60" TextTrimming="CharacterEllipsis"/>
+                        </StackPanel>
+                    </Border>
+                    <ContentControl x:Name="DiscordBridge_ForwardTextBox" Margin="0,0,0,8"/>
+                    <ContentControl x:Name="DiscordBridge_ForwardSend" HorizontalAlignment="Right"/>
+                </StackPanel>
+                <Grid>
+                    <ContentControl x:Name="DiscordBridge_ForwardDestinations" Margin="4,0"/>
+                    <TextBlock x:Name="empty" Text="{DynamicResource LOCDiscordBridge_ForwardEmpty}" Foreground="{DynamicResource TextBrushDarker}" Margin="16,8" Visibility="Collapsed"/>
+                </Grid>
+            </DockPanel>
+        </ContentControl>
+        <DataTemplate.Triggers>
+            <DataTrigger Binding="{Binding ForwardShown}" Value="True"><Setter TargetName="popout" Property="Visibility" Value="Visible"/></DataTrigger>
+            <DataTrigger Binding="{Binding ForwardMessage.Parts}" Value="{x:Null}"><Setter TargetName="preview" Property="Tag" Value="{Binding ForwardMessage.Text}"/></DataTrigger>
+            <DataTrigger Binding="{Binding ForwardDestinations.Count}" Value="0"><Setter TargetName="empty" Property="Visibility" Value="Visible"/></DataTrigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+
+    <!-- ===== Popouts (DiscordBridge_PopoutStyle, Tag = the panel: each closes on a click outside it or Esc) ===== -->
+    <DataTemplate x:Key="DiscordBridge_Composite_PinsPopout">
+        <ContentControl x:Name="popout" Style="{DynamicResource DiscordBridge_PopoutStyle}" Tag="pins" MaxHeight="560" Visibility="Collapsed">
+            <DockPanel>
+                <ContentControl Style="{DynamicResource DiscordBridge_PopoutHeaderStyle}" Content="{DynamicResource LOCDiscordBridge_PinsPanel}"/>
+                <ContentControl x:Name="DiscordBridge_Pinned" Margin="0,8"/>
+            </DockPanel>
+        </ContentControl>
+        <DataTemplate.Triggers>
+            <DataTrigger Binding="{Binding PinsShown}" Value="True"><Setter TargetName="popout" Property="Visibility" Value="Visible"/></DataTrigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+
+    <DataTemplate x:Key="DiscordBridge_Composite_ThreadsPopout">
+        <ContentControl x:Name="popout" Style="{DynamicResource DiscordBridge_PopoutStyle}" Tag="threads" MaxHeight="560" Visibility="Collapsed">
+            <DockPanel>
+                <ContentControl Style="{DynamicResource DiscordBridge_PopoutHeaderStyle}" Content="{DynamicResource LOCDiscordBridge_ThreadsPanel}"/>
+                <ContentControl x:Name="DiscordBridge_Threads" Margin="0,8"/>
+            </DockPanel>
+        </ContentControl>
+        <DataTemplate.Triggers>
+            <DataTrigger Binding="{Binding ThreadsShown}" Value="True"><Setter TargetName="popout" Property="Visibility" Value="Visible"/></DataTrigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+
+    <DataTemplate x:Key="DiscordBridge_Composite_NotificationsPopout">
+        <ContentControl x:Name="popout" Style="{DynamicResource DiscordBridge_PopoutStyle}" Tag="notifications" MaxHeight="560" Visibility="Collapsed">
+            <DockPanel>
+                <ContentControl Style="{DynamicResource DiscordBridge_PopoutHeaderStyle}" Padding="16,8,8,8">
+                    <DockPanel>
+                        <ContentControl x:Name="DiscordBridge_NotificationsClearIcon" DockPanel.Dock="Right"/>
+                        <TextBlock Text="{DynamicResource LOCDiscordBridge_NotificationsPanel}" VerticalAlignment="Center"/>
+                    </DockPanel>
+                </ContentControl>
+                <ContentControl x:Name="DiscordBridge_Notifications" Margin="0,8"/>
+            </DockPanel>
+        </ContentControl>
+        <DataTemplate.Triggers>
+            <DataTrigger Binding="{Binding NotificationsShown}" Value="True"><Setter TargetName="popout" Property="Visibility" Value="Visible"/></DataTrigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+
+    <!-- find anything; the local history: search, its conversations, and the one selected as stored (read-only, beside the live chat) -->
+    <DataTemplate x:Key="DiscordBridge_Composite_SearchPopout">
+        <ContentControl x:Name="popout" Style="{DynamicResource DiscordBridge_PopoutStyle}" Tag="search" Padding="12" Visibility="Collapsed">
+            <StackPanel>
+                <ContentControl x:Name="DiscordBridge_FindAnything"/>
+                <TextBlock Text="{DynamicResource LOCDiscordBridge_History}" Style="{DynamicResource DiscordBridge_CaptionStyle}" Margin="4,16,0,4"/>
+                <DockPanel>
+                    <ContentControl x:Name="DiscordBridge_SearchIcon" DockPanel.Dock="Right" Margin="4,0,0,0"/>
+                    <ContentControl x:Name="DiscordBridge_SearchBox"/>
+                </DockPanel>
+                <ContentControl x:Name="DiscordBridge_SearchResults" MaxHeight="220" Margin="0,4,0,0"/>
+                <ContentControl x:Name="DiscordBridge_FindHistory" Margin="0,12,0,0"/>
+                <ContentControl x:Name="DiscordBridge_HistoryConversations" MaxHeight="200" Margin="0,4,0,0"/>
+                <StackPanel x:Name="stored">
+                    <TextBlock Text="{DynamicResource LOCDiscordBridge_HistoryMessages}" Style="{DynamicResource DiscordBridge_CaptionStyle}" Margin="4,12,0,4"/>
+                    <ContentControl x:Name="DiscordBridge_HistoryMessages" Height="260"/>
+                </StackPanel>
+                <DockPanel Margin="0,8,0,0">
+                    <ContentControl x:Name="DiscordBridge_HistoryClear" DockPanel.Dock="Right"/>
+                    <ContentControl x:Name="DiscordBridge_HistoryStats" VerticalAlignment="Center" Opacity="0.6"/>
+                </DockPanel>
+            </StackPanel>
+        </ContentControl>
+        <DataTemplate.Triggers>
+            <DataTrigger Binding="{Binding SearchShown}" Value="True"><Setter TargetName="popout" Property="Visibility" Value="Visible"/></DataTrigger>
+            <DataTrigger Binding="{Binding HistoryKey}" Value="{x:Null}"><Setter TargetName="stored" Property="Visibility" Value="Collapsed"/></DataTrigger>
+            <DataTrigger Binding="{Binding HistoryKey}" Value=""><Setter TargetName="stored" Property="Visibility" Value="Collapsed"/></DataTrigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+
+    <!-- who reacted / voted: the heading with the tab listed (ReactorsOpenTab), the tabs, the people -->
+    <DataTemplate x:Key="DiscordBridge_Composite_ReactorsPopout">
+        <ContentControl x:Name="popout" Style="{DynamicResource DiscordBridge_PopoutStyle}" Tag="reactors" MaxHeight="480" Visibility="Collapsed">
+            <DockPanel>
+                <ContentControl Style="{DynamicResource DiscordBridge_PopoutHeaderStyle}">
+                    <StackPanel>
+                        <DockPanel>
+                            <ContentControl x:Name="openTab" DockPanel.Dock="Right" Style="{DynamicResource DiscordBridge_RowStyle}" Tag="ReactorsTabs" Content="{Binding ReactorsOpenTab}" FontWeight="Normal"/>
+                            <TextBlock Text="{Binding ReactorsHeading}" VerticalAlignment="Center"/>
+                        </DockPanel>
+                        <ContentControl x:Name="DiscordBridge_ReactorsTabs" Margin="0,8,0,-4" MaxHeight="96" FontWeight="Normal"/>
+                    </StackPanel>
+                </ContentControl>
+                <ContentControl x:Name="DiscordBridge_Reactors" Margin="0,8"/>
+            </DockPanel>
+        </ContentControl>
+        <DataTemplate.Triggers>
+            <DataTrigger Binding="{Binding ReactorsShown}" Value="True"><Setter TargetName="popout" Property="Visibility" Value="Visible"/></DataTrigger>
+            <DataTrigger Binding="{Binding ReactorsOpenTab}" Value="{x:Null}"><Setter TargetName="openTab" Property="Visibility" Value="Collapsed"/></DataTrigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+
+    <DataTemplate x:Key="DiscordBridge_Composite_GifPopout">
+        <ContentControl x:Name="popout" Style="{DynamicResource DiscordBridge_PopoutStyle}" Tag="gifs" Padding="8" Visibility="Collapsed">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,8">
+                    <ContentControl x:Name="DiscordBridge_GifSearchTab" Margin="0,0,4,0"/>
+                    <ContentControl x:Name="DiscordBridge_GifFavoritesTab"/>
+                </StackPanel>
+                <ContentControl x:Name="DiscordBridge_GifSearchBox" DockPanel.Dock="Top" Margin="0,0,0,8"/>
+                <Grid>
+                    <ContentControl x:Name="DiscordBridge_Gifs"/>
+                    <ContentControl x:Name="note" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="16" IsHitTestVisible="False">
+                        <ContentControl x:Name="DiscordBridge_GifsNote"/>
+                    </ContentControl>
+                </Grid>
+            </DockPanel>
+        </ContentControl>
+        <DataTemplate.Triggers>
+            <DataTrigger Binding="{Binding GifsShown}" Value="True"><Setter TargetName="popout" Property="Visibility" Value="Visible"/></DataTrigger>
+            <DataTrigger Binding="{Binding GifsNote}" Value="{x:Null}"><Setter TargetName="note" Property="Visibility" Value="Collapsed"/></DataTrigger>
+            <!-- a newer search reading over the GIFs shown: dimmed until it answers -->
+            <DataTrigger Binding="{Binding GifsLoading}" Value="True"><Setter TargetName="DiscordBridge_Gifs" Property="Opacity" Value="0.5"/></DataTrigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+
+    <DataTemplate x:Key="DiscordBridge_Composite_StickerPopout">
+        <ContentControl x:Name="popout" Style="{DynamicResource DiscordBridge_PopoutStyle}" Tag="stickers" Padding="8" Visibility="Collapsed">
+            <DockPanel>
+                <ContentControl x:Name="DiscordBridge_StickerSearchBox" DockPanel.Dock="Top" Margin="0,0,0,8"/>
+                <ContentControl x:Name="DiscordBridge_Stickers"/>
+            </DockPanel>
+        </ContentControl>
+        <DataTemplate.Triggers>
+            <DataTrigger Binding="{Binding StickersShown}" Value="True"><Setter TargetName="popout" Property="Visibility" Value="Visible"/></DataTrigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+
+    <!-- ===== Soundboard (Discord's picker, in voice): search, Soundboard Volume, the cells ===== -->
+    <DataTemplate x:Key="DiscordBridge_Composite_SoundboardPopout">
+        <ContentControl x:Name="popout" Style="{DynamicResource DiscordBridge_PopoutStyle}" Tag="soundboard" Padding="8" Visibility="Collapsed">
+            <DockPanel>
+                <ContentControl x:Name="DiscordBridge_SoundSearchBox" DockPanel.Dock="Top" Margin="0,0,0,8"/>
+                <ContentControl x:Name="DiscordBridge_SoundboardVolume" DockPanel.Dock="Bottom" Margin="0,8,0,0"/>
+                <ContentControl x:Name="DiscordBridge_Sounds"/>
+            </DockPanel>
+        </ContentControl>
+        <DataTemplate.Triggers>
+            <DataTrigger Binding="{Binding SoundboardShown}" Value="True"><Setter TargetName="popout" Property="Visibility" Value="Visible"/></DataTrigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+
+    <DataTemplate x:Key="DiscordBridge_Composite_EmojiPopout">
+        <ContentControl x:Name="popout" Style="{DynamicResource DiscordBridge_PopoutStyle}" Tag="emoji" Padding="8" Visibility="Collapsed">
+            <DockPanel>
+                <ContentControl x:Name="DiscordBridge_EmojiSearchBox" DockPanel.Dock="Top" Margin="0,0,0,8"/>
+                <Border DockPanel.Dock="Left" Width="48" Margin="-8,-8,8,-8" Padding="0,8" Background="{DynamicResource DiscordBridge_ColumnBrush}" CornerRadius="0,0,0,8">
+                    <ContentControl x:Name="DiscordBridge_EmojiCategories"/>
+                </Border>
+                <TextBlock x:Name="section" DockPanel.Dock="Top" Style="{DynamicResource DiscordBridge_UpperTextStyle}" Tag="{Binding EmojiSection}" Foreground="{DynamicResource TextBrushDarker}"
+                           FontSize="12" FontWeight="SemiBold" Margin="4,0,0,4"/>
+                <ContentControl x:Name="DiscordBridge_EmojiBrowser"/>
+            </DockPanel>
+        </ContentControl>
+        <DataTemplate.Triggers>
+            <DataTrigger Binding="{Binding EmojiShown}" Value="True"><Setter TargetName="popout" Property="Visibility" Value="Visible"/></DataTrigger>
+            <DataTrigger Binding="{Binding EmojiSection}" Value="{x:Null}"><Setter TargetName="section" Property="Visibility" Value="Collapsed"/></DataTrigger>
+            <DataTrigger Binding="{Binding EmojiSection}" Value=""><Setter TargetName="section" Property="Visibility" Value="Collapsed"/></DataTrigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+
+    <DataTemplate x:Key="DiscordBridge_Composite_SettingsPopout">
+        <ContentControl x:Name="popout" Style="{DynamicResource DiscordBridge_PopoutStyle}" Tag="settings" Padding="8" Visibility="Collapsed">
+            <StackPanel>
+                <ContentControl x:Name="DiscordBridge_PluginSettingsRow"/>
+                <ContentControl x:Name="DiscordBridge_DiscordSettingsRow"/>
+                <ContentControl x:Name="DiscordBridge_DiscordWindowRow"/>
+                <ContentControl x:Name="DiscordBridge_DesktopWindowRow"/>
+                <ContentControl x:Name="DiscordBridge_RefreshRow"/>
+                <ContentControl x:Name="DiscordBridge_HealthRow"/>
+                <Border Style="{DynamicResource DiscordBridge_SeparatorStyle}"/>
+                <ContentControl x:Name="DiscordBridge_MyStatus" Margin="8,0,8,4"/>
+                <Border Style="{DynamicResource DiscordBridge_SeparatorStyle}"/>
+                <StackPanel Margin="8,0,8,4">
+                    <TextBlock Text="{DynamicResource LOCDiscordBridge_Audio}" Style="{DynamicResource DiscordBridge_CaptionStyle}" Margin="0,0,0,6"/>
+                    <ContentControl x:Name="DiscordBridge_OutputDevice" Margin="0,3"/>
+                    <ContentControl x:Name="DiscordBridge_InputDevice" Margin="0,3"/>
+                    <ContentControl x:Name="DiscordBridge_CameraDevice" Margin="0,3"/>
+                    <ContentControl x:Name="DiscordBridge_OutputVolume" Margin="0,3"/>
+                    <ContentControl x:Name="DiscordBridge_InputVolume" Margin="0,3"/>
+                </StackPanel>
+                <Border Style="{DynamicResource DiscordBridge_SeparatorStyle}"/>
+                <StackPanel Margin="8,0,8,4" TextElement.FontSize="11">
+                    <ContentControl x:Name="DiscordBridge_HealthText"/>
+                    <ContentControl x:Name="DiscordBridge_TierHint" Opacity="0.75"/>
+                    <ContentControl x:Name="DiscordBridge_Status" Opacity="0.6"/>
+                </StackPanel>
+            </StackPanel>
+        </ContentControl>
+        <DataTemplate.Triggers>
+            <DataTrigger Binding="{Binding SettingsShown}" Value="True"><Setter TargetName="popout" Property="Visibility" Value="Visible"/></DataTrigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+</ResourceDictionary>

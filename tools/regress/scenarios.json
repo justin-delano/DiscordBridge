@@ -1,0 +1,563 @@
+{
+  "version": 1,
+  "about": "Regression manifest: every scenario the runner sets up in Discord (test server 'DiscordBridge Testing' + the jdd/jdd2 DM), captures on both tiers, reads, compares and acts in. Placeholders: {server} {dm} {group} from config/setup; {ch.<kind>[N]} channels found by kind; {seed.<key>} seeded or hand-made messages found by their marker; {tag} a per-step unique text; {sent} the id an action produced. {peer} {peerusername} {peername} = the other tier's account (desktop: jdd2, web: jdd056). A scenario's \"needs\": {\"<reader> <predicate>\": \"<var>\"} marks checks on hand-made content: blocked, not failed, while setup has not found that var. Parity rules may list known tier differences: \"known\": [{field, key?, reason}] (key = one row) → result known, not fail. Setup steps starting with @: @menu:last @forward:last @switcher:<text> @stage:<path> @accountPopout @settings:<row key> open a layer and leave it for the capture, @webtype:<text> has the web session type (desktop pass), @escape closes what the tier staged (the teardown closes the rest), @hover, @peer:call|answer|leave. Predicates: count>=N, count==N, all:<field>, some:<field>, any:<field>=<value>, none:<field>=<value>, has:<path>, is:<path>=<value>, nonnull.",
+  "seed": {
+    "marker": "[regress-seed v1]",
+    "conversation": "{ch.text}",
+    "messages": {"formatting": "**bold** *italic* __under__ ~~strike~~ `code` ||spoiler|| [regress-seed v1] formatting\n# heading\n- item one\n- item two\n> quote\n-# small", "codeblock": "```cs\nvar x = 1;\n```\n[regress-seed v1] codeblock", "links": "[regress-seed v1] links https://example.com and https://discord.com/channels/{server}/{ch.text2}", "mention": "[regress-seed v1] mention <@{peer}> <#{ch.text2}>", "reply": {"reply": "formatting", "text": "[regress-seed v1] reply"}, "reacted": {"text": "[regress-seed v1] reacted", "react": ["👍", "🎉"]}, "pinned": {"text": "[regress-seed v1] pinned", "pin": true}, "file": {"text": "[regress-seed v1] file", "files": ["tools/regress/seed/notes.txt", "tools/regress/seed/picture.png"]}, "forwarded": {"forward": "formatting", "to": "{ch.text}"}, "sticker": {"sticker": "{server.sticker}"}, "emoji": "[regress-seed v1] emoji <:{server.emoji.name}:{server.emoji.id}> 😀"},
+    "byHand": {"poll": "a poll in {ch.text.name} with 3 answers, multiple choice on, its question containing [regress-seed v1]", "poll1": "a poll in {ch.text.name} with 2 answers, single choice, its question containing [regress-seed v1] single", "thread": "a thread started from a message in {ch.text.name} whose text contains [regress-seed v1] thread", "post": "a forum post in {ch.forum.name} with a tag and an image", "role": "a role with a color and an icon, given to jdd2, mentioned once in {ch.text.name}", "emoji": "one server emoji", "sticker": "one server sticker", "categories": "two categories, one collapsed in Discord; text, forum and voice channels"}
+  },
+  "scenarios": [
+    {
+      "name": "home",
+      "setup": ["dms.list:home"],
+      "capture": ["web", "desktop"],
+      "reads": {"dms": ["count>=1", "all:id", "all:name", "any:id={dm}"], "servers": ["count>=1", "any:id={server}"]},
+      "parity": {"dms": {"key": "id", "fields": ["id", "isGroup"], "note": "a 1:1 DM is named after the other person: each account sees another name"}},
+      "covers": {"caps": ["Read"]},
+      "actions": [
+        {"do": "dms.more", "expect": "ok*"},
+        {"do": "dms.above", "expect": "ok*"},
+        {"do": "refresh", "expect": "ok*"}
+      ]
+    },
+    {
+      "name": "friends-all",
+      "setup": ["friends.list:all"],
+      "capture": ["web", "desktop"],
+      "reads": {"friends": ["count>=1", "all:id", "some:username"]},
+      "note": "no friends parity: each tier is another account (jdd056, jdd2) with its own friends",
+      "covers": {"caps": ["Friends"]},
+      "actions": [
+        {"do": "friends.more", "expect": "ok*"},
+        {"do": "friends.above", "expect": "ok*"},
+        {"do": "friend.open:{peer}", "expect": "ok*"}
+      ]
+    },
+    {
+      "name": "friends-online",
+      "setup": ["friends.list:online"],
+      "capture": ["web", "desktop"],
+      "reads": {"friends": []}
+    },
+    {
+      "name": "friends-pending",
+      "setup": ["friends.list:pending"],
+      "capture": ["web", "desktop"],
+      "reads": {"friends": []},
+      "optional": "Discord shows Pending only while non-empty"
+    },
+    {
+      "name": "friends-blocked",
+      "setup": ["friends.list:blocked"],
+      "capture": ["web", "desktop"],
+      "reads": {"friends": []},
+      "optional": "Discord shows Blocked only while non-empty"
+    },
+    {
+      "name": "friends-add",
+      "setup": ["friends.list:add"],
+      "capture": ["web", "desktop"],
+      "reads": {}
+    },
+    {
+      "name": "dm",
+      "setup": ["dm.open:{dm}"],
+      "capture": ["web", "desktop"],
+      "reads": {"messages": ["count>=1", "all:id", "some:author"], "composer": ["nonnull"]},
+      "parity": {"messages": {"key": "id", "fields": ["id", "author", "text", "edited", "system", "replyId", "forwarded"], "skip": "system=true"}},
+      "actions": [
+        {"do": "msg.send:{tag}", "expect": "ok*", "bind": "sent=newest:{tag}", "readback": "messages any:text={tag}"},
+        {"do": "msgs.jump:{sent}", "expect": "ok*"},
+        {"do": "msg.reply:{sent}|{tag}-reply", "expect": "ok(reply)", "bind": "reply=newest:{tag}-reply", "readback": "messages[id={reply}] is:replyId={sent}"},
+        {"do": "msg.edit:{sent}|{tag}-edited", "expect": "ok(edit)", "readback": "messages any:text={tag}-edited"},
+        {"do": "msg.react:{sent}|goat", "expect": "ok*", "readback": "messages[id={sent}] has:reactions"},
+        {"do": "msg.react:{sent}|🐐", "expect": "ok(toggle)"},
+        {"do": "msg.quickreact:{sent}|0", "expect": "ok*"},
+        {"do": "msg.reactors:{sent}", "expect": "ok*"},
+        {"do": "reactors.more", "expect": "*", "note": "pages when there is more"},
+        {"do": "msg.pin:{sent}", "expect": "ok(pin)"},
+        {"do": "pins.show", "expect": "ok*", "check": "pinned any:id={sent}"},
+        {"do": "msg.unpin:{sent}", "expect": "ok(unpin)"},
+        {"do": "msg.unread:{sent}", "expect": "ok*"},
+        {"do": "read.channel", "expect": "ok*"},
+        {"do": "compose.forward:{sent}", "expect": "ok*"},
+        {"do": "forward.pick:{server}/{ch.text2}", "expect": "ok*"},
+        {"do": "msg.forward", "expect": "ok*", "then": "dm.open:{dm}", "note": "the Forward popout's send; Discord jumps to the destination after a forward"},
+        {"do": "msg.delete:{reply}", "expect": "ok(delete)"},
+        {"do": "msg.delete:{sent}", "expect": "ok(delete)", "readback": "messages none:id={sent}"},
+        {"do": "msg.sendfiles:{tag}", "files": ["tools/regress/seed/notes.txt"], "expect": "ok*", "bind": "file=newest:{tag}", "readback": "messages[id={file}] has:attachments"},
+        {"do": "msg.delete:{file}", "expect": "ok(delete)"},
+        {"do": "msgs.older", "expect": "ok*"},
+        {"do": "msgs.present", "expect": "ok*"},
+        {"do": "dm.read:{dm}", "expect": "ok*"},
+        {"do": "msg.editlast:{tag}-last", "expect": "ok*"}
+      ],
+      "covers": {"caps": ["Read", "Images", "Send", "Reply", "Edit", "Delete", "NewReaction", "ToggleReaction", "Reactors", "Pin", "Pins", "MarkRead", "MarkUnread", "Forward", "Attach"]}
+    },
+    {
+      "name": "dm-hover",
+      "setup": ["dm.open:{dm}", "@hover:last"],
+      "capture": ["web"],
+      "reads": {}
+    },
+    {
+      "name": "dm-pins",
+      "setup": ["dm.open:{dm}", "pins.show", "@pins"],
+      "capture": ["web", "desktop"],
+      "reads": {"pins": ["nonnull"]}
+    },
+    {
+      "name": "dm-menu",
+      "setup": ["dm.open:{dm}", "@menu:last"],
+      "capture": ["web", "desktop"],
+      "reads": {"menu": ["count>=3"]},
+      "teardown": ["@escape"]
+    },
+    {
+      "name": "dm-reactors",
+      "setup": ["ch.open:{server}/{ch.text}", "msg.reactors:{seed.reacted}", "@reactors:{seed.reacted}"],
+      "capture": ["web", "desktop"],
+      "reads": {"reactors": ["nonnull"]},
+      "parity": {"reactors": {"key": "username", "fields": ["username", "emoji", "emojiCount"]}}
+    },
+    {
+      "name": "dm-forward",
+      "setup": ["dm.open:{dm}", "@forward:last"],
+      "capture": ["web", "desktop"],
+      "reads": {"forward": ["nonnull"]},
+      "teardown": ["@escape"]
+    },
+    {
+      "name": "switcher",
+      "setup": ["@switcher:{seed.switcherText}"],
+      "capture": ["web", "desktop"],
+      "reads": {"switcher": ["count>=1"]},
+      "teardown": ["@escape"]
+    },
+    {
+      "name": "newdm",
+      "setup": ["dms.list:home", "newdm.load"],
+      "capture": ["web", "desktop"],
+      "reads": {"newdm": []},
+      "covers": {"caps": ["StartDm", "GroupDm"]},
+      "actions": [
+        {"do": "dm.start:{peerusername}", "expect": "ok*"},
+        {"do": "newdm.tick:{peer}", "expect": "ok*"},
+        {"do": "newdm.create", "expect": "ok*"}
+      ]
+    },
+    {
+      "name": "upload-tray",
+      "setup": ["dm.open:{dm}", "@stage:tools/regress/seed/notes.txt"],
+      "capture": ["web", "desktop"],
+      "reads": {"upload": []},
+      "teardown": ["@escape"]
+    },
+    {
+      "name": "typing",
+      "setup": ["dm.open:{dm}", "@webtype:typing"],
+      "capture": ["desktop"],
+      "reads": {"composer": ["has:typing"]},
+      "teardown": ["@escape"],
+      "tiers": ["desktop"]
+    },
+    {
+      "name": "jump-bar",
+      "setup": ["dm.open:{dm}", "msgs.older", "msgs.jump:{seed.dmOldest}"],
+      "capture": ["web", "desktop"],
+      "reads": {}
+    },
+    {
+      "name": "group-dm",
+      "setup": ["dm.open:{group}", "members.show"],
+      "capture": ["web", "desktop"],
+      "reads": {"members": ["count>=2"], "messages": []},
+      "optional": "needs a group DM with both accounts",
+      "covers": {"caps": ["Members"]},
+      "actions": [
+        {"do": "members.hide", "expect": "ok*"},
+        {"do": "members.more", "expect": "ok*"},
+        {"do": "members.above", "expect": "ok*"}
+      ]
+    },
+    {
+      "name": "server-text",
+      "setup": ["guild.open:{server}", "ch.open:{server}/{ch.text}", "members.show"],
+      "capture": ["web", "desktop"],
+      "needs": {"channels any:kind=thread": "ch.thread", "messages some:poll": "seed.poll", "messages some:thread": "seed.thread", "messages some:stickers": "server.sticker"},
+      "reads": {"servers": ["any:id={server}"], "channels": ["count>=4", "any:kind=category", "any:kind=voice", "any:kind=forum", "any:kind=thread"], "messages": ["count>=5", "any:text~[regress-seed v1] formatting", "some:formats", "some:links", "some:reactions", "some:attachments", "some:poll", "some:thread", "some:stickers"], "members": ["count>=2"], "composer": ["nonnull"]},
+      "parity": {"channels": {"key": "name", "fields": ["name", "kind", "categoryName"]}, "messages": {"key": "id", "fields": ["id", "author", "text", "edited", "system", "replyId", "op", "forwarded", "links", "poll.question", "thread.name", "attachments.length", "embeds.length", "reactions.length", "stickers.length"], "skip": "system=true", "known": [{"field": "text", "key": "{seed.formatting}", "reason": "desktop shows no text for an unrevealed spoiler"}]}, "members": {"key": "username", "fields": ["username", "name"]}},
+      "actions": [
+        {"do": "poll.vote:{seed.poll}|1", "expect": "ok*", "readback": "messages any:poll.mine=true"},
+        {"do": "poll.voters:{seed.poll}|1", "expect": "ok*"},
+        {"do": "poll.unvote:{seed.poll}", "expect": "ok*"},
+        {"do": "poll.results:{seed.poll1}", "expect": "ok*"},
+        {"do": "poll.back:{seed.poll1}", "expect": "ok*"},
+        {"do": "link.mention:{seed.links}|0", "expect": "ok*", "then": "ch.open:{server}/{ch.text}"},
+        {"do": "msg.spoiler:{seed.formatting}|0", "expect": "ok*", "tiers": ["desktop"]},
+        {"do": "thread.open:{seed.thread}", "expect": "ok*", "then": "ch.open:{server}/{ch.text}"},
+        {"do": "threads.list", "expect": "ok*"},
+        {"do": "thread.pick:{seed.threadName}", "expect": "ok*", "then": "ch.open:{server}/{ch.text}"},
+        {"do": "category.toggle:{server}/{ch.category2}", "expect": "ok*"},
+        {"do": "category.toggle:{server}/{ch.category2}", "expect": "ok*"},
+        {"do": "msg.send:{tag}", "expect": "ok*", "bind": "sent=newest:{tag}"},
+        {"do": "attachment.delete:{seed.file}|1", "expect": "ok*", "once": true, "optional": "removes the seed's second file; the seed is re-posted next setup"},
+        {"do": "msg.delete:{sent}", "expect": "ok(delete)"},
+        {"do": "read.server", "expect": "ok*"},
+        {"do": "guild.read:{server}", "expect": "ok*"},
+        {"do": "ch.read:{server}/{ch.text}", "expect": "ok*"},
+        {"do": "channels.more", "expect": "ok*"},
+        {"do": "channels.above", "expect": "ok*"},
+        {"do": "poll.tick:{seed.poll}|2", "expect": "ok*"},
+        {"do": "link.open:https://discord.com/channels/{server}/{ch.text}", "expect": "ok*"},
+        {"do": "threads.more", "expect": "ok*"}
+      ],
+      "teardown": [{"do": "members.hide", "note": "Discord keeps its member list open: in the dashboard's ~1,020 px web pane later web scenarios got an ~80 px chat (a wrapped channel chip, a clipped emoji button)"}],
+      "covers": {"caps": ["Read", "Images", "Members", "Polls", "Poll", "MentionLinks", "Threads", "RemoveAttachment"]}
+    },
+    {
+      "name": "server-threads",
+      "setup": ["ch.open:{server}/{ch.text}", "threads.list"],
+      "capture": ["web", "desktop"],
+      "needs": {"threads count>=1": "seed.thread"},
+      "reads": {"threads": ["count>=1"]},
+      "parity": {"threads": {"fields": ["length"]}}
+    },
+    {
+      "name": "server-thread",
+      "setup": ["ch.open:{server}/{ch.thread}"],
+      "capture": ["web", "desktop"],
+      "reads": {"messages": ["count>=1"]},
+      "parity": {"messages": {"key": "id", "fields": ["id", "author", "text"], "skip": "system=true"}}
+    },
+    {
+      "name": "server-voters",
+      "setup": ["ch.open:{server}/{ch.text}", "poll.voters:{seed.poll}|1"],
+      "capture": ["web", "desktop"],
+      "reads": {"voters": ["nonnull"]}
+    },
+    {
+      "name": "forum",
+      "setup": ["ch.open:{server}/{ch.forum}"],
+      "capture": ["web", "desktop"],
+      "needs": {"posts count>=1": "ch.post", "posts all:id": "ch.post", "posts all:title": "ch.post"},
+      "reads": {"posts": ["count>=1", "all:id", "all:title"]},
+      "parity": {"posts": {"key": "id", "fields": ["id", "title", "author", "tags"]}},
+      "actions": [
+        {"do": "post.open:{server}/{ch.post}", "expect": "ok*"},
+        {"do": "posts.more", "expect": "ok*"}
+      ],
+      "covers": {"caps": ["Posts"]}
+    },
+    {
+      "name": "forum-split",
+      "setup": ["ch.open:{server}/{ch.forum}", "post.side:{server}/{ch.post}"],
+      "capture": ["web", "desktop"],
+      "reads": {"messages": ["count>=1", "any:op=true"], "posts": ["count>=1"]},
+      "actions": [
+        {"do": "post.close", "expect": "ok*"},
+        {"do": "post.side:{server}/{ch.post}", "expect": "ok*"},
+        {"do": "post.full", "expect": "ok*"}
+      ]
+    },
+    {
+      "name": "forum-post",
+      "setup": ["post.open:{server}/{ch.post}"],
+      "capture": ["web", "desktop"],
+      "reads": {"messages": ["count>=1", "any:op=true"]}
+    },
+    {
+      "name": "voice-channel",
+      "sequential": true,
+      "setup": ["guild.open:{server}", "voice.join:{server}/{ch.voice}"],
+      "capture": ["web", "desktop"],
+      "reads": {"voice": ["is:connected=true"], "channels": ["any:kind=voice"]},
+      "actions": [
+        {"do": "voice.mute:on", "expect": "ok*", "check": "voice is:muted=true"},
+        {"do": "voice.mute:off", "expect": "ok*"},
+        {"do": "voice.deafen:on", "expect": "ok*"},
+        {"do": "voice.deafen:off", "expect": "ok*"},
+        {"do": "voice.users", "expect": "ok*"},
+        {"do": "voice.leave", "expect": "ok*", "check": "voice is:connected=false"}
+      ],
+      "covers": {"caps": ["Voice"]},
+      "teardown": ["voice.leave"]
+    },
+    {
+      "name": "soundboard",
+      "sequential": true,
+      "note": "Discord's own sound 1 (quack) played once per tier and run in the test server's voice room; the volume read and set to itself",
+      "setup": ["guild.open:{server}", "voice.join:{server}/{ch.voice}"],
+      "capture": [],
+      "reads": {},
+      "actions": [
+        {"do": "voice.sounds", "expect": "ok*", "check": "Sounds count>=1"},
+        {"do": "voice.sound:1", "expect": "ok*"},
+        {"do": "audio.soundboardvolume", "expect": "ok*"},
+        {"do": "audio.soundboardvolume:+0", "expect": "ok*"}
+      ],
+      "covers": {"caps": ["Soundboard"]},
+      "teardown": ["voice.leave"]
+    },
+    {
+      "name": "dm-call",
+      "sequential": true,
+      "needs": "the other account's session answers (@peer)",
+      "setup": ["dm.open:{dm}", "voice.call", "@peer:answer"],
+      "capture": ["web", "desktop"],
+      "reads": {"voice": ["is:connected=true"], "videos": []},
+      "covers": {"caps": ["Voice", "Camera", "UserVoice"]},
+      "actions": [
+        {"do": "voice.usermute:{peername}|on", "expect": "ok*"},
+        {"do": "voice.usermute:{peername}|off", "expect": "ok*"},
+        {"do": "voice.uservolume:{peername}|50", "expect": "ok*"},
+        {"do": "voice.uservolume:{peername}|100", "expect": "ok*"},
+        {"do": "voice.camera:on", "expect": "ok*", "needs": "fake camera"},
+        {"do": "video.focus", "expect": "*"},
+        {"do": "voice.camera:off", "expect": "ok*"},
+        {"do": "voice.share", "expect": "ok*", "note": "the picker opens: its tabs and sound switch while open"},
+        {"do": "share.tab:screens", "expect": "*"},
+        {"do": "voice.shareaudio:on", "expect": "ok*"},
+        {"do": "voice.shareaudio:off", "expect": "ok*"},
+        {"do": "panel.share:off", "expect": "*"},
+        {"do": "voice.sharecancel", "expect": "*"},
+        {"do": "voice.share:{probeWindow}", "expect": "ok*", "needs": "probe window", "optional": "needs the probe window (never a real screen)"},
+        {"do": "voice.stopshare", "expect": "ok*", "optional": "only while sharing the probe window"},
+        {"do": "voice.watch", "expect": "ok*", "optional": "needs the other account streaming"},
+        {"do": "voice.leave", "expect": "ok*", "then": "@peer:leave"},
+        {"do": "dm.call:{dm}", "expect": "ok*", "cleanup": "voice.leave"},
+        {"do": "friend.call:{peer}", "expect": "ok*", "cleanup": "voice.leave"},
+        {"do": "user.call:{peerusername}", "expect": "ok*", "cleanup": "voice.leave"}
+      ],
+      "teardown": ["voice.leave", "@peer:leave"]
+    },
+    {
+      "name": "dm-ring",
+      "sequential": true,
+      "setup": ["dm.open:{dm}", "@peer:call", "@ringing"],
+      "capture": ["web", "desktop"],
+      "reads": {"voice": ["is:incomingCall=true"]},
+      "actions": [
+        {"do": "voice.dismiss", "expect": "ok*"},
+        {"do": "@peer:leave"},
+        {"do": "@peer:call"},
+        {"do": "@ringing"},
+        {"do": "voice.answer", "expect": "ok*"},
+        {"do": "voice.leave", "expect": "ok*"},
+        {"do": "@peer:leave"}
+      ],
+      "teardown": ["voice.leave", "@peer:leave"]
+    },
+    {
+      "name": "share-picker",
+      "sequential": true,
+      "setup": ["dm.open:{dm}", "voice.call", "@peer:answer", "voice.share"],
+      "capture": ["web", "desktop"],
+      "reads": {"sharesources": ["count>=1"]},
+      "teardown": ["voice.sharecancel", "voice.leave", "@peer:leave"]
+    },
+    {
+      "name": "emoji-picker",
+      "setup": ["emojis.list"],
+      "capture": ["web", "desktop"],
+      "reads": {},
+      "actions": [
+        {"do": "emoji.category:people", "expect": "ok*"},
+        {"do": "emoji.pick:👍", "expect": "ok*"}
+      ],
+      "covers": {"caps": ["ServerEmojis"]}
+    },
+    {
+      "name": "sticker-picker",
+      "setup": ["ch.open:{server}/{ch.text}", "stickers.list"],
+      "capture": ["web", "desktop"],
+      "reads": {},
+      "actions": [
+        {"do": "sticker.pick:{server.sticker}", "expect": "ok*", "bind": "sent=newestSticker", "cleanup": "msg.delete:{sent}"}
+      ],
+      "covers": {"caps": ["Stickers"]}
+    },
+    {
+      "name": "favorites",
+      "setup": ["ch.open:{server}/{ch.text}", "stickers.list"],
+      "capture": ["web", "desktop"],
+      "reads": {},
+      "actions": [
+        {"do": "emoji.favorite:🦆", "expect": "ok*", "cleanup": "emoji.unfavorite:🦆"},
+        {"do": "sticker.favorite:{server.sticker}", "expect": "ok*", "cleanup": "sticker.unfavorite:{server.sticker}"}
+      ],
+      "covers": {"caps": ["Favorites"]}
+    },
+    {
+      "name": "status",
+      "setup": ["@accountPopout"],
+      "capture": ["web", "desktop"],
+      "reads": {"status": []},
+      "teardown": ["@escape"],
+      "actions": [
+        {"do": "status.set:idle", "expect": "ok*"},
+        {"do": "status.set:online", "expect": "ok*"},
+        {"do": "status.custom:{tag}", "expect": "ok*"},
+        {"do": "status.custom", "expect": "ok*"}
+      ],
+      "covers": {"caps": ["Presence"]}
+    },
+    {
+      "name": "audio",
+      "setup": [],
+      "capture": [],
+      "reads": {},
+      "actions": [
+        {"do": "audio.devices", "expect": "ok*", "check": "InputDevices count>=1", "bind": "currentInput=selected:InputDevices"},
+        {"do": "audio.devices", "expect": "ok*", "bind": "currentOutput=selected:OutputDevices"},
+        {"do": "audio.devices:camera", "expect": "ok*", "bind": "currentCamera=selected:CameraDevices"},
+        {"do": "audio.involume", "expect": "ok*"},
+        {"do": "audio.outvolume", "expect": "ok*"},
+        {"do": "audio.involume:+0", "expect": "ok*"},
+        {"do": "audio.input:{currentInput}", "expect": "ok*"},
+        {"do": "audio.output:{currentOutput}", "expect": "ok*"},
+        {"do": "audio.camera:{currentCamera}", "expect": "ok*"}
+      ],
+      "covers": {"caps": ["Devices", "Volume"]}
+    },
+    {
+      "name": "settings",
+      "setup": ["@settings:voice_and_video_panel"],
+      "capture": ["web", "desktop"],
+      "reads": {},
+      "teardown": ["@escape"],
+      "actions": [
+        {"do": "discord.settings", "expect": "*", "note": "opens Discord's settings in the shown session", "tiers": ["web"]}
+      ]
+    },
+    {
+      "name": "health",
+      "setup": [],
+      "capture": [],
+      "reads": {},
+      "actions": [
+        {"do": "health", "expect": "*"},
+        {"do": "diagnostics.save", "expect": "ok*"}
+      ]
+    },
+    {
+      "name": "friend-add-refused",
+      "setup": ["friends.list:add"],
+      "capture": [],
+      "reads": {},
+      "actions": [
+        {"do": "friend.add:{peerusername}", "expect": "*", "note": "jdd and jdd2 are friends already: Discord refuses, the refusal path is what is read"}
+      ],
+      "covers": {"caps": ["AddFriend"]}
+    },
+    {
+      "name": "notify",
+      "note": "mute and notification settings are per account: no read-back on the other tier; every change is undone in the same scenario. No category mute: Discord collapses a muted category",
+      "setup": ["guild.open:{server}"],
+      "capture": [],
+      "reads": {"channels": ["count>=4"]},
+      "covers": {"caps": ["Notify"]},
+      "actions": [
+        {"do": "mute.set:{server}/{ch.text2}", "expect": "ok*"},
+        {"do": "mute.set:{server}/{ch.text2}|15m", "expect": "ok*", "check": "Channels any:muted=true"},
+        {"do": "mute.set:{server}/{ch.text2}|off", "expect": "ok*"},
+        {"do": "mute.set:{server}|1h", "expect": "ok*"},
+        {"do": "mute.set:{server}|off", "expect": "ok*"},
+        {"do": "mute.set:@me/{dm}|15m", "expect": "ok*"},
+        {"do": "mute.set:@me/{dm}|off", "expect": "ok*", "then": "guild.open:{server}"},
+        {"do": "notifications.level:{server}/{ch.text2}", "expect": "ok*"},
+        {"do": "notifications.level:{server}/{ch.text2}|mentions", "expect": "ok*"},
+        {"do": "notifications.level:{server}/{ch.text2}|default", "expect": "ok*"},
+        {"do": "notifications.level:{server}/{ch.category}|mentions", "expect": "ok*"},
+        {"do": "notifications.level:{server}/{ch.category}|default", "expect": "ok*"},
+        {"do": "notifications.level:{server}|mentions", "expect": "ok*"},
+        {"do": "notifications.level:{server}|all", "expect": "ok*"},
+        {"do": "notifications.flag:{server}|suppress-everyone", "expect": "ok*"},
+        {"do": "notifications.flag:{server}|suppress-everyone", "expect": "ok*", "note": "flipped back"},
+        {"do": "notifications.flag:{server}|hide-muted", "expect": "ok*"},
+        {"do": "notifications.flag:{server}|hide-muted", "expect": "ok*", "note": "flipped back"}
+      ]
+    },
+    {
+      "name": "dm-manage",
+      "note": "the 1:1 DM closed and started again; the group steps (remove, add, leave) are excluded: the test accounts have no group",
+      "setup": ["dms.list:home"],
+      "capture": [],
+      "reads": {"dms": ["any:id={dm}"]},
+      "covers": {"caps": ["DmManage"]},
+      "actions": [
+        {"do": "dm.close:{dm}", "expect": "ok*", "then": "dm.start:{peerusername}", "note": "a closed DM leaves Discord's list: it comes back by starting it again (same id)"}
+      ]
+    },
+    {
+      "name": "folders",
+      "note": "server folders are per account: the first folder each account has, opened and closed again (an account without one: blocked)",
+      "setup": ["dms.list:home"],
+      "capture": [],
+      "reads": {"servers": ["count>=1"]},
+      "covers": {"caps": ["Folders"]},
+      "actions": [
+        {"do": "refresh", "expect": "ok*", "bind": "folder=first:Servers isFolder=true folder", "optional": "needs a server folder on this account"},
+        {"do": "folder.toggle:{folder}", "expect": "*", "check": "ServerColumn count==0"},
+        {"do": "folder.toggle:{folder}", "expect": "*", "note": "back as it was", "check": "ServerColumn count==0"}
+      ]
+    },
+    {
+      "name": "voice-message",
+      "note": "recorded from Chromium's fake microphone only (@fakemedia); one short beep sent to the jdd2 DM per tier and run",
+      "setup": ["dm.open:{dm}", "@fakemedia"],
+      "capture": [],
+      "reads": {},
+      "covers": {"caps": ["Attach"]},
+      "actions": [
+        {"do": "voicemsg.record", "expect": "ok*"},
+        {"do": "voicemsg.cancel", "expect": "*"},
+        {"do": "voicemsg.record", "expect": "ok*"},
+        {"do": "voicemsg.done", "expect": "ok*", "cleanup": "attach.clear", "note": "the clip staged as a file, not sent"},
+        {"do": "voicemsg.record", "expect": "ok*"},
+        {"do": "msg.sendvoice", "expect": "ok*", "readback": "messages some:attachments"}
+      ]
+    }
+  ],
+  "windowStates": {
+    "states": ["covered", "minimized", "tray", "parked"],
+    "steps": ["dm.open:{dm}", "msg.send:{tag}", "msg.delete:{sent}", "voice.mute:on", "voice.mute:off", "guild.open:{server}", "dms.list:home"],
+    "requires": "Playnite closed; desktop tier only"
+  },
+  "excluded": [
+    {"content": "announcement channel", "reason": "owner: excluded for now (Discord offers it only on a Community server)"},
+    {"content": "webhook or bot message (embed card, link buttons)", "reason": "owner: excluded for now (bot cards and link buttons are not checked live)"},
+    {"prefix": "panel.", "reason": "plugin state only (ViewModelTests)"},
+    {"prefix": "find.", "reason": "plugin state only (ViewModelTests)"},
+    {"prefix": "select.", "reason": "plugin state only (ViewModelTests)"},
+    {"prefix": "compose.", "reason": "plugin state only; the finishing verb is covered"},
+    {"prefix": "attach.", "reason": "plugin state only; msg.sendfiles is covered"},
+    {"prefix": "media.", "reason": "the plugin's own player, not Discord's page (MediaPlayerSpikeTests)"},
+    {"prefix": "gifs.", "reason": "the plugin's own GIF search of Tenor's website, not Discord's page (GifTests, GifSiteScriptTests, GifSiteSpikeTests)"},
+    {"verb": "gif.favorite", "reason": "needs a GIF message in the channel; the star pressed, then gif.unfavorite through the picker's Favorites view (checked live by hand)"},
+    {"verb": "gif.unfavorite", "reason": "pairs with gif.favorite"},
+    {"verb": "gif.pick", "reason": "the GIF's tenor.com link through msg.send / msg.reply (both covered); its id comes from a live Tenor search"},
+    {"prefix": "history.", "reason": "the plugin's store (CacheStore tests)"},
+    {"prefix": "notify.", "reason": "plugin state only (ViewModelTests)"},
+    {"verb": "search", "reason": "the plugin's store"},
+    {"verb": "nav.back", "reason": "plugin state only"},
+    {"verb": "video.expand", "reason": "plugin state only"},
+    {"verb": "clip.copy", "reason": "the clipboard, not Discord"},
+    {"verb": "plugin.settings", "reason": "Playnite's settings page"},
+    {"verb": "discord.open", "reason": "a visible window: owner checks"},
+    {"verb": "discord.close", "reason": "a visible window: owner checks"},
+    {"verb": "desktop.show", "reason": "shows Discord Desktop on screen: owner checks"},
+    {"verb": "desktop.hide", "reason": "pairs with desktop.show"},
+    {"verb": "web.mirror", "reason": "internal background follow; exercised by every Auto read"},
+    {"verb": "servers.follow", "reason": "internal background read of Discord's server column, run by the poll when the column changed; the folders scenario checks the list against the column (ServerColumn)"},
+    {"verb": "dm.creategroup", "reason": "creates a real group every run (Discord has no group delete); newdm.create with one pick covers the modal"},
+    {"verb": "dm.remove", "reason": "needs a group DM: the two test accounts have none (Discord makes no group from two people); checked live by hand while the test group existed"},
+    {"verb": "dm.add", "reason": "pairs with dm.remove"},
+    {"verb": "dm.leave", "reason": "needs a group DM, and a left group cannot be rejoined without an add"},
+    {"verb": "member.dm", "reason": "same path as dm.start from a member row (ViewModelTests)"},
+    {"verb": "voice.joinhere", "reason": "needs the account in a call on another device"},
+    {"verb": "voice.videocall", "reason": "voice.call then voice.camera:on, both covered"},
+    {"verb": "compose.react", "reason": "plugin state; emoji.pick reacts through it"}
+  ]
+}

@@ -1,0 +1,180 @@
+{
+  "Locale": "ko",
+  "NativeName": "한국어",
+  "Actions": {
+    "more": [
+      "기타"
+    ],
+    "mute": [
+      "음소거"
+    ],
+    "deafen": [
+      "헤드셋 음소거"
+    ],
+    "settings": [
+      "사용자 설정"
+    ],
+    "joinVoice": [
+      "음성 통화 시작하기"
+    ],
+    "startCall": [
+      "음성 통화 시작하기"
+    ],
+    "startVideoCall": [
+      "영상 통화 시작하기"
+    ],
+    "pins": [
+      "고정된 메시지",
+      "메시지 고정하기"
+    ],
+    "addReaction": [
+      "반응 추가하기"
+    ],
+    "edit": [
+      "수정"
+    ],
+    "reply": [
+      "답장"
+    ],
+    "delete": [
+      "삭제"
+    ],
+    "memberList": [
+      "멤버 목록 표시하기",
+      "멤버 목록 숨기기"
+    ],
+    "createDm": [
+      "새로운 그룹 메시지"
+    ],
+    "camera": [
+      "카메라 켜기"
+    ],
+    "shareScreen": [
+      "화면 공유하기"
+    ],
+    "disconnect": [
+      "연결 끊기"
+    ]
+  },
+  "ChannelKinds": {
+    "text": [
+      "(채팅 채널)"
+    ],
+    "forum": [
+      "(포럼 채널)"
+    ],
+    "announcement": [
+      "(공지 채널)"
+    ],
+    "voice": [
+      "(음성 채널)"
+    ]
+  },
+  "Statuses": {
+    "online": [
+      "온라인",
+      "모바일에서 온라인 접속 중"
+    ],
+    "dnd": [
+      "방해 금지"
+    ],
+    "idle": [
+      "자리 비움"
+    ]
+  },
+  "Terms": {
+    "markAsRead": "읽음으로 표시하기",
+    "friendsOnline": "온라인",
+    "friendsAll": "모두",
+    "addFriend": "친구 추가하기",
+    "friends": "친구",
+    "directMessages": "다이렉트 메시지",
+    "message": "메시지 보내기",
+    "call": "통화 시작"
+  },
+  "SettingsFields": {
+    "voice_category": "마이크",
+    "voice_input_output_device_split": "마이크",
+    "voice_microphone_input_select": "마이크",
+    "voice_speakers_output_select": "스피커",
+    "voice_input_output_volume_split": "마이크 음량",
+    "voice_input_volume_setting": "마이크 음량",
+    "voice_output_volume_setting": "스피커 음량",
+    "voice_microphone_test_setting": "테스트 정지하기마이크 테스트도움이 필요하신가요? 문제 해결 가이드를 확인하세요.",
+    "voice_input_profile_category": "입력 프로필",
+    "voice_input_profile_setting": "입력 프로필",
+    "voice_input_sensitivity_field_set": "입력 감도",
+    "voice_noise_suppression_setting": "잡음 제거",
+    "voice_echo_cancellation_setting": "에코 억제",
+    "voice_push_to_talk_setting": "눌러서 말하기(제한됨)",
+    "input_profile_voice_advanced_accordion": "자동 증폭 조절",
+    "voice_automatic_gain_control_setting": "자동 증폭 조절",
+    "advanced_voice_activity_processing_setting": "고급 음성 감지",
+    "voice_switch_channel_alert_setting": "음성 채널 전환 경고",
+    "camera_category": "영상 항상 미리 보기",
+    "camera_video_preview": "영상 테스트",
+    "camera_preview_preference": "영상 항상 미리 보기",
+    "camera_selection_setting": "카메라",
+    "streaming_category": "방송 미리 보기 표시",
+    "streaming_show_stream_previews": "방송 미리 보기 표시",
+    "sounds_category": "헤드셋 음소거",
+    "voice_and_video_sounds_list": "헤드셋 음소거",
+    "sounds_list_item_deafen": "헤드셋 음소거",
+    "sounds_list_item_undeafen": "음소거 해제하기",
+    "sounds_list_item_mute": "음소거",
+    "sounds_list_item_unmute": "음소거 해제",
+    "sounds_list_item_camera_on": "카메라 켜기",
+    "sounds_list_item_camera_off": "카메라 끄기",
+    "sounds_list_item_disconnect": "음성 채널과 연결 끊김",
+    "sounds_list_item_ptt_start": "눌러서 말하기 활성화",
+    "sounds_list_item_ptt_stop": "눌러서 말하기 비활성화",
+    "sounds_list_item_user_join": "사용자 참가",
+    "sounds_list_item_user_leave": "사용자 퇴장",
+    "sounds_list_item_user_moved": "사용자 이동됨",
+    "sounds_list_item_call_calling": "발신음",
+    "sounds_list_item_stream_started": "방송 시작됨",
+    "sounds_list_item_stream_ended": "방송 중지됨",
+    "sounds_list_item_stream_user_joined": "시청자 참가하기",
+    "sounds_list_item_stream_user_left": "시청자 나가기",
+    "sounds_list_item_activity_launch": "활동 시작",
+    "sounds_list_item_activity_end": "활동 종료",
+    "sounds_list_item_activity_user_join": "활동 사용자 참여",
+    "sounds_list_item_activity_user_left": "활동 사용자 퇴장",
+    "sounds_list_item_reconnect": "발언 요청 승인됨",
+    "sounds_holiday_notice": "이벤트 사운드 팩 설정을 찾고 계시나요? 알림에서 확인할 수 있어요.",
+    "voice_and_video_sounds_related_settings": "관련 설정알림새 메시지 및 수신 전화에 대한 알림음을 켜거나 꺼요.",
+    "voice_and_video_to_notification_sounds_navigator": "알림새 메시지 및 수신 전화에 대한 알림음을 켜거나 꺼요.",
+    "soundboard_category": "사운드보드 음량",
+    "soundboard_volume_setting": "사운드보드 음량",
+    "entrance_sounds_setting": "입장 사운드",
+    "voice_and_video_diagnostics_category": "고급",
+    "voice_and_video_reset_all_settings": "모든 음성 및 비디오 설정 초기화기본 음성 및 비디오 설정으로 돌아가기재설정",
+    "language_and_time_category": "언어 선택하기",
+    "language_select_setting": "언어 선택하기",
+    "time_format_setting": "시간 형식"
+  },
+  "SettingsRows": {
+    "account_panel": "계정",
+    "account_info_category": "계정 정보",
+    "account_password_security_category": "비밀번호 및 보안",
+    "account_standing_category": "계정 상태",
+    "account_family_center_category": "가족 센터",
+    "data_and_privacy_panel": "데이터 및 개인정보",
+    "messaging_permissions_panel": "메시징 권한",
+    "notifications_panel": "알림",
+    "nitro_panel": "Nitro2주 무료⏰ 2주 Nitro를 무료로 체험할 수 있는 기한이 3",
+    "premium_guild_subscriptions_panel": "서버 부스트",
+    "subscriptions_panel": "구독",
+    "gift_panel": "선물 인벤토리",
+    "billing_panel": "청구",
+    "voice_and_video_panel": "음성 및 비디오",
+    "appearance_panel": "디스플레이",
+    "accessibility_panel": "접근성",
+    "system_panel": "시스템",
+    "language_and_time_panel": "언어 및 시간",
+    "activity_privacy_panel": "활동 개인정보",
+    "connected_apps_panel": "연결된 앱",
+    "developer_panel": "개발자",
+    "logout_sidebar_item": "로그아웃"
+  }
+}
