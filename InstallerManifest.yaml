@@ -6,13 +6,13 @@ Packages:
     ReleaseDate: 2026-12-21
     PackageUrl: https://github.com/justin-delano/DiscordBridge/releases/download/v1.0.0/DiscordBridge_1_0_0.pext
     Changelog:
-    - "Discord inside Playnite, in any theme (desktop or fullscreen): works at once with the Discord app on this PC, no login or setup; logging in to Discord web is optional and makes messaging and images faster. Nothing takes focus from Playnite or a game."
-    - "Servers, channels and categories, DMs and group DMs, forums and threads, members, and a Friends page laid out like Discord's (Online, All, Pending, Blocked, Add Friend)."
-    - "Messages as Discord shows them: formatting, replies, forwards, links, attachments and file previews, embeds, polls, stickers (animated), custom emojis, role colors, pins, who reacted, who is typing."
-    - "Send, reply, edit, delete, react, pin, forward, mark read or unread, vote in polls, upload files and pasted images, start DMs and group DMs; your own actions show at once."
-    - "Voice and video: join, leave, mute, deafen, camera, screen share with a live picker, incoming calls (answer, dismiss), and streams and cameras watched inside Playnite."
-    - "Video attachments and YouTube links play inline in the chat."
-    - "Notifications as Playnite toasts and a notifications popout: DMs, mentions, calls."
-    - "Your status and custom status, the emoji browser with server emojis, audio devices and levels."
-    - "Everything shown is cached locally: conversations reopen instantly and stay searchable offline."
-    - "Themes place and style every element; plugin text in Playnite's languages, Discord's own words in 26 languages."
+    - "Chat with friends, join calls and watch Discord streams without leaving Playnite."
+    - "Browse servers, channels, forums and threads. See who's online and start a DM or group chat."
+    - "Reply to messages, add reactions, pin posts and vote in polls. Share files, paste screenshots or send GIFs, stickers and custom emoji."
+    - "Play videos, YouTube links and voice messages right in the conversation."
+    - "Join voice channels, make video calls and share your screen. Choose your microphone and camera, adjust each person's volume or use the soundboard."
+    - "Get Playnite notifications for DMs, mentions and incoming calls."
+    - "Read and search saved conversations offline. DiscordBridge keeps a copy of the conversations you open on your PC."
+    - "Use the Discord desktop app, Discord web or both. If you're already signed in to the app, you can start chatting right away. Discord web also works with the app closed."
+    - "Theme authors can add individual Discord controls or build a full Discord page with controller navigation into any Fullscreen theme."
+    - "DiscordBridge follows Playnite's language setting and uses Discord's own translations for Discord features in 26 languages."
