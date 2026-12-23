@@ -275,14 +275,25 @@ namespace DiscordBridge
         /// Desktop voice rooms are `label:&lt;name&gt;` until a join teaches the room its id (in memory, per Discord run): a stored or shown row and a
         /// read differing only so showed the room twice after a join (users, Auto/Desktop), the poll's swap was never stored and a restart read
         /// `label:` again. A `label:` voice row takes the id of the one id-keyed voice room of that name on either side; two such rooms → nothing.
+        /// Threads alike (no href on desktop; an open teaches the id): the stored `label:` row with its old badge and the read's id row both
+        /// showed after a server switch (owner). A thread also needs the same parent when both sides know it.
         /// </summary>
         internal static void RekeyRooms(IList<ChannelInfo> shown, IList<ChannelInfo> live)
         {
-            var ids = shown.Concat(live).Where(c => c.IsVoice && !string.IsNullOrEmpty(c.Id) && c.Id.All(char.IsDigit) && !string.IsNullOrEmpty(c.Name))
+            var all = shown.Concat(live).ToList();
+            var rooms = all.Where(c => c.IsVoice && Digits(c.Id) && !string.IsNullOrEmpty(c.Name))
                 .GroupBy(c => c.Name).Where(g => g.Select(c => c.Id).Distinct().Count() == 1).ToDictionary(g => g.Key, g => g.First().Id);
-            if (ids.Count == 0) return;
-            foreach (var c in shown.Concat(live)) if (c.IsVoice && (c.Id ?? "").StartsWith("label:") && c.Name != null && ids.TryGetValue(c.Name, out var id)) c.Id = id;
+            var threads = all.Where(c => c.IsThread && Digits(c.Id) && !string.IsNullOrEmpty(c.Name)).GroupBy(c => c.Name).ToDictionary(g => g.Key, g => g.ToList());
+            foreach (var c in all)
+            {
+                if (!(c.Id ?? "").StartsWith("label:") || c.Name == null) continue;
+                if (c.IsVoice) { if (rooms.TryGetValue(c.Name, out var id)) c.Id = id; continue; }
+                if (!c.IsThread || !threads.TryGetValue(c.Name, out var named)) continue;
+                var ids = named.Where(t => !Digits(c.ParentId) || !Digits(t.ParentId) || t.ParentId == c.ParentId).Select(t => t.Id).Distinct().ToList();
+                if (ids.Count == 1) c.Id = ids[0];
+            }
         }
+        private static bool Digits(string id) => !string.IsNullOrEmpty(id) && id.All(char.IsDigit);
         internal static void RekeyMembers(IList<MemberInfo> shown, IList<MemberInfo> live) => Rekey(shown, live, m => m.Id, m => m.ExactUsername, (m, id) => m.Id = id);
         /// <summary>
         /// A member window over `list`: a window that starts below its group's header belongs to the group of the row before its first known one
