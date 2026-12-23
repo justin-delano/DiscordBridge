@@ -226,7 +226,7 @@ namespace DiscordBridge
         [JsonProperty("status")] public string Status { get; set; }
         /// <summary>Voice channels only: who is connected right now (null for text rows).</summary>
         [JsonProperty("users")] public List<VoiceUser> Users { get; set; }
-        /// <summary>Desktop voice rooms: the room's name, which ties a `label:&lt;name&gt;` row to the id it learned on a join (`VoiceIds`); null elsewhere.</summary>
+        /// <summary>Desktop voice rooms and threads: the name, which ties a `label:&lt;name&gt;` row to the id it learned on a join or an open; null elsewhere.</summary>
         [JsonProperty("name")] public string Name { get; set; }
         /// <summary>Category and server folder rows only: collapsed in Discord now (null for other rows). A category changed in Discord re-reads the rendered sidebar.</summary>
         [JsonProperty("collapsed")] public bool? Collapsed { get; set; }
