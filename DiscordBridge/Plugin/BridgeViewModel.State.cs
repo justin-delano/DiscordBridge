@@ -152,7 +152,7 @@ namespace DiscordBridge
         /// discord_cache.db (the account's stored DM list, the channels table), read once per key.</summary>
         private string StoredName(string key)
         {
-            var ch = key?.Split('/').Last(); if (ch == null || ch.StartsWith("?")) return null;
+            var ch = key?.Split(new[] { '/' }, 2).Last(); if (ch == null || ch.StartsWith("?")) return null;
             if (ch != _storedNameKey)
             {
                 _storedNameKey = ch;
