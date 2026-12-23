@@ -75,7 +75,7 @@ namespace DiscordBridge
         private async Task DispatchAsync(IDiscordBackend data, string verb, string arg)
         {
             var b = data;
-            var parts = arg.Split('/'); var bar = arg.IndexOf('|'); var a1 = bar < 0 ? arg : arg.Substring(0, bar); var a2 = bar < 0 ? "" : arg.Substring(bar + 1);
+            var parts = arg.Split(new[] { '/' }, 2); var bar = arg.IndexOf('|'); var a1 = bar < 0 ? arg : arg.Substring(0, bar); var a2 = bar < 0 ? "" : arg.Substring(bar + 1);   // `g/label:<title>`: a thread's title may hold a slash
             // Desktop first: when the app lacks a capability and the web session is logged in, the web session does it — after opening the
             // same conversation there for anything that acts on the open conversation.
             var onConversation = verb.StartsWith("msg.") || verb.StartsWith("poll.") || verb.StartsWith("attachment.") || verb.StartsWith("read.") || verb == "pins.show" || verb == "reactors.more" || verb == "sticker.pick" || verb == "gif.pick" || verb.EndsWith(".favorite") || verb.EndsWith(".unfavorite") || verb == "msgs.jump" && arg.StartsWith("reply:");
