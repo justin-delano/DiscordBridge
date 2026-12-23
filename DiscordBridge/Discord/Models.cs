@@ -34,9 +34,11 @@ namespace DiscordBridge
         /// <summary>This row is what the plugin has open (OpenServer / OpenChannel / OpenDm / the open post); a theme's row trigger. Not stored.</summary>
         [JsonIgnore] public bool IsOpen { get => _isOpen; set => Set(ref _isOpen, value); }
         private bool _isOpen;
-        [JsonProperty("unread")] public bool Unread { get; set; }
-        /// <summary>Mention badge number (0 when none).</summary>
-        [JsonProperty("mentions")] public int Mentions { get; set; }
+        [JsonProperty("unread")] public bool Unread { get => _unread; set => Set(ref _unread, value); }
+        private bool _unread;
+        /// <summary>Mention badge number (0 when none). Notifies: the poll changes it in place.</summary>
+        [JsonProperty("mentions")] public int Mentions { get => _mentions; set => Set(ref _mentions, value); }
+        private int _mentions;
         /// <summary>A server folder's button in the column (`Id` = `folder:&lt;FolderId&gt;`); its servers follow it while `Expanded`.</summary>
         [JsonProperty("isFolder")] public bool IsFolder { get; set; }
         /// <summary>A folder row: its own id; a server: the folder holding it (null = loose in the column).</summary>
@@ -230,11 +232,14 @@ namespace DiscordBridge
         [JsonProperty("avatars")] public List<string> AvatarUrls { get => _avatarUrls; set { if (Set(ref _avatarUrls, value)) Raise(nameof(HasStackedAvatars)); } }
         private List<string> _avatarUrls = new List<string>();
         public bool HasStackedAvatars => AvatarUrls != null && AvatarUrls.Count > 1;
-        [JsonProperty("unread")] public bool Unread { get; set; }
-        /// <summary>Unread message count shown on the DM row (0 when none).</summary>
-        [JsonProperty("mentions")] public int Mentions { get; set; }
+        [JsonProperty("unread")] public bool Unread { get => _unread; set => Set(ref _unread, value); }
+        private bool _unread;
+        /// <summary>Unread message count shown on the DM row (0 when none). Notifies, as `Status`: the poll changes them in place.</summary>
+        [JsonProperty("mentions")] public int Mentions { get => _mentions; set => Set(ref _mentions, value); }
+        private int _mentions;
         /// <summary>online | idle | dnd | offline | streaming | unknown — from the avatar's SVG mask id.</summary>
-        [JsonProperty("status")] public string Status { get; set; }
+        [JsonProperty("status")] public string Status { get => _status; set => Set(ref _status, value); }
+        private string _status;
         [JsonProperty("subtext")] public string Subtext { get; set; }
         /// <summary>Group DM (no presence dot; several avatars / member count).</summary>
         [JsonProperty("group")] public bool IsGroup { get; set; }
