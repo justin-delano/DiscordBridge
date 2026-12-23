@@ -556,6 +556,8 @@ namespace DiscordBridge
         {
             if (await b.OpenChannelAsync(g, c)) return true;
             if (!IsSnowflake(c)) return false;
+            // a channel the list shows as one was refused for another reason (a sleeping page): the post search would only add ~7 s
+            if (Channels.Any(x => x.Id == c && x.Kind != "thread")) return false;
             Logger.Info($"[bridge] {g}/{c}: no channel row → opened as a post");
             return await b.OpenPostAsync(g, c);
         }
