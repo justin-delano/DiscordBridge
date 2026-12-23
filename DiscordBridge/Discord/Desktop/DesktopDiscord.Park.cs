@@ -250,11 +250,38 @@ namespace DiscordBridge
             {
                 _hookTid = GetCurrentThreadId();
                 var hook = SetWinEventHook(3 /*EVENT_SYSTEM_FOREGROUND*/, 0x16 /*EVENT_SYSTEM_MINIMIZESTART*/, IntPtr.Zero, _onForeground, 0, 0, 0 /*WINEVENT_OUTOFCONTEXT*/);
-                while (GetMessage(out _, IntPtr.Zero, 0, 0) > 0) { }
+                SetTimer(IntPtr.Zero, UIntPtr.Zero, FrontWatchMs, IntPtr.Zero);
+                while (GetMessage(out var m, IntPtr.Zero, 0, 0) > 0) if (m.msg == 0x0113 /*WM_TIMER*/) WatchFront();
                 UnhookWinEvent(hook);
             }) { IsBackground = true, Name = "DiscordBridge foreground hook" };
             _hookThread.Start();
         }
+
+        /// <summary>
+        /// The hook missed a tray-icon click (owner, Playnite 1.0.1: Discord in front, parked and invisible, no event handled; the second click
+        /// unparked it) → the foreground itself, every `FrontWatchMs` on the hook thread: the parked window in front on two ticks in a row, after the
+        /// foreground was elsewhere since the park, outside our own window operations (they hold `_ghostLock`) = the user's open.
+        /// </summary>
+        private void WatchFront()
+        {
+            try
+            {
+                var p = _parked;
+                if (p == IntPtr.Zero || !Within(GetForegroundWindow(), p)) { _frontTicks = 0; if (p != IntPtr.Zero) _parkFrontLeft = true; return; }
+                if (!_parkFrontLeft || ++_frontTicks < 2 || !Monitor.TryEnter(_ghostLock)) return;
+                try
+                {
+                    if (_parked != p || !Within(GetForegroundWindow(), p)) return;
+                    Log?.Invoke("parked Discord in front without a foreground event: unparked");
+                    Unpark(false);
+                }
+                finally { Monitor.Exit(_ghostLock); _frontTicks = 0; }
+            }
+            catch (Exception e) { Log?.Invoke("front watch: " + e.Message); }
+        }
+        private int _frontTicks;
+        private const uint FrontWatchMs = 100;
+        [DllImport("user32.dll")] private static extern UIntPtr SetTimer(IntPtr h, UIntPtr id, uint ms, IntPtr proc);
 
         private void StopForegroundHook() { if (_hookThread != null && _hookTid != 0) PostThreadMessage(_hookTid, 0x12 /*WM_QUIT*/, IntPtr.Zero, IntPtr.Zero); _hookThread = null; }
 
