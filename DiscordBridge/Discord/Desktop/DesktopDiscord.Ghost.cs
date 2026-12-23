@@ -49,10 +49,11 @@ namespace DiscordBridge
 
         /// <summary>The user is in Discord: its main window, shown and not minimized, holds the foreground (or a window inside it). Process
         /// equality was not enough: after a theft the foreground was the "Chrome Legacy Window" of a *minimized* Discord, the UIA
-        /// press did nothing there.</summary>
+        /// press did nothing there. Its page drawn too: closed to the tray while in front, its hidden window kept the foreground and the park
+        /// showed it again off-screen with a sleeping page — direct presses were dropped (`WakePage`).</summary>
         private bool DiscordInFront(IntPtr h)
         {
-            var f = GetForegroundWindow(); return f != IntPtr.Zero && IsWindowVisible(h) && !IsIconic(h) && Within(f, h);
+            var f = GetForegroundWindow(); return f != IntPtr.Zero && IsWindowVisible(h) && !IsIconic(h) && Within(f, h) && RenderShown(h);
         }
         /// <summary>`w` is `root` or a window inside it (the "Chrome Legacy Window" child takes the foreground too).</summary>
         private static bool Within(IntPtr w, IntPtr root) => w == root || GetAncestor(w, 2 /*GA_ROOT*/) == root;
