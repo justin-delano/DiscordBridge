@@ -181,7 +181,7 @@ namespace DiscordBridge
                     if (d.Id.StartsWith("name:")) { var one = OnlyOne(Dms.Where(x => x.Name == d.Id.Substring(5))); if (one == null) { unmatched.Add(d.Id.Substring(5)); continue; } d.Id = one.Id; }   // desktop pills: a display name, one exact DM or none
                     var known = Dms.FirstOrDefault(x => x.Id == d.Id);
                     var status = d.Status ?? known?.Status;   // a DM parked in the server column carries no status
-                    if (known != null && (known.Unread != d.Unread || known.Mentions != d.Mentions || known.Status != status)) { known.Unread = d.Unread; known.Mentions = d.Mentions; known.Status = status; Dms[Dms.IndexOf(known)] = known; }
+                    if (known != null && (known.Unread != d.Unread || known.Mentions != d.Mentions || known.Status != status)) { known.Unread = d.Unread; known.Mentions = d.Mentions; known.Status = status; }   // the row notifies
                     if (BadgeDm(d)) rose.Add(d.Id);
                 }
                 for (var i = rose.Count - 1; i >= 0; i--) BumpDm(rose[i]);   // last first: several in one poll keep the order Discord renders them in
@@ -192,7 +192,7 @@ namespace DiscordBridge
                 {
                     var known = Servers.FirstOrDefault(x => x.Id == s.Id); if (known == null) continue;
                     foldersMoved |= FolderMoved(known, s);
-                    if (known.Unread != s.Unread || known.Mentions != s.Mentions) { known.Unread = s.Unread; known.Mentions = s.Mentions; Servers[Servers.IndexOf(known)] = known; }   // ServerInfo raises nothing: the row re-templates
+                    if (known.Unread != s.Unread || known.Mentions != s.Mentions) { known.Unread = s.Unread; known.Mentions = s.Mentions; }   // the row notifies (a same-instance replace never redrew: a read server kept its badge)
                     if (!known.IsFolder && ServerRose(known)) serversRose.Add(known);
                 }
                 if (foldersMoved) Save(b, "servers", ColumnOrder(), s => s.Id);
@@ -210,7 +210,7 @@ namespace DiscordBridge
                     }
                     else FollowServers(null, $"server list stored, never read live ({Servers.Count} shown, {r.Servers.Count} polled)");
                 }
-                bool occupantsMoved = false, roomLearned = false; List<string> groupsMoved = null; var channelsTold = new HashSet<string>();
+                bool occupantsMoved = false, rowLearned = false; List<string> groupsMoved = null; var channelsTold = new HashSet<string>();
                 foreach (var c in r.Channels)
                 {
                     var known = _allChannels.FirstOrDefault(x => x.Id == c.Id) ?? RoomByName(c); if (known == null) continue;
@@ -219,11 +219,11 @@ namespace DiscordBridge
                     HeldOccupants(known, c.Users);   // a join settling: you in the joined room before Discord lists you
                     if (c.Users != null) KeepOccupants(known.Users, c.Users);
                     var users = c.Users != null && !SameUsers(known.Users, c.Users);
-                    var learned = known.Id.StartsWith("label:") && !c.Id.StartsWith("label:");   // the desktop room learned its id (a join): the row takes it
+                    var learned = known.Id.StartsWith("label:") && !c.Id.StartsWith("label:");   // a desktop room (a join) or thread (an open) learned its id: the row takes it
                     if (known.Unread == c.Unread && known.Mentions == c.Mentions && !users && !learned) { if (BadgeChannel(known)) channelsTold.Add(known.GuildId); continue; }
                     known.Unread = c.Unread; known.Mentions = c.Mentions; if (users) { known.Users = c.Users; occupantsMoved = true; }
                     // a new ChannelInfo instance: the lists re-template the row (ChannelInfo raises no PropertyChanged)
-                    var fresh = Clone(known); if (learned) { fresh.Id = c.Id; occupantsMoved = roomLearned = true; }
+                    var fresh = Clone(known); if (learned) { fresh.Id = c.Id; occupantsMoved = rowLearned = true; }
                     var ai = _allChannels.IndexOf(known); _allChannels[ai] = fresh; Swap(Channels, known, fresh);
                     if (fresh.Id == OpenChannel?.Id) N(nameof(OpenChannel));   // the list selects by instance
                     if (BadgeChannel(fresh)) channelsTold.Add(fresh.GuildId);
@@ -231,7 +231,7 @@ namespace DiscordBridge
                 // one mention raises its channel's badge and its server's: the channel's entry says more (the open server's rows only)
                 foreach (var s in serversRose) if (!channelsTold.Contains(s.Id)) NotifyServer(s);
                 if (occupantsMoved) UpdateVoiceUsers();
-                if (roomLearned) SaveChannels(b);   // the stored list keeps the id: a later read over it saw `label:` and the id as two rooms
+                if (rowLearned) SaveChannels(b);   // the stored list keeps the id: a later read over it saw `label:` and the id as two rows
                 if (groupsMoved != null) await CategoriesMovedAsync(b, groupsMoved);   // toggled in Discord: its rendered rows (one read, only then)
                 // The user switched conversation in Discord itself. Rows carry their channel (`chat-messages-<ch>-<mid>`, both tiers), so this
                 // costs nothing per poll; both tiers carry the URL (desktop: the document's Value). No rows (empty channel, call view) → the path.
@@ -407,13 +407,14 @@ namespace DiscordBridge
         private bool WebCarriesYou => Mode == BackendMode.Web || Mode == BackendMode.Auto && !AccountMismatch;
 
         /// <summary>
-        /// A desktop voice room whose poll row and shown row differ only in key: `label:&lt;name&gt;` on one side, the id it learned on a join on the
-        /// other (the poll matched by id alone, so a user's join never showed them in the room until a list read). The one voice row of that name.
+        /// A desktop voice room or thread whose poll row and shown row differ only in key: `label:&lt;name&gt;` on one side, the id it learned on a
+        /// join / an open on the other (the poll matched by id alone: a user's join never showed them in the room until a list read; an opened
+        /// thread kept its mention badge and showed twice after a server switch). The one voice or thread row of that name.
         /// </summary>
         private ChannelInfo RoomByName(UnreadRow c)
         {
             if (string.IsNullOrEmpty(c.Name)) return null;
-            var hits = _allChannels.Where(x => x.IsVoice && x.Name == c.Name && (x.Id.StartsWith("label:") || c.Id.StartsWith("label:"))).Take(2).ToList();
+            var hits = _allChannels.Where(x => (x.IsVoice || x.IsThread) && x.Name == c.Name && (x.Id.StartsWith("label:") || c.Id.StartsWith("label:"))).Take(2).ToList();
             return hits.Count == 1 ? hits[0] : null;
         }
     }
