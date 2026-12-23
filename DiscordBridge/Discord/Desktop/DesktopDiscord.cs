@@ -187,9 +187,20 @@ namespace DiscordBridge
         private static string Id(AutomationElement e) { try { return e?.AutomationId ?? ""; } catch { return ""; } }
         private static string Href(AutomationElement e) { try { return e != null && e.Patterns.Value.IsSupported ? (e.Patterns.Value.Pattern.Value.Value ?? "") : ""; } catch { return ""; } }
         private static bool? ToggleOf(AutomationElement e) { try { return e != null && e.Patterns.Toggle.IsSupported ? e.Patterns.Toggle.Pattern.ToggleState.Value != ToggleState.Off : (bool?)null; } catch { return null; } }
-        private static int Num(string s) { var m = Regex.Match(s ?? "", @"\d+"); int n; return m.Success && int.TryParse(m.Value, out n) ? n : 0; }
+        private static int Num(string s) { var m = Regex.Match(AsciiDigits(s), @"[0-9]+"); int n; return m.Success && int.TryParse(m.Value, out n) ? n : 0; }
         /// <summary>A count with group separators (`1,234`): the separators go first, unlike `Num`; null without digits.</summary>
-        private static int? Digits(string s) { var m = Regex.Match(Regex.Replace(s ?? "", @"[\s,.  ]", ""), @"\d+"); return m.Success && int.TryParse(m.Value, out var v) ? v : (int?)null; }
+        private static int? Digits(string s) { var m = Regex.Match(Regex.Replace(AsciiDigits(s), @"[\s,.٬٫  ]", ""), @"[0-9]+"); return m.Success && int.TryParse(m.Value, out var v) ? v : (int?)null; }
+        /// <summary>
+        /// Every decimal digit as 0–9: `\d` matches Arabic-Indic digits (U+0660…) that `int.TryParse` refuses, so such a count read 0 (a reaction
+        /// pill with it was dropped). Chromium formats numbers in `ar` with them by default (**spike**: not seen in Discord's labels yet).
+        /// </summary>
+        internal static string AsciiDigits(string s)
+        {
+            if (string.IsNullOrEmpty(s)) return "";
+            var c = s.ToCharArray();
+            for (var i = 0; i < c.Length; i++) if (c[i] > '9' && char.IsDigit(c[i])) c[i] = (char)('0' + (int)char.GetNumericValue(c[i]));
+            return new string(c);
+        }
         /// <summary>Chromium exposes an &lt;img&gt;'s src as the Image element's Value (same as links). Spike: verify on Discord.</summary>
         private string ImageUrlOf(AutomationElement scope)
         {
