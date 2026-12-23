@@ -92,7 +92,7 @@ namespace DiscordBridge
                 case "category.toggle":
                     {
                         if (parts.Length < 2) { Status = Failed("category.toggle needs guild/id"); break; }
-                        await ToggleCategoryAsync(b, parts[0], parts.Length > 2 ? string.Join("/", parts.Skip(1)) : parts[1], arg);
+                        await ToggleCategoryAsync(b, parts[0], parts[1], arg);
                         break;
                     }
                 case "folder.toggle":
