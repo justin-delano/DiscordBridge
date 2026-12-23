@@ -24,6 +24,14 @@ namespace DiscordBridge.Tests
         private static string French(string json) => json.Replace("(voice channel)", "(salon vocal)").Replace("(text channel)", "(salon textuel)").Replace("(forum channel)", "(salon forum)");
 
         [Theory]
+        [InlineData("٣ reactions", "3 reactions")]
+        [InlineData("١٢٣٤", "1234")]
+        [InlineData("۷", "7")]
+        [InlineData("12", "12")]
+        [InlineData(null, "")]
+        public void Arabic_Indic_digits_read_as_ascii(string s, string expected) => Assert.Equal(expected, DesktopDiscord.AsciiDigits(s));
+
+        [Theory]
         [InlineData("voice-channel")]
         [InlineData("server-text")]
         [InlineData("forum")]
