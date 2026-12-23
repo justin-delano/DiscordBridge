@@ -9,6 +9,8 @@ Packages:
     - "Fixed messages not loading after Discord was closed to the tray with the latest Discord update."
     - "Fixed Discord sometimes needing a second click on its tray icon or taskbar button to open."
     - "Faster failure when a channel can't be opened."
+    - "Fixed unread badges that stayed on a thread or server after reading it."
+    - "Fixed threads sometimes showing twice in the channel list."
 
   - Version: 1.0.0
     RequiredApiVersion: 6.14.0
