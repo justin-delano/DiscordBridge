@@ -84,7 +84,9 @@ namespace DiscordBridge.Tests
             var (top, end) = Edges.Count > 0 ? Edges.Dequeue() : (FromTop, ToEnd ?? FromTop);
             return new ListWindow<T>(rows, top, end);
         }
-        public Task<bool> OpenChannelAsync(string g, string c) { Path = "/channels/" + g + "/" + c; return R("ch:" + g + "/" + c, true); }
+        public Task<bool> OpenChannelAsync(string g, string c) { if (OpenChannelFails) return R("ch:" + g + "/" + c, false); Path = "/channels/" + g + "/" + c; return R("ch:" + g + "/" + c, true); }
+        /// <summary>Every channel open refused (a desktop press dropped: a sleeping page).</summary>
+        public bool OpenChannelFails;
         public Task<bool> ToggleCategoryAsync(string g, string id) { var c = Channels.Find(x => x.Id == id); if (c != null) c.Collapsed = !c.Collapsed; return R("cat:" + id, c != null); }
         public Task<List<ChannelInfo>> RenderedChannelsAsync(string g) => R("rendered:" + g, Rendered());
         /// <summary>Like Discord: a collapsed group renders only its unread channels.</summary>
