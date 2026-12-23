@@ -44,6 +44,15 @@ namespace DiscordBridge.Tests
         }
 
         [Fact]
+        public async Task A_label_thread_whose_title_holds_a_slash_opens_by_its_whole_title()
+        {
+            const string Title = "RecompNite: A Recomp/Decomp catalog";
+            await _vm.RunAsync("refresh"); await _vm.RunAsync("guild.open:100");
+            await _vm.RunAsync("post.open:100/label:" + Title);
+            Assert.Contains("post:100/label:" + Title, _web.Calls);
+        }
+
+        [Fact]
         public async Task A_read_server_and_dm_badge_change_on_the_shown_row()
         {
             await _vm.RunAsync("refresh");
