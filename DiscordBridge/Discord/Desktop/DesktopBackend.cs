@@ -267,7 +267,7 @@ namespace DiscordBridge
             YieldToCommand();
             var composer = t.Step("composer", () => _d.Composer());
             // rendered sidebar rows only (no paging): unread badges and voice occupants stay live like on the web tier
-            var channels = guild == null ? new List<UnreadRow>() : t.Step("channels", () => Link(_d.Channels()).Select(c => new UnreadRow { Id = c.Id, Unread = c.Unread, Mentions = c.Mentions, Users = c.IsVoice ? c.Users : null, Name = c.IsVoice ? c.Name : null, Collapsed = c.IsCategory ? c.Collapsed : (bool?)null }).ToList());
+            var channels = guild == null ? new List<UnreadRow>() : t.Step("channels", () => Link(_d.Channels()).Select(c => new UnreadRow { Id = c.Id, Unread = c.Unread, Mentions = c.Mentions, Users = c.IsVoice ? c.Users : null, Name = c.IsVoice || c.IsThread ? c.Name : null, Collapsed = c.IsCategory ? c.Collapsed : (bool?)null }).ToList());
             // the server column's mention badges (1.0.9266 exposes no plain unread there): ids as Servers() resolves them
             YieldToCommand();
             var servers = t.Step("servers", () => _d.ServerBadges());
