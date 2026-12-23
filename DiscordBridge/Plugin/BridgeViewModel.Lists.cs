@@ -281,18 +281,19 @@ namespace DiscordBridge
         internal static void RekeyRooms(IList<ChannelInfo> shown, IList<ChannelInfo> live)
         {
             var all = shown.Concat(live).ToList();
-            var rooms = all.Where(c => c.IsVoice && IsSnowflake(c.Id) && !string.IsNullOrEmpty(c.Name))
+            var rooms = all.Where(c => c.IsVoice && Digits(c.Id) && !string.IsNullOrEmpty(c.Name))
                 .GroupBy(c => c.Name).Where(g => g.Select(c => c.Id).Distinct().Count() == 1).ToDictionary(g => g.Key, g => g.First().Id);
-            var threads = all.Where(c => c.IsThread && IsSnowflake(c.Id) && !string.IsNullOrEmpty(c.Name)).GroupBy(c => c.Name).ToDictionary(g => g.Key, g => g.ToList());
+            var threads = all.Where(c => c.IsThread && Digits(c.Id) && !string.IsNullOrEmpty(c.Name)).GroupBy(c => c.Name).ToDictionary(g => g.Key, g => g.ToList());
             foreach (var c in all)
             {
                 if (!(c.Id ?? "").StartsWith("label:") || c.Name == null) continue;
                 if (c.IsVoice) { if (rooms.TryGetValue(c.Name, out var id)) c.Id = id; continue; }
                 if (!c.IsThread || !threads.TryGetValue(c.Name, out var named)) continue;
-                var ids = named.Where(t => !IsSnowflake(c.ParentId) || !IsSnowflake(t.ParentId) || t.ParentId == c.ParentId).Select(t => t.Id).Distinct().ToList();
+                var ids = named.Where(t => !Digits(c.ParentId) || !Digits(t.ParentId) || t.ParentId == c.ParentId).Select(t => t.Id).Distinct().ToList();
                 if (ids.Count == 1) c.Id = ids[0];
             }
         }
+        private static bool Digits(string id) => !string.IsNullOrEmpty(id) && id.All(char.IsDigit);
         internal static void RekeyMembers(IList<MemberInfo> shown, IList<MemberInfo> live) => Rekey(shown, live, m => m.Id, m => m.ExactUsername, (m, id) => m.Id = id);
         /// <summary>
         /// A member window over `list`: a window that starts below its group's header belongs to the group of the row before its first known one
